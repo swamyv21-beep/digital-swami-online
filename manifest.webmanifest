@@ -1,0 +1,19 @@
+{
+  "name": "Digital Swami పల్లెటూరు ఆటలు",
+  "short_name": "Digital Swami",
+  "description": "1990s Andhra & Telangana village family games — Ashta Chamma, Telangana Rummy, Carrom, SOS, Brainvita & more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1713",
+  "theme_color": "#0d1713",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

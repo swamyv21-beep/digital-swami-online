@@ -26,21 +26,30 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({ok: true, rooms: rooms.size}));
   }
 
-  if (pathname !== '/' && pathname !== '/index.html') {
+  const staticRoutes = {
+    '/': {file: 'index.html', type: 'text/html; charset=utf-8'},
+    '/index.html': {file: 'index.html', type: 'text/html; charset=utf-8'},
+    '/manifest.webmanifest': {file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8'},
+    '/sw.js': {file: 'sw.js', type: 'application/javascript; charset=utf-8'},
+    '/icon.svg': {file: 'icon.svg', type: 'image/svg+xml; charset=utf-8'}
+  };
+
+  const route = staticRoutes[pathname];
+  if (!route) {
     res.writeHead(404);
     return res.end('Not found');
   }
 
-  const file = path.join(__dirname, 'index.html');
+  const file = path.join(__dirname, route.file);
 
   fs.readFile(file, (err, data) => {
     if (err) {
       res.writeHead(500);
-      return res.end('index.html could not be loaded');
+      return res.end(route.file + ' could not be loaded');
     }
 
     res.writeHead(200, {
-      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Type': route.type,
       'Cache-Control': 'no-cache'
     });
     res.end(data);

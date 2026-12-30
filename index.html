@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Digital Swami పల్లెటూరు ఆటలు | 1990s Andhra Telangana Village Games</title>
 <meta name="description" content="Play all included Digital Swami village family games in a cinematic, mobile-friendly Chrome experience. Telugu village nostalgia, pass-and-play fun, and responsive game boards.">
-<meta name="theme-color" content="#211923">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+<meta name="theme-color" content="#0d1713">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Digital Swami పల్లెటూరు ఆటలు">
 <meta property="og:description" content="1990s Andhra and Telangana village-style family games.">
 <!-- Google AdSense Auto ads: replace ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID with your real publisher ID from AdSense before publishing. -->
@@ -718,6 +723,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <nav class="topbar" aria-label="App controls">
   <span class="topbar-brand">🌴 Digital Swami</span>
   <div class="topbar-actions">
+    <button type="button" class="gold hide" id="inst" aria-label="Install app">📲 Install</button>
+    <button type="button" class="g" id="lang" aria-label="Switch language between English and Telugu">తెలుగు</button>
     <button type="button" class="g" id="thm" aria-label="Switch Morning or Evening theme">☀️ Morning</button>
     <button type="button" class="g" id="snd" aria-label="Toggle music">🔊</button>
   </div>
@@ -922,16 +929,84 @@ function chooseMode(mode) {
 }
 document.querySelectorAll(".mode-card").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
 document.querySelectorAll(".back-modes").forEach(function(b){b.addEventListener("click",function(){["hotspot","online","local"].forEach(function(m){$("mode-"+m).classList.add("hide")});$("err").textContent=""})});
+var curLang="en";
 function setTheme(t){
   var day=t==="day";
   if(day)document.documentElement.setAttribute("data-theme","day");
   else document.documentElement.removeAttribute("data-theme");
-  $("thm").textContent=day?"🌙 Evening":"☀️ Morning";
+  $("thm").textContent=curLang==="te"?(day?"🌙 సాయంత్రం":"☀️ ఉదయం"):(day?"🌙 Evening":"☀️ Morning");
   try{localStorage.setItem("vu-theme",day?"day":"evening")}catch(e){}
 }
 try{if(localStorage.getItem("vu-theme")==="day")setTheme("day")}catch(e){}
 $("thm").addEventListener("click",function(){
   setTheme(document.documentElement.getAttribute("data-theme")==="day"?"evening":"day");
+});
+function applyLang(l){
+  curLang=l==="te"?"te":"en";
+  var te=curLang==="te";
+  document.documentElement.lang=te?"te":"en";
+  $("lang").textContent=te?"EN":"తెలుగు";
+  $("home").querySelector("h2").textContent=te?"ఆడే విధానం ఎంచుకోండి":"Choose your play mode";
+  $("home").querySelector("p.s").textContent=te?"మీ కుటుంబంతో ఎలా ఆడాలో ఎంచుకోండి":"మీ ఆటను ఎంచుకోండి · Choose how your family wants to play";
+  var mCards=[
+    ["hotspot","హాట్‌స్పాట్ / వై-ఫై","ఒకే నెట్‌వర్క్ · దగ్గరి కుటుంబం","సెటప్ తెరవండి ↗","Hotspot / Wi-Fi","Same network · Nearby family","Open setup ↗"],
+    ["online","ఆన్‌లైన్ ఆట","వేర్వేరు నెట్‌వర్క్‌లలో ఆడండి","సెటప్ తెరవండి ↗","Online Play","Play across different networks","Open setup ↗"],
+    ["local","పాస్ & ప్లే","ఒకే ఫోన్ · వంతులవారీగా ఆడండి","ఈ ఫోన్‌లో ఆడండి ↗","Pass & Play","One phone · Take turns","Start on this device ↗"],
+    ["single","సింగిల్ ప్లేయర్ + బాట్స్","కంప్యూటర్ ప్లేయర్లతో ఒంటరిగా ఆడండి","సోలో ఆట మొదలుపెట్టండి ↗","Single Player + Bots","Play alone against computer players","Start solo game ↗"]
+  ];
+  mCards.forEach(function(mc){
+    var el=document.querySelector('.mode-card[data-mode="'+mc[0]+'"]');
+    if(!el)return;
+    el.querySelector("b").textContent=te?mc[1]:mc[4];
+    el.querySelector("small").textContent=te?mc[2]:mc[5];
+    el.querySelector(".mode-cta").textContent=te?mc[3]:mc[6];
+  });
+  $("create").textContent=te?"🪔 రూమ్ క్రియేట్ చేయండి":"🪔 Create room";
+  $("join").textContent=te?"రూమ్‌లో చేరండి":"Join room";
+  $("onlineCreate").textContent=te?"🪔 ఆన్‌లైన్ రూమ్ క్రియేట్ చేయండి":"🪔 Create Online Room";
+  $("onlineJoin").textContent=te?"ఆన్‌లైన్‌లో చేరండి":"Join online";
+  document.querySelectorAll(".back-modes").forEach(function(b){b.textContent=te?"← వెనుకకు":"← Back to modes"});
+  $("leave").textContent=te?"బయటకు":"Exit";
+  $("quit").textContent=te?"ఆపండి":"Quit";
+  var hubH2=$("hub").querySelectorAll("h2");
+  if(hubH2[0])hubH2[0].textContent=te?"ఆటను ఎంచుకోండి":"Choose a game";
+  if(hubH2[1])hubH2[1].textContent=te?"🏆 కుటుంబ లీడర్‌బోర్డ్":"🏆 Family leaderboard";
+  var fMap={all:["అన్నీ (11)","All (11)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
+  document.querySelectorAll(".fchip").forEach(function(c){var f=c.dataset.f;if(fMap[f])c.textContent=te?fMap[f][0]:fMap[f][1]});
+  var gMap={
+    trivia:["ఇతిహాసం & పల్లెటూరి క్విజ్","10 ప్రశ్నలు, స్పీడ్ బోనస్","Itihasa & Village Trivia","10 questions, speed bonus"],
+    dahan:["నరకాసుర వధ విలువిద్య","మెరిసే 10 తలలను కొట్టండి","Narakasura Vadha Archery","Hit each of the 10 heads as it glows"],
+    deer:["బంగారు మామిడి క్యాచ్","20 సెకన్ల వేగవంతమైన ఆట","Golden Mango Catch","20 seconds of lightning reflexes"],
+    brainvita:["గోళీల ఆట (బ్రెయిన్‌విటా)","గోళీలను దూకించి చివరికి ఒకటి ఉంచండి","Golilla Atta (Brainvita)","Jump marbles, leave just one"],
+    memory:["ఇతిహాస మెమరీ మ్యాచ్","8 జతలను సరిపోల్చండి","Itihasa Memory Match","Match 8 pairs from Indian mythology"],
+    ramasita:["రామ–సీత చిట్స్: సీతను కనుగొనండి","రహస్య చిట్స్ · రాముడు సీతను గుర్తించాలి","Rama–Sita Chits: Find Sita","Secret character chits · Rama must find Sita"],
+    rummy:["తెలంగాణ రమ్మీ (ఫ్రెండ్లీ)","13 కార్డుల ఫ్యామిలీ రమ్మీ · బాట్ & హెల్పర్","Telangana Rummy (Friendly)","13-card family rummy · Pure sequence helper & bot"],
+    sos:["SOS · శంఖం–ఓం–శంఖం","పదాల గ్రిడ్ యుద్ధం","SOS · Shankh–Om–Shankh","Mythology word-grid battle"],
+    carrom:["పల్లెటూరి క్యారమ్","పల్లె రూల్స్, క్వీన్ కవర్ & డ్యూస్","Village Carrom","Village rules, queen cover & dues"],
+    panchabhuta:["పంచభూత చమ్మ","భూమి, నీరు, అగ్ని, గాలి, ఆకాశం గడులతో","Panchabhuta Chamma (పంచభూతాలు)","Ashta Chamma with Earth, Water, Fire, Air & Space"],
+    ashta:["అష్టా చమ్మా + అమ్మవారి శక్తులు","గవ్వలు, కాయలు & అమ్మవారి వరాలు","Ashta Chamma + Ammavari Powers","Cowries, wooden coins & goddess boons"]
+  };
+  document.querySelectorAll("#hub .game").forEach(function(b){
+    var g=b.dataset.g,m=gMap[g];if(!m)return;
+    var wrap=b.children[1];if(!wrap)return;
+    if(wrap.firstChild&&wrap.firstChild.nodeType===3)wrap.firstChild.nodeValue=te?m[0]:m[2];
+    var sm=wrap.querySelector("small");if(sm)sm.textContent=te?m[1]:m[3];
+  });
+  setTheme(document.documentElement.getAttribute("data-theme")==="day"?"day":"evening");
+  try{localStorage.setItem("vu-lang",curLang)}catch(e){}
+}
+$("lang").addEventListener("click",function(){applyLang(curLang==="te"?"en":"te")});
+try{if(localStorage.getItem("vu-lang")==="te")applyLang("te")}catch(e){}
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}}
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();deferredPrompt=e;
+  $("inst").classList.remove("hide");
+});
+$("inst").addEventListener("click",function(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(function(){deferredPrompt=null;$("inst").classList.add("hide")});
 });
 document.querySelectorAll(".fchip").forEach(function(c){
   c.addEventListener("click",function(){
