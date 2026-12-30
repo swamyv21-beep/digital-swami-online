@@ -535,13 +535,51 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .crw{background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,auto;border:4px solid #ffd54f;border-radius:14px;padding:8px;box-shadow:0 0 0 3px #d99a00,0 14px 24px rgba(0,0,0,.4)}
 #crr{width:100%}
 
-/* Memory Match */
-.memgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:12px auto}
-.memcard{aspect-ratio:3/4;min-height:72px;padding:5px;border:2px solid #ffd54f;border-radius:12px;background:linear-gradient(145deg,#8b451f,#5d2d16);color:#fff8e6;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}
+/* Memory Match (3D Flip Cards) */
+.memgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:440px;margin:12px auto;perspective:900px}
+.memcard{display:block;width:100%;aspect-ratio:3/4;min-height:76px;padding:0;border:0;background:none;box-shadow:none;perspective:900px}
+.memcard:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.memcard-inner{
+  display:block;position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.8,.3,1);
+}
+.memcard.revealed .memcard-inner,.memcard.matched .memcard-inner{transform:rotateY(180deg)}
+.memcard-face{
+  position:absolute;top:0;left:0;right:0;bottom:0;border-radius:12px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;overflow:hidden;
+  box-shadow:0 5px 12px rgba(0,0,0,.35);
+}
+.memcard-back{
+  transform:rotateY(0deg);
+  background:radial-gradient(circle at 50% 50%,rgba(233,188,84,.22),transparent 65%),repeating-linear-gradient(45deg,#7a281a,#7a281a 6px,#631f13 6px,#631f13 12px);
+  border:2px solid #e9bc54;color:#ffe29a;
+}
+.memcard-back::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(249,223,148,.45);border-radius:8px;pointer-events:none}
+.memcard-front{
+  transform:rotateY(180deg);
+  background:linear-gradient(160deg,#fffdf6,#f6e4b5);color:#3a1d0b;
+  border:2px solid #d9822b;
+}
+.memcard.matched .memcard-front{border-color:#2e7d32;box-shadow:inset 0 0 0 2px #2e7d32,0 4px 10px rgba(0,0,0,.25);opacity:.9}
 .memcard .mi{font-size:clamp(1.45rem,7vw,2.2rem);line-height:1.1}
-.memcard small{font-size:clamp(.58rem,2.5vw,.75rem);line-height:1.1;overflow-wrap:anywhere}
-.memcard.revealed,.memcard.matched{background:linear-gradient(145deg,#fff3c4,#f9c74f);color:#48220c;border-color:#e65100}
-.memcard.matched{opacity:.82;box-shadow:inset 0 0 0 2px #2e7d32}
+.memcard small{font-size:clamp(.58rem,2.5vw,.74rem);line-height:1.1;overflow-wrap:anywhere;font-weight:700}
+
+/* Rama-Sita Parchment Chits */
+.chit{
+  max-width:300px;margin:12px auto;padding:20px 16px;border-radius:14px;
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.55),transparent 55%),linear-gradient(165deg,#f8ecd0,#e6cf9c);
+  color:#38210f;border:2px solid #b5843b;
+  box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 0 24px rgba(139,90,43,.18);
+  position:relative;
+}
+.chit::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(139,90,43,.45);border-radius:10px;pointer-events:none}
+.chit-seal{
+  display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;margin-bottom:6px;
+  background:radial-gradient(circle at 35% 30%,#e25b45,#992616);color:#fff6de;font-size:2rem;
+  box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.35);
+}
 
 /* Golilla Atta (Brainvita) */
 .gb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px;max-width:380px;margin:8px auto;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,auto;border:4px solid #ffd54f;border-radius:18px;box-shadow:0 0 0 3px #d99a00,0 14px 24px rgba(0,0,0,.4)}
@@ -597,42 +635,78 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .game span.i{font-size:1.55rem;width:1.9rem;flex-basis:1.9rem}
   .row>*{min-width:100%}
 }
-/* Telangana Rummy (Friendly Mode) */
-.rtable{background:radial-gradient(circle at 50% 35%,rgba(46,125,75,.28),rgba(13,28,20,.9));border:2px solid rgba(233,188,84,.45);border-radius:16px;padding:12px;margin-bottom:10px}
-.rpiles{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
-.rpile{display:flex;flex-direction:column;align-items:center;gap:4px}
-.rpile small{font-size:.74rem;color:var(--mute)}
-.rhand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+/* Telangana Rummy (Realistic Felt Table & Playing Cards) */
+.rtable{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(34,116,66,.92),rgba(13,58,32,.96) 65%,rgba(7,34,19,1));
+  border:6px solid #6b4222;
+  outline:2px solid #d8a53d;
+  border-radius:24px;
+  padding:14px 12px;
+  margin-bottom:12px;
+  box-shadow:inset 0 0 36px rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.45);
+  color:#f7f1e3;
+}
+.ropp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed rgba(233,188,84,.28)}
+.ropp-seat{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;font-size:.78rem;border:1px solid rgba(233,188,84,.25)}
+.ropp-seat.act{border-color:#ffd54f;background:rgba(233,188,84,.2);font-weight:700}
+.rfan{display:inline-flex;align-items:center;margin-left:4px}
+.rfan i{display:inline-block;width:10px;height:15px;border-radius:2px;background:linear-gradient(135deg,#992b1b,#6d1b10);border:1px solid #e9bc54;margin-left:-6px;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rfan i:first-child{margin-left:0}
+.rpiles{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.rpile{display:flex;flex-direction:column;align-items:center;gap:5px}
+.rpile small{font-size:.74rem;color:#cfe2d4;font-weight:600}
+.rdeck-stack{position:relative;display:inline-block}
+.rdeck-stack::before,.rdeck-stack::after{
+  content:"";position:absolute;inset:0;border-radius:9px;
+  background:#631f13;border:1.5px solid #e9bc54;pointer-events:none;
+}
+.rdeck-stack::before{transform:translate(3px,3px);z-index:0}
+.rdeck-stack::after{transform:translate(1.5px,1.5px);z-index:1}
+.rdeck-stack .rcard{position:relative;z-index:2}
+.rhand{display:flex;flex-wrap:wrap;justify-content:center;padding:10px 4px 4px;margin:6px 0}
 .rcard{
   position:relative;
-  min-width:46px;width:46px;height:66px;min-height:66px;
-  padding:4px 3px;
+  min-width:54px;width:54px;height:78px;min-height:78px;
+  margin-left:-11px;
+  padding:4px;
   border-radius:9px;
-  background:linear-gradient(160deg,#fffdf8,#f2e8d4);
-  color:#1c1c1c;
-  border:2px solid #cbb692;
-  box-shadow:0 3px 6px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  font-weight:800;font-size:.88rem;line-height:1;
-  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+  background:linear-gradient(165deg,#ffffff,#f4efe4);
+  color:#191c20;
+  border:1.5px solid #d2c5ad;
+  box-shadow:-2px 4px 8px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.8);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:800;line-height:1;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease,margin .15s ease;
 }
+.rhand .rcard:first-child,.rpiles .rcard{margin-left:0}
+.rcard:hover:not(:disabled){transform:translateY(-6px);z-index:5}
 .rcard.red{color:#c62828}
 .rcard.back{
-  background:repeating-linear-gradient(45deg,#8b2f1f,#8b2f1f 5px,#a93f2b 5px,#a93f2b 10px);
-  color:#ffe29a;border-color:#e9bc54;justify-content:center;font-size:1.35rem;
+  background:radial-gradient(circle at 50% 50%,rgba(233,188,84,.22),transparent 65%),repeating-linear-gradient(45deg,#8b2f1f,#8b2f1f 5px,#6d2114 5px,#6d2114 10px);
+  color:#ffe29a;border:2px solid #e9bc54;font-size:1.45rem;
 }
-.rcard.jok{border-color:#d18e19;background:linear-gradient(160deg,#fff7d6,#f9df94)}
-.rcard.sel{transform:translateY(-8px);border-color:var(--acc);box-shadow:0 0 0 2px var(--gold),0 8px 14px rgba(0,0,0,.45)}
-.rcard .rs{font-size:1.05rem}
-.rcard .rj{position:absolute;top:2px;right:3px;font-size:.62rem}
+.rcard.jok{border:2px solid #d18e19;background:linear-gradient(165deg,#fffbe6,#fce7a2)}
+.rcard.sel{transform:translateY(-14px) scale(1.05);z-index:8;border:2px solid #ff7043;box-shadow:0 0 0 2px #ffd54f,0 10px 18px rgba(0,0,0,.5)}
+.rcard .rc-tl,.rcard .rc-br{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:.66rem;line-height:.95;letter-spacing:-.02em}
+.rcard .rc-tl{top:4px;left:4px}
+.rcard .rc-br{bottom:4px;right:4px;transform:rotate(180deg)}
+.rcard .rc-mid{font-size:1.45rem;line-height:1;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.rcard .rj{position:absolute;top:3px;right:4px;font-size:.62rem;color:#b87300}
 .rmelds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
-.rmeld{font-size:.76rem;padding:4px 9px;border-radius:999px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.rmeld.ok{background:rgba(60,157,103,.24);border-color:#3c9d67;color:#a5f0c5}
-.rmeld.no{background:rgba(210,83,73,.18);border-color:#d25349;color:#ffb4ad}
-:root[data-theme="day"] .rtable{background:radial-gradient(circle at 50% 35%,rgba(47,125,77,.14),rgba(232,217,188,.85))}
-:root[data-theme="day"] .rmeld.ok{color:#165b33}
-:root[data-theme="day"] .rmeld.no{color:#8c231b}
-@media(max-width:360px){.rcard{min-width:40px;width:40px;height:58px;min-height:58px;font-size:.78rem}}
+.rmeld{font-size:.76rem;padding:4px 10px;border-radius:999px;font-weight:600;background:rgba(0,0,0,.28);border:1px solid rgba(233,188,84,.35);color:#f7f1e3}
+.rmeld.ok{background:rgba(46,160,92,.32);border-color:#53cf87;color:#c7ffe0}
+.rmeld.no{background:rgba(210,83,73,.28);border-color:#f0786e;color:#ffd0cc}
+.rtable .s{color:#cfe2d4}
+@media(max-width:420px){
+  .rcard{min-width:48px;width:48px;height:70px;min-height:70px;margin-left:-13px}
+  .rcard .rc-mid{font-size:1.25rem}
+}
+@media(max-width:360px){
+  .rcard{min-width:43px;width:43px;height:63px;min-height:63px;margin-left:-13px}
+  .rcard .rc-tl,.rcard .rc-br{font-size:.58rem}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
@@ -1696,7 +1770,7 @@ function ramaSitaChitsGame(names){
  var scores=names.map(function(){return 0}),round=0,roles=[],roleIndex=0,ramaIndex=-1,sitaIndex=-1,hanumanIndex=-1,ravanaIndex=-1,revealed=[],stageMode='';
  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
  function newRound(){round++;roles=shuffle(['Rama','Sita','Hanuman','Ravana'].concat(names.slice(4).map(function(_,i){return 'Vanara '+(i+1)})));revealed=[];roles.forEach(function(r,i){if(r==='Rama')ramaIndex=i;if(r==='Sita')sitaIndex=i;if(r==='Hanuman')hanumanIndex=i;if(r==='Ravana')ravanaIndex=i});roleIndex=0;dealScreen()}
- function dealScreen(){stageMode='deal';if(roleIndex>=names.length){guessScreen();return;}var n=names[roleIndex];$('stage').innerHTML='<div class="c"><p class="big">Round '+round+' · Secret Chits</p><p>Pass the device to <b>'+esc(n)+'</b>. Make sure nobody else is looking.</p><button class="gold full" id="rsReveal">Reveal my chit</button></div>'; $('rsReveal').onclick=function(){var role=roles[roleIndex];$('stage').innerHTML='<div class="c"><p class="s">Only '+esc(n)+' should look at the screen.</p><p class="big" style="font-size:34px">'+({Rama:'🏹',Sita:'🌺',Hanuman:'🐒',Ravana:'👑'}[role]||'🙏')+'</p><p class="big">You are '+esc(role)+'!</p><p>Remember your role. Do not tell anyone.</p><button class="gold full" id="rsHide">Hide chit & pass device</button></div>'; $('rsHide').onclick=function(){roleIndex++;dealScreen()};};}
+ function dealScreen(){stageMode='deal';if(roleIndex>=names.length){guessScreen();return;}var n=names[roleIndex];$('stage').innerHTML='<div class="c"><p class="big">Round '+round+' · Secret Chits</p><div class="chit"><div class="chit-seal">✉️</div><p style="margin:4px 0">Pass the device to <b>'+esc(n)+'</b></p><p style="font-size:.82rem;margin:0;opacity:.8">Make sure nobody else is looking</p></div><button class="gold full" id="rsReveal">Reveal my chit</button></div>'; $('rsReveal').onclick=function(){var role=roles[roleIndex];$('stage').innerHTML='<div class="c"><p class="s">Only '+esc(n)+' should look at the screen.</p><div class="chit"><div class="chit-seal">'+({Rama:'🏹',Sita:'🌺',Hanuman:'🐒',Ravana:'👑'}[role]||'🙏')+'</div><p class="big" style="margin:6px 0">You are '+esc(role)+'!</p><p style="font-size:.82rem;margin:0;opacity:.85">Remember your role. Do not tell anyone.</p></div><button class="gold full" id="rsHide">Hide chit &amp; pass device</button></div>'; $('rsHide').onclick=function(){roleIndex++;dealScreen()};};}
  function guessScreen(){stageMode='guess';$('stage').innerHTML='<div class="c"><p class="big">🏹 Rama, find Sita!</p><p>Only '+esc(names[ramaIndex])+' (Rama) should choose. Who do you think has Sita’s chit?</p><div class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+names.map(function(n,i){return i===ramaIndex?'':'<button class="g" data-guess="'+i+'">'+esc(n)+'</button>'}).join('')+'</div><p class="s">Do not select yourself. Choose one player.</p></div>';$('stage').querySelectorAll('[data-guess]').forEach(function(b){b.onclick=function(){scoreRound(+b.dataset.guess)}})}
  function scoreRound(guess){var found=guess===sitaIndex;scores[ramaIndex]+=found?1000:0;if(!found)scores[sitaIndex]+=1000;scores[hanumanIndex]+=900;scores[ravanaIndex]-=500;if(R){var myIdx=names.indexOf(me.name);if(myIdx>=0)save(me,'ramasita',Math.max(0,scores[myIdx]))}else if(local){names.forEach(function(nm,idx){var pl=local.filter(function(x){return x.name===nm})[0];if(pl)save(pl,'ramasita',Math.max(0,scores[idx]))})}var top=Math.max.apply(null,scores);var reached=scores.some(function(v){return v>=10000});var leaders=names.filter(function(n,i){return scores[i]===top});var html='<div class="c"><p class="big">'+(found?'🎉 Rama found Sita!':'🌺 Rama could not find Sita')+'</p><p><b>Rama:</b> '+esc(names[ramaIndex])+'<br><b>Sita:</b> '+esc(names[sitaIndex])+'<br><b>Rama guessed:</b> '+esc(names[guess])+'</p><p>Round points: '+(found?'Rama +1000, Sita +0':'Rama +0, Sita +1000')+' · Hanuman +900 · Ravana −500</p><h3>Scoreboard</h3>'+names.map(function(n,i){return '<div class="lb"><span>'+esc(n)+(i===ramaIndex?' 🏹':i===sitaIndex?' 🌺':i===hanumanIndex?' 🐒':i===ravanaIndex?' 👑':'')+'</span><b>'+scores[i]+'</b></div>'}).join('');
  if(reached){var win=names.filter(function(n,i){return scores[i]===top});html+='<p class="big">🏆 '+esc(win.join(' & '))+' wins!</p><p>10,000-point threshold reached. Highest score wins; tied highest scores share the win.</p><button class="gold full" id="rsRestart">New game</button>';}else{html+='<button class="gold full" id="rsNext">Next round</button>';}html+='<button class="g full" id="rsExit">Back to games</button></div>';$('stage').innerHTML=html;if(reached)$('rsRestart').onclick=function(){scores=names.map(function(){return 0});round=0;newRound()};else $('rsNext').onclick=newRound;$('rsExit').onclick=function(){show('hub')};}
@@ -1716,7 +1790,7 @@ function memoryGame(done,players,ramaSitaMode){
   var html=`<div class="c"><p class="big">${ramaSitaMode?"💞 Rama–Sita Memory Match":"🧠 Itihasa Memory Match"}</p><p class="s">One turn per player: flip two cards. Match = score a pair and play again; miss = next player.</p><p class="big" style="color:var(--acc)">▶ ${esc(players[turn])}’s turn</p><div class="row c"><span>Pairs: ${pairs}/8</span><span>Moves: ${moves}</span><span id="memTime">Time: ${seconds}s</span></div><div class="row c" style="flex-wrap:wrap">`;
   players.forEach(function(n,i){html+=`<span class="lb" style="padding:6px 9px;${i===turn?'border:2px solid var(--acc);':''}">${esc(n)}: <b>${scores[i]}</b></span>`});
   html+='</div></div><div class="memgrid" aria-label="Indian mythology memory cards">';
-  deck.forEach(function(c,i){var face=matched[c.id]||open.indexOf(i)!==-1;html+='<button class="memcard'+(face?(matched[c.id]?' matched':' revealed'):'')+'" data-mi="'+i+'" aria-label="'+(face?c.name:'Hidden memory card')+'" '+(matched[c.id]?'disabled':'')+'>'+(face?'<span class="mi">'+c.icon+'</span><small>'+c.name+'</small>':'<span class="mi">🪔</span><small>Tap to reveal</small>')+'</button>'});
+  deck.forEach(function(c,i){var face=matched[c.id]||open.indexOf(i)!==-1;html+='<button class="memcard'+(face?(matched[c.id]?' matched':' revealed'):'')+'" data-mi="'+i+'" aria-label="'+(face?c.name:'Hidden memory card')+'" '+(matched[c.id]?'disabled':'')+'><span class="memcard-inner"><span class="memcard-face memcard-back"><span class="mi">🪷</span><small>Itihasa</small></span><span class="memcard-face memcard-front"><span class="mi">'+c.icon+'</span><small>'+c.name+'</small></span></span></button>'});
   html+='</div><p class="s c">Remember the positions and pass the device fairly.</p>';$('stage').innerHTML=html;$('stage').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){flip(+b.dataset.mi)}});
  }
  function flip(i){if(finished||locked||open.indexOf(i)!==-1||matched[deck[i].id])return;open.push(i);sfx("tap");if(open.length===2){moves++;var a=deck[open[0]],b=deck[open[1]];if(a.id===b.id){matched[a.id]=true;scores[turn]++;open=[];sfx("ok");burst(a.icon,4);draw();if(Object.keys(matched).length===8)after(450,finish);return}misses++;locked=true;draw();after(850,function(){open=[];locked=false;turn=(turn+1)%players.length;draw()});return}draw()}
@@ -1914,9 +1988,14 @@ function rummyGame(){
     if(pls[turn].isBot)after(950,botTurn);
   }
   function cardHTML(c,idx,cls){
+    var rk=c.pj?'JOK':RNK[c.r],st=c.pj?'🃏':SUITS[c.s];
+    var mid=c.pj?'🃏':(c.r===13?'👑':c.r===12?'👸':c.r===11?'⚔️':st);
     return '<button type="button" class="rcard'+(isRed(c)?' red':'')+(isJok(c)?' jok':'')+(cls?' '+cls:'')+'"'+(idx!==null?' data-ri="'+idx+'"':'')+'>'+
       (isJok(c)?'<span class="rj">★</span>':'')+
-      '<span>'+(c.pj?'JOK':RNK[c.r])+'</span><span class="rs">'+(c.pj?'🃏':SUITS[c.s])+'</span></button>';
+      '<span class="rc-tl"><span>'+rk+'</span><span>'+st+'</span></span>'+
+      '<span class="rc-mid">'+mid+'</span>'+
+      '<span class="rc-br"><span>'+rk+'</span><span>'+st+'</span></span>'+
+      '</button>';
   }
   function render(){
     if(over)return;
@@ -1926,13 +2005,16 @@ function rummyGame(){
       return;
     }
     if(!revealed){
-      $("stage").innerHTML='<div class="rtable c"><p class="big">🃏 '+esc(p.name)+'’s Turn</p><p class="s">Pass the device to '+esc(p.name)+'. Keep your 13 cards secret!</p><button class="gold full" id="rmRev">Reveal my cards</button></div>';
+      $("stage").innerHTML='<div class="rtable c"><div class="chit"><div class="chit-seal">🃏</div><p class="big" style="margin:4px 0">'+esc(p.name)+'’s Turn</p><p style="font-size:.82rem;margin:0;opacity:.85">Pass the device to '+esc(p.name)+'. Keep your 13 cards secret!</p></div><button class="gold full" id="rmRev">Reveal my cards</button></div>';
       $("rmRev").onclick=function(){revealed=true;render()};
       return;
     }
     var h=hands[turn],topOpen=open[open.length-1];
     var ev=h.length===13?findMelds(h):null,decIdx=h.length===14?canDeclare14(h):-1;
-    var status=pls.map(function(pl,i){return'<span style="'+(i===turn?'font-weight:800;color:var(--gold)':'opacity:.75')+'">'+(i===turn?'▶ ':'')+esc(pl.name)+' ('+hands[i].length+')</span>'}).join(" · ");
+    var oppBar='<div class="ropp">'+pls.map(function(pl,i){
+      var fan='';for(var f=0;f<Math.min(5,hands[i].length);f++)fan+='<i></i>';
+      return'<span class="ropp-seat'+(i===turn?' act':'')+'">'+(pl.isBot?'🤖 ':'👤 ')+esc(pl.name)+' ('+hands[i].length+')'+(i!==turn?'<span class="rfan" aria-hidden="true">'+fan+'</span>':'')+'</span>';
+    }).join("")+'</div>';
     var meldUI="";
     if(ev){
       meldUI='<div class="rmelds"><span class="rmeld '+(ev.pure>=1?'ok':'no')+'">Pure Seq: '+(ev.pure>=1?'✅':'Need 1')+'</span><span class="rmeld '+(ev.seq>=2?'ok':'no')+'">2+ Sequences: '+(ev.seq>=2?'✅':'Need '+(2-ev.seq))+'</span><span class="rmeld '+(ev.valid?'ok':'')+'">Deadwood: '+ev.dead+' pts</span></div>';
@@ -1940,10 +2022,9 @@ function rummyGame(){
       meldUI='<div class="rmelds"><span class="rmeld '+(decIdx>=0?'ok':'')+'">'+(decIdx>=0?'🎉 Valid 13-card Rummy ready! Tap Declare':'Select 1 card to discard (or Swap to arrange)')+'</span></div>';
     }
     $("stage").innerHTML=
-      '<div class="c s" style="margin-bottom:6px">'+status+'</div>'+
-      '<div class="rtable">'+
+      '<div class="rtable">'+oppBar+
         '<div class="rpiles">'+
-          '<div class="rpile"><button type="button" class="rcard back" id="rmDrawDeck" '+(phase!=="draw"?'disabled':'')+'>🂠</button><small>Deck ('+deck.length+')</small></div>'+
+          '<div class="rpile"><span class="rdeck-stack"><button type="button" class="rcard back" id="rmDrawDeck" '+(phase!=="draw"?'disabled':'')+'>🂠</button></span><small>Deck ('+deck.length+')</small></div>'+
           '<div class="rpile"><div id="rmOpenWrap">'+(topOpen?cardHTML(topOpen,null,phase==="draw"?"":""): '<span class="rcard back" style="opacity:.4">—</span>')+'</div><small>Open Pile</small></div>'+
           '<div class="rpile"><span class="rmeld ok">Wild ★: '+(wild.pj?'Ace':RNK[wildRank])+'</span><small>Joker Rank</small></div>'+
         '</div>'+
