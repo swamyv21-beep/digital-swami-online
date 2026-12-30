@@ -13,7 +13,13 @@ const rooms = new Map();
 const peers = new Map();
 
 const server = http.createServer((req, res) => {
-  const pathname = new URL(req.url, 'http://localhost').pathname;
+  let pathname;
+  try {
+    pathname = new URL(req.url, 'http://localhost').pathname;
+  } catch {
+    res.writeHead(400);
+    return res.end('Bad request');
+  }
 
   if (pathname === '/health') {
     res.writeHead(200, {'Content-Type': 'application/json'});
@@ -61,17 +67,23 @@ function broadcastPeers(room) {
   }
 }
 
+function leaveRoom(p) {
+  const code = p.room;
+  if (!code) return;
+  const room = rooms.get(code);
+  p.room = null;
+  if (room) {
+    room.delete(p.id);
+    if (room.size) broadcastPeers(room);
+    else rooms.delete(code);
+  }
+}
+
 function remove(ws) {
   const p = peers.get(ws);
   if (!p) return;
   peers.delete(ws);
-
-  const room = rooms.get(p.room);
-  if (room) {
-    room.delete(p.id);
-    if (room.size) broadcastPeers(room);
-    else rooms.delete(p.room);
-  }
+  leaveRoom(p);
 }
 
 const wss = new WebSocket.Server({server, maxPayload: 256 * 1024});
@@ -106,7 +118,7 @@ wss.on('connection', ws => {
         return send(ws, {type: 'error', message: 'Room code is required.'});
       }
 
-      if (p.room) remove(ws);
+      if (p.room) leaveRoom(p);
 
       let room = rooms.get(code);
       if (!room) {
@@ -134,8 +146,13 @@ wss.on('connection', ws => {
     if (!room) return;
 
     if (m.type === 'presence') {
-      p.presence = m.presence || {name: p.name, s: {}};
-      p.presence.name = p.name;
+      const incoming = m.presence && typeof m.presence === 'object' && !Array.isArray(m.presence)
+        ? m.presence
+        : {};
+      const scores = incoming.s && typeof incoming.s === 'object' && !Array.isArray(incoming.s)
+        ? incoming.s
+        : {};
+      p.presence = {name: p.name, s: scores};
       broadcastPeers(room);
       return;
     }

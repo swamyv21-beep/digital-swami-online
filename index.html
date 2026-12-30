@@ -6,126 +6,447 @@
 <title>Digital Swami పల్లెటూరు ఆటలు | 1990s Andhra Telangana Village Games</title>
 <meta name="description" content="Play all included Digital Swami village family games in a cinematic, mobile-friendly Chrome experience. Telugu village nostalgia, pass-and-play fun, and responsive game boards.">
 <meta name="theme-color" content="#211923">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
 <meta property="og:title" content="Digital Swami పల్లెటూరు ఆటలు">
 <meta property="og:description" content="1990s Andhra and Telangana village-style family games.">
 <!-- Google AdSense Auto ads: replace ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID with your real publisher ID from AdSense before publishing. -->
 <meta name="google-adsense-account" content="ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff3e0;--card:#ffffff;--text:#3b1a08;--mute:#8a5a3c;--acc:#e65100;--gold:#f9a825;--line:#ffd8a8;--ok:#2e7d32;--bad:#c62828;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150b30;--card:#241548;--text:#fff1d6;--mute:#c9b6e8;--acc:#ffb300;--gold:#ffd54f;--line:#3d2a70;--ok:#81c784;--bad:#ef9a9a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#150b30;--card:#241548;--text:#fff1d6;--mute:#c9b6e8;--acc:#ffb300;--gold:#ffd54f;--line:#3d2a70;--ok:#81c784;--bad:#ef9a9a;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4}
-main{max-width:560px;margin:0 auto;padding:14px}
-header{text-align:center;padding:10px 0}
-h1{font-size:1.45rem;margin:4px 0;color:var(--acc)}h2{font-size:1.05rem;margin:0 0 8px}
-.s{color:var(--mute);font-size:.9rem;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem;margin-bottom:8px}
-button{font:inherit;font-weight:600;padding:12px 14px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
-button.g{background:var(--bg);color:var(--text);border:1px solid var(--line)}
-button.gold{background:var(--gold);color:#3b1a08}
-button:disabled{opacity:.55}
-.full{width:100%;margin-bottom:8px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.hide{display:none}
-.game{display:flex;gap:12px;align-items:center;text-align:left;width:100%;margin-bottom:8px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
-.game span.i{font-size:2rem}.game small{display:block;font-weight:400;color:var(--mute)}
-.lb{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.lb:last-child{border:0}.lb small{color:var(--mute)}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--acc);width:100%}
-.opt{display:block;width:100%;margin-bottom:8px;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line)}
-.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--bad);color:#fff}
-.heads{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.head{font-size:1.7rem;padding:10px 0;background:var(--bg);border:2px solid var(--line);border-radius:14px}
-.head.on{border-color:var(--gold);background:var(--gold);box-shadow:0 0 14px var(--gold)}
-.head.dead{opacity:.5}
-.pad{position:relative;height:300px;background:var(--bg);border:2px dashed var(--line);border-radius:14px;overflow:hidden}
-.deer{position:absolute;font-size:2.4rem;background:none;padding:0;filter:drop-shadow(0 0 8px var(--gold))}
-.c{text-align:center}.big{font-size:1.3rem;font-weight:700}
-.ab{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.cl{aspect-ratio:1;padding:2px;background:var(--bg);color:var(--mute);border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.95rem}.cl.sf{background:var(--line)}.cl.hl{outline:3px solid var(--gold)}.tk{font-size:1.4rem;line-height:1}.tA{color:#e53935}.tB{color:#1e88e5}.tk.sh::after{content:"🔱";font-size:.6rem}.pw{display:flex;gap:6px}.pw button{flex:1;font-size:.8rem;padding:9px 4px}
-#snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:20;padding:8px 10px}
-.pf{position:fixed;left:50%;top:45%;font-size:1.6rem;pointer-events:none;z-index:30;animation:fly 1.2s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);z-index:30;background:var(--acc);color:var(--bg);padding:10px 18px;border-radius:24px;font-weight:700;white-space:nowrap;animation:pop 1.7s ease forwards}
-@keyframes pop{0%{transform:translateX(-50%) scale(.5);opacity:0}15%{transform:translateX(-50%) scale(1.1);opacity:1}85%{opacity:1}100%{transform:translateX(-50%) scale(1);opacity:0}}
-.shake{animation:sh .4s}
-.cws{margin:6px 0 2px;min-height:54px}.cw{display:inline-block;width:32px;height:44px;border-radius:50%/58%;margin:0 6px;position:relative;box-shadow:0 2px 4px rgba(0,0,0,.3)}
-.cw.up{background:#f3e3c0;border:2px solid #b8864b}.cw.up::after{content:"";position:absolute;left:50%;top:18%;width:7px;height:64%;margin-left:-3.5px;border-radius:50%;background:#7a4a1e}
-.cw.dn{background:#c98a45;border:2px solid #8a5a28}.cw.dn::after{content:"";position:absolute;left:50%;top:15%;width:2px;height:70%;margin-left:-1px;background:#f0c88a;border-radius:2px}
-.cw.roll{animation:tumble .85s cubic-bezier(.3,.7,.4,1)}
-@keyframes tumble{0%{transform:translateY(-90px) rotate(0) scaleX(1);opacity:0}30%{opacity:1}55%{transform:translateY(0) rotate(420deg) scaleX(.5)}75%{transform:translateY(-22px) rotate(560deg) scaleX(1)}100%{transform:translateY(0) rotate(720deg) scaleX(1)}}
-.ar{font-size:.8rem;opacity:.45}
-.wc{display:inline-block;width:25px;height:25px;border-radius:50%;position:relative;margin:1px;border:2px solid rgba(60,25,5,.4);box-shadow:inset -3px -4px 6px rgba(0,0,0,.45),inset 2px 2px 4px rgba(255,255,255,.35),0 2px 3px rgba(0,0,0,.45);vertical-align:middle}
-.wc i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:inset -1px -1px 2px rgba(0,0,0,.45),inset 1px 1px 1px rgba(255,255,255,.55)}
-.wc{background:radial-gradient(circle at 35% 30%,var(--l),var(--b) 72%)}.wc i{background:var(--k)}
-.tm{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:25;min-width:190px;text-align:center;background:var(--card);color:var(--text);border:2px solid var(--acc);border-radius:20px;padding:8px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.tm i{display:block;height:5px;border-radius:3px;background:var(--acc);margin-top:5px;transition:width .25s linear}
-.tm.low{border-color:var(--bad);color:var(--bad)}.tm.low i{background:var(--bad)}
-.cdn{display:flex;gap:8px;justify-content:center;margin-top:6px}.cdn span{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-width:58px}.cdn b{display:block;font-size:1.4rem;color:var(--acc)}.cdn small{color:var(--mute)}
-.cl.many .wc{width:15px;height:15px;margin:0;border-width:1px}.cl.many .wc i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
-.wc.sh::after{content:"🔱";position:absolute;right:-7px;top:-9px;font-size:.7rem}
-@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+:root{
+  --bg:#0d1713;
+  --bg-soft:#14221c;
+  --card:#192a23;
+  --card-2:#22382f;
+  --text:#f7f1e3;
+  --mute:#b8cabf;
+  --acc:#d96234;
+  --acc-2:#b2471f;
+  --gold:#e9bc54;
+  --gold-deep:#a97a20;
+  --line:#385648;
+  --ok:#3c9d67;
+  --bad:#d25349;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{
+  min-height:100%;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-behavior:smooth;
+  overscroll-behavior-y:contain;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -8%,rgba(60,157,103,.24),transparent 65%),
+    radial-gradient(circle at 85% 18%,rgba(233,188,84,.12),transparent 45%),
+    linear-gradient(180deg,#12221b 0%,#0d1713 58%,#09110e 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:"Plus Jakarta Sans","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.45;
+  -webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+main{
+  width:100%;
+  max-width:820px;
+  margin:0 auto;
+  padding:clamp(10px,3vw,22px);
+  padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+}
+header{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:14px 14px 16px;
+  margin-bottom:14px;
+  border:1px solid rgba(233,188,84,.3);
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(28,48,39,.95),rgba(17,30,24,.98));
+  box-shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(247,241,227,.08);
+}
+header:before{
+  content:"🌿  మామిడి తోరణం · పల్లెటూరి సంప్రదాయం  🌿";
+  display:block;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--gold);
+  letter-spacing:.06em;
+  margin-bottom:8px;
+  text-shadow:0 0 14px rgba(233,188,84,.3);
+}
+h1{
+  font-family:"Cinzel","Noto Sans Telugu",serif;
+  font-size:clamp(1.3rem,4.5vw,1.85rem);
+  font-weight:700;
+  letter-spacing:.02em;
+  margin:6px 0 4px;
+  color:#f9df94;
+  text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 24px rgba(60,157,103,.25);
+  line-height:1.25;
+}
+h2{font-size:1.12rem;font-weight:700;margin:0 0 6px;color:#f6e2a7;letter-spacing:.01em}
+h3{font-size:1rem;font-weight:700;margin:0 0 10px;color:#f6e2a7}
+.s{color:var(--mute);font-size:.88rem;margin:0 0 10px}
+.c{text-align:center}
+.big{font-size:1.22rem;font-weight:700}
+.hide{display:none!important}
 
-/* Gavalu (cowrie) shells */
+/* Cards & Inputs */
+.card{
+  background:linear-gradient(155deg,rgba(27,45,37,.96),rgba(18,31,26,.98));
+  border:1px solid rgba(233,188,84,.28);
+  border-radius:18px;
+  padding:clamp(13px,3vw,18px);
+  margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+  color:var(--text);
+}
+input,select,textarea{
+  font:inherit;
+  font-size:16px;
+  width:100%;
+  min-height:46px;
+  padding:11px 13px;
+  border-radius:11px;
+  border:1px solid rgba(233,188,84,.38);
+  background:#101d17;
+  color:var(--text);
+  margin-bottom:10px;
+  touch-action:manipulation;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+input::placeholder{color:#849c8f}
+select{cursor:pointer}
+button{
+  font:inherit;
+  font-weight:600;
+  min-height:46px;
+  padding:11px 15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#e26c3d,#bf4920);
+  color:#fffaf0;
+  cursor:pointer;
+  touch-action:manipulation;
+  box-shadow:0 3px 0 #702912,0 6px 16px rgba(0,0,0,.28);
+  transition:transform .12s ease,filter .15s ease,box-shadow .12s ease;
+}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #702912}
+button:disabled{opacity:.52;cursor:not-allowed}
+button.g{
+  background:#21362c;
+  color:var(--text);
+  border:1px solid rgba(233,188,84,.38);
+  box-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+button.gold{
+  background:linear-gradient(135deg,#f8db82,#d89d2b);
+  color:#251908;
+  box-shadow:0 3px 0 #845c12,0 6px 14px rgba(0,0,0,.25);
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #ffe08a;
+  outline-offset:2px;
+}
+.full{width:100%;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:stretch}
+.row>*{flex:1;min-width:0}
+
+/* Music toggle */
+#snd{
+  position:fixed;
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  right:12px;
+  z-index:30;
+  min-height:42px;
+  min-width:42px;
+  padding:8px 11px;
+  border-radius:999px;
+  background:rgba(20,34,28,.88);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(233,188,84,.45);
+  box-shadow:0 6px 18px rgba(0,0,0,.4);
+}
+
+/* Cinematic Palletooru Showcase */
+.cinema-scene{
+  position:relative;
+  height:clamp(170px,32vw,230px);
+  margin:2px 0 12px;
+  border-radius:14px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(233,188,84,.38);
+  background:linear-gradient(180deg,#12292d 0%,#26584b 44%,#d88f4c 82%,#ebba6b 100%);
+  box-shadow:inset 0 -30px 45px rgba(13,23,19,.85),0 10px 26px rgba(0,0,0,.35);
+}
+.cinema-scene:before{
+  content:"";
+  position:absolute;
+  left:-8%;right:-8%;bottom:-24%;height:70%;
+  background:#1c352a;
+  clip-path:polygon(0 45%,16% 22%,29% 38%,44% 10%,58% 32%,75% 15%,100% 40%,100% 100%,0 100%);
+}
+.cinema-scene:after{
+  content:"";
+  position:absolute;
+  left:-4%;right:-4%;bottom:-38%;height:72%;
+  background:#102119;
+  clip-path:polygon(0 40%,20% 18%,38% 44%,57% 20%,76% 36%,100% 10%,100% 100%,0 100%);
+}
+.cinema-scene .moon{
+  position:absolute;right:12%;top:11%;font-size:2.3rem;color:#fff2bd;
+  text-shadow:0 0 26px rgba(255,235,165,.55);
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+.cinema-scene .hut,.cinema-scene .tree,.cinema-scene .lamp{
+  position:absolute;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));
+}
+.cinema-scene .hut-a{left:14%;bottom:24%;font-size:clamp(2rem,6vw,3.1rem)}
+.cinema-scene .hut-b{right:20%;bottom:24%;font-size:clamp(1.7rem,5vw,2.7rem)}
+.cinema-scene .tree-a{left:3%;bottom:20%;font-size:clamp(2rem,6vw,3.1rem)}
+.cinema-scene .tree-b{right:3%;bottom:20%;font-size:clamp(2rem,6vw,3.1rem)}
+.cinema-scene .lamp-a{left:38%;bottom:18%;font-size:1.35rem;animation:lampGlow 2.4s ease-in-out infinite alternate}
+.cinema-scene .lamp-b{right:38%;bottom:18%;font-size:1.3rem;animation:lampGlow 2.8s ease-in-out infinite alternate}
+.scene-badge{
+  position:absolute;z-index:3;left:12px;top:12px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(13,23,19,.62);backdrop-filter:blur(6px);
+  border:1px solid rgba(233,188,84,.4);
+  font-size:.74rem;font-weight:600;letter-spacing:.04em;color:#f9df94;
+}
+.scene-caption{
+  position:absolute;z-index:4;bottom:9px;left:0;right:0;
+  text-align:center;font-size:.84rem;font-weight:600;letter-spacing:.05em;
+  color:#fff4d4;text-shadow:0 2px 6px rgba(0,0,0,.92);
+}
+@keyframes moonGlow{to{filter:brightness(1.22);transform:translateY(-3px)}}
+@keyframes lampGlow{to{filter:drop-shadow(0 0 8px #ffd57e);transform:scale(1.06)}}
+
+.pb{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.84rem;margin-top:8px}
+.pb span{opacity:.85;color:#f3c45b;animation:pbg 10s infinite}
+.pb span:nth-child(2){animation-delay:2s}.pb span:nth-child(3){animation-delay:4s}.pb span:nth-child(4){animation-delay:6s}.pb span:nth-child(5){animation-delay:8s}
+@keyframes pbg{0%,18%{opacity:1;text-shadow:0 0 10px var(--gold);transform:scale(1.08)}28%,100%{opacity:.65;text-shadow:none;transform:none}}
+
+/* Three-mode Home Screen */
+.home-modes{
+  background:linear-gradient(155deg,rgba(27,45,37,.96),rgba(17,29,24,.98));
+}
+.mode-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
+.mode-card{
+  display:grid;
+  grid-template-columns:52px 1fr;
+  grid-template-rows:auto auto auto;
+  column-gap:13px;
+  align-items:center;
+  text-align:left;
+  padding:14px;
+  border:1px solid rgba(233,188,84,.38);
+  border-radius:16px;
+  background:linear-gradient(125deg,#22382f,#15241e 82%);
+  color:var(--text);
+  box-shadow:0 4px 0 #0c1612,0 10px 20px rgba(0,0,0,.28);
+  min-height:94px;
+}
+.mode-card:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.mode-icon{
+  grid-row:1/4;
+  display:grid;
+  place-items:center;
+  font-size:1.85rem;
+  width:50px;height:50px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f8df90,#d89d2b);
+  color:#251908;
+  box-shadow:inset 0 1px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.3);
+}
+.mode-card b{font-size:1.02rem;color:#f6e2a7}
+.mode-card small{font-size:.82rem;color:#c2d4c8;font-weight:400;line-height:1.3}
+.mode-cta{font-size:.78rem;color:#f0c360;margin-top:4px;font-weight:600}
+.mode-panel{
+  margin-top:14px;
+  padding:14px;
+  border:1px solid rgba(233,188,84,.35);
+  border-radius:14px;
+  background:rgba(12,22,18,.72);
+}
+
+/* Game Hub Grid */
+#hub .games-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+.game{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  width:100%;
+  min-height:74px;
+  padding:12px 13px;
+  margin-bottom:0;
+  background:linear-gradient(115deg,#233a30,#16261f 78%);
+  color:var(--text);
+  border:1px solid rgba(233,188,84,.35);
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+@media(hover:hover){.game:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.32)}}
+.game span.i{font-size:1.9rem;width:2.3rem;flex:0 0 2.3rem;text-align:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.game small{display:block;font-weight:400;color:var(--mute);line-height:1.35;margin-top:2px;font-size:.82rem}
+
+/* Leaderboard */
+.lb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(233,188,84,.3)}
+.lb:last-child{border:0}
+.lb small{color:var(--mute)}
+
+/* Quiz & Archery & Catch */
+.bar{height:8px;background:rgba(233,188,84,.25);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:100%}
+.opt{display:block;width:100%;margin-bottom:8px;text-align:left;background:#1d3028;color:var(--text);border:1px solid rgba(233,188,84,.35);box-shadow:none}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.heads{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:100%}
+.head{min-width:0;font-size:1.6rem;padding:10px 0;background:#1d3028;border:2px solid rgba(233,188,84,.35);border-radius:14px;box-shadow:none}
+.head.on{border-color:var(--gold);background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.head.dead{opacity:.48}
+.pad{position:relative;height:clamp(220px,58vw,330px);background:#101d17;border:2px dashed rgba(233,188,84,.4);border-radius:14px;overflow:hidden;touch-action:manipulation}
+.deer{position:absolute;font-size:2.4rem;background:none;box-shadow:none!important;padding:0;min-height:48px;min-width:48px;filter:drop-shadow(0 0 8px var(--gold))}
+
+/* Stage & Overflow safety */
+#stage{min-width:0;overflow-wrap:anywhere}
+#stage canvas,#stage svg,#stage img{max-width:100%;height:auto}
+
+/* Ashta Chamma Board */
+.abw{padding:4px 0 14px}
+.ab{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:clamp(2px,1vw,5px);
+  max-width:100%;
+  padding:8px;
+  margin:10px 0;
+  background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),radial-gradient(circle at 72% 62%,rgba(255,235,200,.12) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);
+  background-size:16px 16px,21px 21px,auto;
+  border:4px solid #ffd54f;
+  border-radius:10px;
+  box-shadow:0 16px 26px rgba(0,0,0,.45),0 5px 0 #b88224;
+}
+.cl{
+  aspect-ratio:1;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  padding:2px;
+  background:rgba(90,50,20,.24);
+  border:2px solid #ffd54f;
+  border-radius:5px;
+  color:rgba(255,250,235,.95);
+  box-shadow:inset 0 0 6px rgba(60,30,10,.45),0 2px 0 #c58f00;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  font-size:clamp(.68rem,3vw,.95rem);
+}
+.cl.sf{background:rgba(255,213,79,.3);font-weight:800}
+.cl.hl{outline:3px solid #fff3b0;outline-offset:-2px}
+.ar{font-size:.8rem;opacity:.75;color:#fff8e6}
+.cl .el{font-size:1.15rem;line-height:1}
+.ab.n7 .el{font-size:.85rem}
+.ab.n7 .wc{width:18px;height:18px;margin:0}
+.ab.n7 .cl{border-width:1px}
+.ab.n7 .wc.sh::after{font-size:.55rem;right:-5px;top:-7px}
+.pw{display:flex;gap:6px;flex-wrap:wrap}
+.pw button{flex:1;min-width:72px;font-size:.85rem;padding:9px 6px}
+
+/* Wooden Coins */
+.wc{
+  display:inline-block;width:24px;height:24px;border-radius:50%;position:relative;margin:1px;
+  border:2px solid rgba(255,213,79,.85);
+  background:radial-gradient(circle at 35% 30%,var(--l),var(--b) 72%);
+  box-shadow:inset -2px -3px 5px rgba(0,0,0,.4),inset 2px 2px 3px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.4);
+  vertical-align:middle;
+}
+.wc i{
+  position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:var(--k);box-shadow:inset -1px -1px 2px rgba(0,0,0,.45),inset 1px 1px 1px rgba(255,255,255,.55);
+}
+.cl.many .wc{width:15px;height:15px;margin:0;border-width:1px}
+.cl.many .wc i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+.wc.sh::after{content:"🔱";position:absolute;right:-7px;top:-9px;font-size:.7rem}
+
+/* Village Banner */
+.vil{position:relative;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-end;font-size:1.55rem;line-height:1.1;padding:8px 6px 0;margin-top:8px;border-radius:14px 14px 0 0;background:linear-gradient(#ff9a56,#ffd89b 70%,#fff0c9)}
+.vil .mv{position:absolute;bottom:0;left:-10%;font-size:1.25rem;animation:walk 14s linear infinite}
+@keyframes walk{to{left:105%}}
+
+/* Gavalu (Cowrie) Shells */
+.cws{margin:6px 0 2px;min-height:48px}
 .gs{position:relative;display:inline-block;width:46px;height:66px;margin:4px 7px;border-radius:50%/60%;background:radial-gradient(ellipse at 40% 32%,#fffbd0,#ece08f 55%,#c9b95a);border:2px solid #b9a94d;box-shadow:inset -4px -6px 8px rgba(120,100,20,.35),0 5px 6px rgba(0,0,0,.4)}
 .gs.sm{width:30px;height:44px;margin:0 5px;border-width:1px}
 .gs.up::after{content:"";position:absolute;left:50%;top:14%;width:10px;height:72%;margin-left:-5px;border-radius:6px;background:repeating-linear-gradient(0deg,#efe6bb 0 2px,#3a1f2e 2px 6px);box-shadow:0 0 0 2px #cdbf7c,inset 0 0 3px #000}
 .gs.sm.up::after{width:7px;margin-left:-3.5px}
 .gs.dn::after{content:"";position:absolute;left:50%;top:50%;width:56%;height:52%;margin:-26% 0 0 -28%;border-radius:50%;background:radial-gradient(#d9d06c,#bcb04a 70%,transparent);opacity:.75}
 .gs.roll{animation:tumble .9s cubic-bezier(.3,.7,.4,1)}
-/* Deepavali 3D look */
+@keyframes tumble{0%{transform:translateY(-90px) rotate(0) scaleX(1);opacity:0}30%{opacity:1}55%{transform:translateY(0) rotate(420deg) scaleX(.5)}75%{transform:translateY(-22px) rotate(560deg) scaleX(1)}100%{transform:translateY(0) rotate(720deg) scaleX(1)}}
+
+/* Turn Timer, Popups, Toasts & Effects */
+.tm{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  transform:translateX(-50%);z-index:25;min-width:190px;text-align:center;
+  background:var(--card);color:var(--text);border:2px solid var(--acc);
+  border-radius:20px;padding:8px 16px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.tm i{display:block;height:5px;border-radius:3px;background:var(--acc);margin-top:5px;transition:width .25s linear}
+.tm.low{border-color:var(--bad);color:var(--bad)}
+.tm.low i{background:var(--bad)}
+.pf{position:fixed;left:50%;top:45%;font-size:1.6rem;pointer-events:none;z-index:30;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);z-index:30;background:var(--acc);color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:pop 1.7s ease forwards}
+@keyframes pop{0%{transform:translateX(-50%) scale(.5);opacity:0}15%{transform:translateX(-50%) scale(1.06);opacity:1}85%{opacity:1}100%{transform:translateX(-50%) scale(1);opacity:0}}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 #pops{position:fixed;left:50%;top:36%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:90vw;max-width:420px}
-.pop{pointer-events:auto;background:var(--card);color:var(--text);border:3px solid var(--gold);border-radius:20px;padding:12px 22px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:popin .35s cubic-bezier(.2,1.4,.4,1)}
-.pop.dmg{border-color:var(--bad)}.pop b{font-size:1.15rem}
+.pop{
+  pointer-events:auto;
+  background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),radial-gradient(circle at 72% 62%,rgba(255,235,200,.12) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);
+  background-size:16px 16px,21px 21px,auto;
+  color:#fff8e6;border:4px solid #ffd54f;border-radius:20px;padding:12px 22px;text-align:center;
+  box-shadow:0 0 0 3px #d99a00,0 14px 30px rgba(0,0,0,.5);
+  animation:popin .35s cubic-bezier(.2,1.4,.4,1);
+}
+.pop::before{content:"\1F33E\1F6D6\1F334\1F6D6\1F33E";display:block;font-size:1.15rem;letter-spacing:6px;margin-bottom:4px}
+.pop.dmg{box-shadow:0 0 0 3px #d99a00,0 0 24px rgba(229,57,53,.75),0 14px 30px rgba(0,0,0,.5)}
+.pop b{font-size:1.15rem}
 @keyframes popin{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .ft{position:fixed;z-index:35;font-weight:800;color:var(--gold);text-shadow:0 2px 3px rgba(0,0,0,.7);pointer-events:none;white-space:nowrap;animation:ftup 1s ease-out forwards}
 @keyframes ftup{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-55px);opacity:0}}
-body{background:radial-gradient(circle at 50% -8%,rgba(255,193,7,.28),transparent 55%),var(--bg);background-attachment:fixed}
-button{box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
-button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
-.card{box-shadow:0 6px 0 rgba(0,0,0,.12),0 16px 26px rgba(0,0,0,.2)}
-.game{transform:perspective(600px) rotateX(2deg)}
-.deer{box-shadow:none!important}
-.abw{perspective:700px;padding:4px 0 18px}
-.abw .ab{transform:rotateX(24deg);transform-style:preserve-3d;transform-origin:50% 75%;padding:8px;margin:10px 0;background:linear-gradient(135deg,#9a6330,#5d3a1a);border-radius:14px;box-shadow:0 22px 30px rgba(0,0,0,.45),0 6px 0 #3e2510}
-.cl{transform-style:preserve-3d;box-shadow:0 3px 0 rgba(0,0,0,.3)}
-.cl .wc{transform:translateZ(12px);box-shadow:inset -3px -4px 6px rgba(0,0,0,.45),inset 2px 2px 4px rgba(255,255,255,.35),0 7px 5px rgba(0,0,0,.5)}
-#hero canvas{display:block;margin:0 auto;max-width:100%}
+
+/* Carrom */
 .crw{background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,auto;border:4px solid #ffd54f;border-radius:14px;padding:8px;box-shadow:0 0 0 3px #d99a00,0 14px 24px rgba(0,0,0,.4)}
 #crr{width:100%}
-/* Village mud ground */
-.abw .ab{background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),radial-gradient(circle at 72% 62%,rgba(255,235,200,.12) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,21px 21px,auto;border-radius:6px 6px 14px 14px;box-shadow:0 22px 30px rgba(0,0,0,.45),0 6px 0 #5a3719}
-.cl{background:rgba(90,50,20,.22);border:2px solid rgba(255,250,235,.88);border-radius:3px;color:rgba(255,250,235,.95);box-shadow:inset 0 0 6px rgba(60,30,10,.5)}
-.cl.sf{background:rgba(255,250,235,.16);font-weight:800}
-.ar{opacity:.75;color:#fff8e6}
-.vil{position:relative;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-end;font-size:1.7rem;line-height:1.1;padding:8px 6px 0;margin-top:8px;border-radius:16px 16px 0 0;background:linear-gradient(#ff9a56,#ffd89b 70%,#fff0c9)}
-.vil .mv{position:absolute;bottom:0;left:-10%;font-size:1.3rem;animation:walk 14s linear infinite}
-@keyframes walk{to{left:105%}}
-/* Yellow borders + village mud popups */
-.abw .ab{border:4px solid #ffd54f;box-shadow:0 22px 30px rgba(0,0,0,.45),0 6px 0 #d99a00}
-.cl{border-color:#ffd54f;box-shadow:inset 0 0 6px rgba(60,30,10,.45),0 3px 0 #c58f00}
-.wc{border-color:rgba(255,213,79,.85)}
-.pop{background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),radial-gradient(circle at 72% 62%,rgba(255,235,200,.12) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,21px 21px,auto;color:#fff8e6;border:4px solid #ffd54f;box-shadow:0 0 0 3px #d99a00,0 14px 30px rgba(0,0,0,.5)}
-.pop::before{content:"\1F33E\1F6D6\1F334\1F6D6\1F33E";display:block;font-size:1.2rem;letter-spacing:6px;margin-bottom:4px}
-.pop.dmg{border-color:#ffd54f;box-shadow:0 0 0 3px #d99a00,0 0 24px rgba(229,57,53,.75),0 14px 30px rgba(0,0,0,.5)}
 
-/* Golilla Atta: natural glass marbles + visible jump physics */
-
-/* Indian mythology memory-match game */
+/* Memory Match */
 .memgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:12px auto}
 .memcard{aspect-ratio:3/4;min-height:72px;padding:5px;border:2px solid #ffd54f;border-radius:12px;background:linear-gradient(145deg,#8b451f,#5d2d16);color:#fff8e6;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden}
 .memcard .mi{font-size:clamp(1.45rem,7vw,2.2rem);line-height:1.1}
 .memcard small{font-size:clamp(.58rem,2.5vw,.75rem);line-height:1.1;overflow-wrap:anywhere}
 .memcard.revealed,.memcard.matched{background:linear-gradient(145deg,#fff3c4,#f9c74f);color:#48220c;border-color:#e65100}
 .memcard.matched{opacity:.82;box-shadow:inset 0 0 0 2px #2e7d32}
-.memcard:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
-@media(max-width:360px){.memgrid{gap:5px}.memcard{min-height:62px;border-radius:9px}}
 
+/* Golilla Atta (Brainvita) */
 .gb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px;max-width:380px;margin:8px auto;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,auto;border:4px solid #ffd54f;border-radius:18px;box-shadow:0 0 0 3px #d99a00,0 14px 24px rgba(0,0,0,.4)}
-.gc{aspect-ratio:1;border:0;padding:0;border-radius:50%;background:none;box-shadow:none;position:relative;display:block;width:100%}
+.gc{aspect-ratio:1;min-height:0;border:0;padding:0;border-radius:50%;background:none;box-shadow:none;position:relative;display:block;width:100%}
 .gc.none{visibility:hidden}
 .gc.hole{background:radial-gradient(circle at 50% 40%,#2a170a,#5a3719 85%);box-shadow:inset 0 3px 6px rgba(0,0,0,.75)}
 .gc.m{background:radial-gradient(circle at 27% 22%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.72) 7%,transparent 18%),radial-gradient(circle at 35% 30%,var(--mc) 0 22%,var(--md) 62%,#171717 100%);border:1px solid rgba(255,255,255,.72);box-shadow:inset -4px -5px 8px rgba(0,0,0,.52),inset 3px 3px 5px rgba(255,255,255,.55),0 5px 7px rgba(0,0,0,.62);transition:transform .16s,filter .16s}
@@ -135,12 +456,8 @@ button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0
 .gc.m.sel{transform:scale(1.14) translateY(-3px);outline:3px solid #ffd54f}
 .gc.hole.tgt{outline:3px dashed #ffd54f;animation:gpulse .7s infinite alternate}
 @keyframes gpulse{to{box-shadow:inset 0 3px 6px rgba(0,0,0,.75),0 0 14px #ffd54f}}
-.ab.n7 .wc{width:19px;height:19px;margin:0}.ab.n7 .cl{border-width:1px}.ab.n7 .wc.sh::after{font-size:.55rem;right:-5px;top:-7px}
 
-/* flat board (no 3D) + Satyabhama animation */
-.abw{perspective:none!important}.abw .ab{transform:none!important;transform-style:flat!important}
-.cl{transform-style:flat!important}.cl .wc{transform:none!important;box-shadow:inset -2px -3px 5px rgba(0,0,0,.4),inset 2px 2px 3px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.4)!important}
-.cl.sf{background:rgba(255,213,79,.3)!important}
+/* Satyabhama Animation */
 .nk{position:relative;height:74px;font-size:2.3rem;display:flex;justify-content:space-between;align-items:center;padding:0 14px}
 .nk .sb{animation:sbpose .9s ease-out}
 @keyframes sbpose{0%{transform:scale(.6)}40%{transform:scale(1.2) rotate(-6deg)}100%{transform:none}}
@@ -155,107 +472,41 @@ button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0
 /* SOS */
 .sosw{position:relative;max-width:420px;margin:0 auto}
 .sosb{display:grid;gap:3px;padding:8px;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.14) 0 2px,transparent 3px),linear-gradient(135deg,#b07a44,#8b5a2b 55%,#a06a38);background-size:16px 16px,auto;border:4px solid #ffd54f;border-radius:14px;box-shadow:0 0 0 3px #d99a00,0 14px 24px rgba(0,0,0,.4)}
-.sosc{aspect-ratio:1;padding:0;font-size:1.4rem;line-height:1;background:rgba(90,50,20,.25);border:2px solid #ffd54f;border-radius:4px;box-shadow:none;color:#fff8e6}
+.sosc{aspect-ratio:1;min-height:0;padding:0;font-size:1.35rem;line-height:1;background:rgba(90,50,20,.25);border:2px solid #ffd54f;border-radius:4px;box-shadow:none;color:#fff8e6}
 .sosv{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none}
-.pb{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.85rem;margin-top:6px}
-.pb span{opacity:.85;color:#f3c45b;animation:pbg 10s infinite}.pb span:nth-child(2){animation-delay:2s}.pb span:nth-child(3){animation-delay:4s}.pb span:nth-child(4){animation-delay:6s}.pb span:nth-child(5){animation-delay:8s}
-@keyframes pbg{0%,18%{opacity:1;text-shadow:0 0 10px var(--gold);transform:scale(1.14)}28%,100%{opacity:.6;text-shadow:none;transform:none}}
-.cl .el{font-size:1.2rem;line-height:1}.ab.n7 .el{font-size:.9rem}
 
-/* 1990s Andhra–Telangana village visual skin */
-:root{--bg:#ead7b2;--card:#fff5df;--text:#392719;--mute:#76583d;--acc:#8b3f20;--gold:#d69b32;--line:#c6a477;--ok:#41633d;--bad:#9f3025;color-scheme:light}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse at 15% 10%,rgba(255,249,222,.9),transparent 38%),linear-gradient(180deg,#e8d3a8 0%,#d6b17b 100%);font-family:system-ui,-apple-system,"Noto Sans Telugu","Nirmala UI",sans-serif}
-main{max-width:760px;padding:14px}
-header{position:relative;padding:14px 10px 18px;margin-bottom:10px;border:2px solid #9b6b3b;border-radius:16px;background:linear-gradient(180deg,rgba(255,246,218,.95),rgba(218,182,123,.94));box-shadow:inset 0 0 0 4px rgba(120,75,36,.08),0 7px 16px #55381c20}
-header:before{content:"🌿  మామిడి తోరణం  🌿";display:block;font-size:.8rem;color:#496344;letter-spacing:.06em;margin-bottom:6px}
-h1{color:#76371d;text-shadow:1px 1px #f6dfaa;line-height:1.25}
-.card{background:linear-gradient(145deg,#fff7e5,#f0dfbd);border:1px solid #b98b55;border-radius:12px;box-shadow:0 5px 12px rgba(73,45,20,.12),inset 0 1px rgba(255,255,255,.8)}
-button{background:#8b3f20;color:#fff4dc;border-radius:8px;box-shadow:0 2px 0 #5f2b18;touch-action:manipulation}
-button.g{background:#ead7b2;color:#392719;border:1px solid #b98b55;box-shadow:none}
-button.gold{background:#e0b04c;color:#392719}
-input{background:#fff9e9;border-color:#b98b55;color:#392719;border-radius:7px}
-.game{background:linear-gradient(110deg,#f8e9c9,#e8d0a2);border:1px solid #b98b55;border-radius:9px;color:#392719}
-.game span.i{filter:drop-shadow(1px 2px 1px #8a653b55)}
-.lb{border-bottom:1px dashed #c6a477}
-@media(max-width:420px){main{padding:9px}header{padding:12px 8px}h1{font-size:1.25rem}.card{padding:11px}}
+/* Footer note */
+#ads-note{background:transparent;border:1px dashed rgba(185,135,75,.28);box-shadow:none;padding:10px 14px;opacity:.78}
 
-/* Cinematic village-night interface + accessible contrast */
-:root{--bg:#211b2b;--card:#302638;--text:#fff4dc;--mute:#dfc9a4;--acc:#e56b3f;--gold:#f3c45b;--line:#70513f;--ok:#91c987;--bad:#ff9384;color-scheme:dark}
-body{background:#1b1722;background-image:radial-gradient(ellipse at 50% -10%,#6b3d34 0%,transparent 48%),linear-gradient(180deg,#211b2b 0%,#17151c 100%);color:var(--text)}
-main{max-width:820px;padding:clamp(10px,3vw,22px)}
-header{overflow:hidden;border:1px solid #a66e48;background:linear-gradient(180deg,#392938,#27202b 80%);box-shadow:0 16px 40px #0005,inset 0 0 0 1px #f3c45b22}
-header:before{color:#f3c45b;text-shadow:0 0 12px #f3c45b66}
-h1{color:#ffe0a0;text-shadow:0 2px 18px #ff8a4b55}
-.card{background:linear-gradient(145deg,#352a38,#29222e);border-color:#654a4b;box-shadow:0 10px 24px #0003,inset 0 1px #ffffff0a;color:var(--text)}
-button{background:linear-gradient(135deg,#f08a4b,#c94d32);color:#fffaf0;box-shadow:0 3px 0 #7b3328,0 5px 14px #0002}
-button.g{background:#39303d;color:#fff4dc;border-color:#725766;box-shadow:none}
-button.gold{background:linear-gradient(135deg,#ffdc7c,#e5a936);color:#352313;box-shadow:0 3px 0 #8e6126}
-input{background:#211b27;color:#fff4dc;border-color:#725766}
-.game{background:linear-gradient(115deg,#40313d,#2d2633);color:#fff4dc;border-color:#735657;min-height:68px;transition:transform .18s,border-color .18s,filter .18s}
-.game:hover,.game:focus-visible{transform:translateY(-2px);border-color:#f3c45b;filter:brightness(1.12)}
-button:focus-visible,input:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
-.s{color:#dfc9a4}
-.cinema-scene{position:relative;height:clamp(150px,30vw,230px);margin:4px 0 12px;border-radius:12px;overflow:hidden;border:1px solid #c08055;background:linear-gradient(180deg,#201e3c 0%,#5a3548 48%,#df8b54 100%);box-shadow:inset 0 -22px 35px #231a2b}
-.cinema-scene:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-28%;height:72%;background:#292c2b;clip-path:polygon(0 45%,16% 22%,29% 38%,44% 8%,58% 32%,75% 15%,100% 40%,100% 100%,0 100%);}
-.cinema-scene:after{content:"";position:absolute;left:-4%;right:-4%;bottom:-39%;height:73%;background:#171f1d;clip-path:polygon(0 40%,20% 18%,38% 44%,57% 20%,76% 36%,100% 10%,100% 100%,0 100%);}
-.cinema-scene .moon{position:absolute;right:13%;top:10%;font-size:2.4rem;color:#ffe9ac;text-shadow:0 0 24px #ffe5a055;animation:moonGlow 4s ease-in-out infinite alternate}
-.cinema-scene .hut,.cinema-scene .tree,.cinema-scene .lamp{position:absolute;z-index:2;filter:drop-shadow(0 4px 4px #0005)}
-.cinema-scene .hut-a{left:17%;bottom:24%;font-size:clamp(2rem,7vw,3.5rem)}.cinema-scene .hut-b{right:24%;bottom:24%;font-size:clamp(1.7rem,6vw,3rem)}
-.cinema-scene .tree-a{left:3%;bottom:20%;font-size:clamp(2rem,7vw,3.5rem)}.cinema-scene .tree-b{right:3%;bottom:20%;font-size:clamp(2rem,7vw,3.5rem)}
-.cinema-scene .lamp-a{left:39%;bottom:16%;font-size:1.25rem;animation:lampGlow 1.8s ease-in-out infinite alternate}.cinema-scene .lamp-b{right:40%;bottom:17%;font-size:1.15rem;animation:lampGlow 2.1s ease-in-out infinite alternate}
-.scene-caption{position:absolute;z-index:3;bottom:8px;left:0;right:0;text-align:center;font-size:.82rem;letter-spacing:.06em;color:#ffedc9;text-shadow:0 2px 5px #000}
-@keyframes moonGlow{to{filter:brightness(1.3);transform:translateY(-3px)}}@keyframes lampGlow{to{filter:drop-shadow(0 0 9px #ffb34f);transform:scale(1.08)}}
-@media(max-width:480px){.row{gap:6px}.row>*{min-width:0}button{padding:11px 10px}.game{gap:9px}.game span.i{font-size:1.7rem}.cinema-scene{border-radius:9px}}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-
-/* Chrome + mobile-first polish: stable viewport, tap targets, board overflow, cinematic contrast */
-:root{--bg:#17131b;--card:#241c25;--text:#fff4df;--mute:#d1bca7;--acc:#c94b2c;--gold:#f4c45b;--line:#674a3c;--ok:#287a50;--bad:#b83a37;color-scheme:dark}
-html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overscroll-behavior-y:contain}
-body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -12%,#56342b 0%,#211923 43%,#111017 100%);-webkit-tap-highlight-color:transparent}
-main{width:100%;max-width:760px;padding:clamp(10px,3vw,22px);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-header{padding:8px 0 14px}
-h1{color:#ffd779;text-shadow:0 2px 0 #5b281f,0 0 22px #ef8e3d44;line-height:1.25}
-.card{background:linear-gradient(145deg,rgba(52,38,43,.98),rgba(31,26,34,.98));border-color:#77513d;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0a}
-button,input,select,textarea{font:inherit;touch-action:manipulation}
-button{min-height:44px;box-shadow:0 3px 0 #0003;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-button:active{transform:translateY(1px) scale(.99);box-shadow:0 1px 0 #0003}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
-.game{min-height:74px;padding:12px;background:linear-gradient(110deg,#42303a,#29232e 72%);border:1px solid #775745;border-radius:14px;color:#fff5e6;box-shadow:0 5px 14px #0002}
-.game small{color:#e0c9b4;line-height:1.35;margin-top:3px}
-.game span.i{width:2.25rem;flex:0 0 2.25rem;text-align:center;filter:drop-shadow(0 3px 4px #0005)}
-input{min-height:44px}
-/* Keep game boards and grids within narrow Chrome viewports */
-.ab,.heads,.memgrid,.board,.grid{max-width:100%}
-.ab{gap:clamp(2px,1vw,5px)}
-.ab button,.ab .cl{min-width:0;overflow:hidden}
-#stage{min-width:0;overflow-wrap:anywhere}
-#stage canvas,#stage svg,#stage img{max-width:100%;height:auto}
-.pad{height:clamp(220px,58vw,340px);touch-action:manipulation}
-.cinema-scene{overflow:hidden;isolation:isolate;box-shadow:inset 0 -28px 45px #170e18aa,0 12px 30px #0003}
-@media(max-width:600px){main{padding:10px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.card{padding:12px;border-radius:14px}.row{flex-wrap:wrap}.row>*{min-width:min(100%,130px)}.game{gap:9px;margin-bottom:9px}.big{font-size:1.15rem}.pw{flex-wrap:wrap}.pw button{min-width:64px}.heads{gap:4px}.head{min-width:0;font-size:1.35rem;padding:9px 0}.ab .cl{font-size:clamp(.68rem,3vw,.95rem);border-radius:7px}}
-@media(max-width:360px){main{padding:8px}.game{padding:10px;font-size:.94rem}.game span.i{font-size:1.45rem;width:1.8rem;flex-basis:1.8rem}.row>*{min-width:100%}.pb{gap:4px;flex-wrap:wrap}}
-@media(hover:hover){.game:hover{transform:translateY(-2px);border-color:#f4c45b;box-shadow:0 9px 20px #0003}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.game{transition:none}}
-
-/* Three-mode cinematic home screen */
-.home-modes{background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--acc) 7%,var(--card)));}
-.mode-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
-.mode-card{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;padding:14px;border:1px solid #b9874b;border-radius:16px;background:linear-gradient(120deg,#3c2830,#241d29 80%);color:#fff4dc;box-shadow:0 5px 0 #160f18,0 12px 22px #0002;min-height:98px}
-.mode-icon{grid-row:1/4;display:grid;place-items:center;font-size:2rem;width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#ffe6a3,#d99a35);color:#3a2115;box-shadow:inset 0 1px #fff8}
-.mode-card b{font-size:1.04rem;color:#ffe09a}.mode-card small{font-size:.82rem;color:#e3d0c1;font-weight:400}.mode-cta{font-size:.78rem;color:#ffbd5c;margin-top:4px}
-.mode-card:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}.mode-card:active{transform:translateY(2px)}
-.mode-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.mode-panel h3{margin:0 0 10px;font-size:1rem}
-@media(min-width:430px){.mode-grid{grid-template-columns:1fr 1fr}.mode-card:last-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.mode-card{transition:none}}
-
+/* Responsive Breakpoints */
+@media(min-width:480px){
+  .mode-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:560px){
+  #hub .games-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .row{flex-wrap:wrap}
+  .row>*{min-width:min(100%,130px)}
+  .head{font-size:1.35rem;padding:9px 0}
+}
+@media(max-width:360px){
+  main{padding:8px}
+  .memgrid{gap:5px}
+  .memcard{min-height:62px;border-radius:9px}
+  .game{padding:10px;gap:9px}
+  .game span.i{font-size:1.55rem;width:1.9rem;flex-basis:1.9rem}
+  .row>*{min-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 <main>
-<button class="g" id="snd" aria-label="Toggle music">🔊</button><header><div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village evening"><span class="moon">☾</span><span class="hut hut-a">🏡</span><span class="hut hut-b">🏠</span><span class="tree tree-a">🌴</span><span class="tree tree-b">🌳</span><span class="lamp lamp-a">🪔</span><span class="lamp lamp-b">🪔</span><span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span></div><div id="emo" style="font-size:2rem">🪔✨🎆</div><h1>Digital Swami పల్లెటూరు ఆటలు</h1><p class="s">1990s Andhra &amp; Telangana Village Games · మన ఊరి ఆటలు, మన ఇంటి సందడి</p><div class="pb"><span>🌍 పృథ్వి</span><span>💧 జలం</span><span>🔥 అగ్ని</span><span>🌬️ వాయువు</span><span>🌌 ఆకాశం</span></div></header>
-<div class="card c" id="cd"></div>
+<button class="g" id="snd" aria-label="Toggle music">🔊</button><header><div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village evening"><span class="scene-badge">🌾 1990s పల్లెటూరు</span><span class="moon">☾</span><span class="hut hut-a">🏡</span><span class="hut hut-b">🏠</span><span class="tree tree-a">🌴</span><span class="tree tree-b">🌳</span><span class="lamp lamp-a">🌾</span><span class="lamp lamp-b">🌺</span><span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span></div><h1>Digital Swami పల్లెటూరు ఆటలు</h1><p class="s">1990s Andhra &amp; Telangana Village Games · మన ఊరి ఆటలు, మన ఇంటి సందడి</p><div class="pb"><span>🌍 పృథ్వి</span><span>💧 జలం</span><span>🔥 అగ్ని</span><span>🌬️ వాయువు</span><span>🌌 ఆకాశం</span></div></header>
 
 <section id="home" class="card home-modes">
   <h2>Choose your play mode</h2>
@@ -275,7 +526,7 @@ input{min-height:44px}
     <h3>📶 Hotspot / Same Wi-Fi</h3><input id="name" placeholder="Your player name" maxlength="14" autocomplete="off">
     <label for="lanHost" class="s" style="display:block;text-align:left">Host IP and port (WebSocket server required)</label><input id="lanHost" placeholder="e.g. 192.168.1.10:8787" value="" autocomplete="off" inputmode="url">
     <button class="full" id="create">🪔 Create room</button>
-    <div class="row"><input id="code" placeholder="4-letter room code" maxlength="4" autocomplete="off" style="text-transform:uppercase"><button class="gold" id="join" style="margin-bottom:8px">Join room</button></div>
+    <div class="row" style="margin-bottom:10px"><input id="code" placeholder="Room code" maxlength="4" autocomplete="off" style="text-transform:uppercase;margin-bottom:0"><button class="gold" id="join">Join room</button></div>
     <p class="s">Important: this page cannot host a multiplayer server by itself. Enter the private IP of a device running the game WebSocket server (for example 192.168.43.1:8787). A website domain is not your hotspot IP. Without a server, use Pass &amp; Play.</p>
     <button class="g full back-modes" type="button">← Back to modes</button>
   </div>
@@ -283,12 +534,11 @@ input{min-height:44px}
     <h3>🌐 Online Multiplayer</h3><input id="onlineName" placeholder="Your player name" maxlength="14" autocomplete="off">
     <label for="onlineHost" class="s" style="display:block;text-align:left">Online WebSocket server URL (must be deployed)</label><input
   id="onlineHost"
-  type="hidden"
+  type="url"
   value="wss://digital-swami-online.onrender.com/"
 >
-    <div class="row"><input id="onlineCode" placeholder="4-letter room code" maxlength="4" autocomplete="off" style="text-transform:uppercase"><button class="full" id="onlineCreate" type="button">
-  Create Online Room
-</button><button class="gold" id="onlineJoin" style="margin-bottom:8px">Join online</button></div>
+    <button class="full" id="onlineCreate" type="button">🪔 Create Online Room</button>
+    <div class="row" style="margin-bottom:10px"><input id="onlineCode" placeholder="Room code" maxlength="4" autocomplete="off" style="text-transform:uppercase;margin-bottom:0"><button class="gold" id="onlineJoin">Join online</button></div>
     <p class="s">Online play needs a deployed WebSocket room server and internet access. This HTML file alone does not provide that server.</p>
     <button class="g full back-modes" type="button">← Back to modes</button>
   </div>
@@ -297,7 +547,7 @@ input{min-height:44px}
     <label for="locals" class="s" style="display:block;text-align:left">Human player names (comma separated)</label>
     <input id="locals" placeholder="e.g. Swami, Ammu" autocomplete="off" maxlength="120">
     <label for="botCount" class="s" style="display:block;text-align:left;margin-top:8px">Optional computer / bot players</label>
-    <select id="botCount" class="full" aria-label="Number of optional bot players" style="margin-bottom:8px"><option value="0">No bots — humans only</option><option value="1">Add 1 bot</option><option value="2">Add 2 bots</option><option value="3">Add 3 bots</option><option value="4">Add 4 bots</option><option value="5">Add 5 bots</option><option value="6">Add 6 bots</option><option value="7">Add 7 bots</option></select>
+    <select id="botCount" class="full" aria-label="Number of optional bot players" style="margin-bottom:10px"><option value="0">No bots — humans only</option><option value="1">Add 1 bot</option><option value="2">Add 2 bots</option><option value="3">Add 3 bots</option><option value="4">Add 4 bots</option><option value="5">Add 5 bots</option><option value="6">Add 6 bots</option><option value="7">Add 7 bots</option></select>
     <button class="full" id="local">Start pass &amp; play</button>
     <p class="s">1–8 total players, including bots. Bots take automatic turns in quick score games. Board games use human players only.</p>
     <button class="g full back-modes" type="button">← Back to modes</button>
@@ -308,16 +558,18 @@ input{min-height:44px}
 <section id="hub" class="hide">
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div>
   <div class="card"><h2>Choose a game</h2>
-    <button class="game" data-g="trivia"><span class="i">📖</span><span>Deepavali &amp; Ramayana Trivia<small>10 questions, speed bonus</small></span></button>
-    <button class="game" data-g="dahan"><span class="i">🏹</span><span>Narakasura Vadha Archery<small>Hit each of the 10 heads as it glows</small></span></button>
-    <button class="game" data-g="deer"><span class="i">🪔</span><span>Golden Diya Catch<small>20 seconds of lightning reflexes</small></span></button>
-    <button class="game" data-g="brainvita"><span class="i">🔮</span><span>Golilla Atta (Brainvita)<small>Jump marbles, leave just one · solo score</small></span></button>
-    <button class="game" data-g="memory"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small></span></button>
-    <button class="game" data-g="ramasita"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must identify Sita · 4–8 players</small></span></button>
-    <button class="game" data-g="sos"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>2–4 players · mythology word-grid battle</small></span></button>
-    <button class="game" data-g="carrom"><span class="i">🎯</span><span>Village Carrom<small>2 players · village rules, queen cover &amp; dues</small></span></button>
-    <button class="game" data-g="panchabhuta"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space squares</small></span></button>
-    <button class="game" data-g="ashta"><span class="i">🐚</span><span>Ashta Chamma + Ammavari Powers<small>2–8 players · cowries, wooden coins &amp; goddess boons · mud-ground board</small></span></button>
+    <div class="games-grid">
+      <button class="game" data-g="trivia"><span class="i">📖</span><span>Itihasa &amp; Village Trivia<small>10 questions, speed bonus</small></span></button>
+      <button class="game" data-g="dahan"><span class="i">🏹</span><span>Narakasura Vadha Archery<small>Hit each of the 10 heads as it glows</small></span></button>
+      <button class="game" data-g="deer"><span class="i">🥭</span><span>Golden Mango Catch<small>20 seconds of lightning reflexes</small></span></button>
+      <button class="game" data-g="brainvita"><span class="i">🔮</span><span>Golilla Atta (Brainvita)<small>Jump marbles, leave just one · solo score</small></span></button>
+      <button class="game" data-g="memory"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small></span></button>
+      <button class="game" data-g="ramasita"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must identify Sita · 4–8 players</small></span></button>
+      <button class="game" data-g="sos"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>2–4 players · mythology word-grid battle</small></span></button>
+      <button class="game" data-g="carrom"><span class="i">🎯</span><span>Village Carrom<small>2 players · village rules, queen cover &amp; dues</small></span></button>
+      <button class="game" data-g="panchabhuta"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space squares</small></span></button>
+      <button class="game" data-g="ashta"><span class="i">🐚</span><span>Ashta Chamma + Ammavari Powers<small>2–8 players · cowries, wooden coins &amp; goddess boons · mud-ground board</small></span></button>
+    </div>
   </div>
   <div class="card"><h2>🏆 Family leaderboard</h2><div id="lb"></div></div>
 </section>
@@ -370,6 +622,7 @@ function chooseMode(mode) {
     document.getElementById("onlineName").focus();
   }
 }
+document.querySelectorAll(".mode-card").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
 document.querySelectorAll(".back-modes").forEach(function(b){b.addEventListener("click",function(){["hotspot","online","local"].forEach(function(m){$("mode-"+m).classList.add("hide")});$("err").textContent=""})});
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
 var ICON={trivia:"📖",dahan:"🏹",deer:"🪔",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",sos:"🕉️"};
@@ -445,7 +698,6 @@ $("onlineJoin").onclick = function () {
 };
 $("join").onclick=function(){var c=$("code").value.trim().toUpperCase();if(c.length!==4){$("err").textContent="Enter the 4-letter code.";return}online(c)};
 $("local").onclick=function(){
- $("local").onclick=function(){
   var n = singlePlayerMode
     ? ["Player 1"]
     : $("locals").value.split(",")
@@ -519,7 +771,7 @@ function turn(p,g,next){
   });
 }
 
-/* Deepavali &amp; Ramayana Trivia */
+/* Itihasa &amp; Village Trivia */
 var Q=[
 ["Who was the father of Lord Rama?",["Janaka","Dasharatha","Sugriva","Vashishtha"],1],
 ["Which kingdom did Ravana rule?",["Kishkindha","Ayodhya","Lanka","Mithila"],2],
@@ -529,8 +781,8 @@ var Q=[
 ["Which noble bird fought Ravana to save Sita?",["Garuda","Jatayu","Sampati","Hamsa"],1],
 ["Who was Ravana’s brother who joined Rama’s side?",["Kumbhakarna","Indrajit","Khara","Vibhishana"],3],
 ["Which sage composed the Ramayana?",["Valmiki","Vyasa","Narada","Agastya"],0],
-["Which goddess of wealth is worshipped on Deepavali?",["Saraswati","Lakshmi","Parvati","Annapurna"],1],
-["Which demon was defeated on Naraka Chaturdashi?",["Kamsa","Ravana","Narakasura","Hiranyakashipu"],2]];
+["Which river did Rama, Sita and Lakshmana cross on Guha’s boat?",["Ganga","Godavari","Yamuna","Kaveri"],0],
+["Who built the floating stone bridge (Rama Setu) to Lanka?",["Nala","Vibhishana","Bharata","Sumantra"],0]];
 function trivia(done){
   var i=0,score=0,order=Q.slice();
   (function ask(){
@@ -559,7 +811,7 @@ function dahan(done){
     if(+b.dataset.i===active&&!hitNow){hitNow=true;hits++;sfx("hit");floatTxt(b,"💥 -10 HP");burst("🔥",6);b.textContent="🔥";b.classList.remove("on");b.classList.add("dead");$("dm").textContent="🏹 Hit! "+hits+" of 10"}
   }});
   function next(){
-    if(r>=10&&hits===10){confetti();toast("🪔 Narakasura Vadha! Happy Deepavali! 🪔")}if(r>=10)return done(hits*10+(hits===10?20:0),hits===10?"Narakasura Vadha complete! Happy Deepavali! 🪔":hits+" heads burned. Aim again!");
+    if(r>=10&&hits===10){confetti();toast("🏹 Narakasura Vadha! Victory of Dharma!")}if(r>=10)return done(hits*10+(hits===10?20:0),hits===10?"Narakasura Vadha complete! Victory of Dharma! 🏹":hits+" heads burned. Aim again!");
     active=order[r];hitNow=false;hs[active].classList.add("on");
     var win=1200-r*70;
     after(win,function(){if(!hitNow){sfx("miss");floatTxt(hs[active],"💨 Missed!")}hs[active].classList.remove("on");active=-1;r++;after(450,next)});
@@ -567,15 +819,15 @@ function dahan(done){
   after(1200,next);
 }
 
-/* Golden Diya Catch */
+/* Golden Mango Catch */
 function deer(done){
   var score=0,left=20;
   $("stage").innerHTML='<div class="row c big"><span id="ds">Caught: 0</span><span id="dt">20s</span></div><div class="pad" id="pad"></div>';
-  var pad=$("pad"),d=document.createElement("button");d.className="deer";d.textContent="🪔";pad.appendChild(d);
+  var pad=$("pad"),d=document.createElement("button");d.className="deer";d.textContent="🥭";pad.appendChild(d);
   function move(){d.style.left=Math.random()*(pad.clientWidth-50)+"px";d.style.top=Math.random()*(pad.clientHeight-50)+"px"}
   move();var mv=every(800,move);
-  d.onclick=function(){score++;sfx("tap");burst("✨",4);if(score%5===0)toast("🪔 "+score+" caught!");$("ds").textContent="Caught: "+score;move();clearInterval(mv);mv=every(Math.max(450,800-score*25),move)};
-  every(1000,function(){left--;$("dt").textContent=left+"s";if(left<=0)done(score*10,"You caught the golden diya "+score+" times!")});
+  d.onclick=function(){score++;sfx("tap");burst("✨",4);if(score%5===0)toast("🥭 "+score+" caught!");$("ds").textContent="Caught: "+score;move();clearInterval(mv);mv=every(Math.max(450,800-score*25),move)};
+  every(1000,function(){left--;$("dt").textContent=left+"s";if(left<=0)done(score*10,"You caught the golden mango "+score+" times!")});
 }
 /* Music, sound effects and fun moments */
 var AU=null,muted=false,mg,sg,step=0,nextT=0,mtimer=null,mi=2,fxSeq=-1;
@@ -651,7 +903,7 @@ function sfx(n){
 function burst(em,n){for(var i=0;i<n;i++){var s=document.createElement("span");s.className="pf";s.textContent=em;s.style.setProperty("--dx",(Math.random()*2-1)*170+"px");s.style.setProperty("--dy",-(Math.random()*240+30)+"px");document.body.appendChild(s);setTimeout(function(x){x.remove()},1300,s)}}
 function toast(t,low){var d=document.createElement("div");d.className="toast";if(low)d.style.top="calc(env(safe-area-inset-top,0px) + 112px)";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1700)}
 function shake(){var m=document.querySelector("main");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake");setTimeout(function(){m.classList.remove("shake")},420)}
-function confetti(){["🎉","🪔","✨","🌺","🎊"].forEach(function(e){burst(e,8)});sfx("win")}
+function confetti(){["🎉","🌾","✨","🌺","🎊"].forEach(function(e){burst(e,8)});sfx("win")}
 function popup(html,ms,cls){var c=$("pops");if(!c){c=document.createElement("div");c.id="pops";document.body.appendChild(c)}var d=document.createElement("div");d.className="pop "+(cls||"");d.innerHTML=html;c.appendChild(d);var rm=function(){d.remove()};d.onclick=rm;setTimeout(rm,ms||1800)}
 function floatTxt(el,t){var r=el.getBoundingClientRect(),d=document.createElement("span");d.className="ft";d.textContent=t;d.style.left=(r.left+r.width/2)+"px";d.style.top=r.top+"px";document.body.appendChild(d);setTimeout(function(){d.remove()},1000)}
 function gavaluPop(){
@@ -874,14 +1126,6 @@ function ashta(pb){
   }
   draw();
 }
-var DEEP=new Date(2026,10,8,0,0,0);
-function cdTick(){
-  var el=$("cd"),ms=DEEP-new Date();
-  if(ms<=0){el.innerHTML='<b>🪔 Happy Deepavali! 🪔</b>';return}
-  var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
-  el.innerHTML='<div class="s" style="margin:0">🪔 Countdown to Deepavali · 8 Nov 2026</div><div class="cdn">'+[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(function(x){return'<span><b>'+x[0]+'</b><small>'+x[1]+'</small></span>'}).join("")+'</div>';
-}
-cdTick();setInterval(cdTick,1000);
 /* Village Carrom (2 players, village rules) */
 var CR=null,crSt=null,crRun=false,crRemote=false,crPot=[],crSIn=false,crAim=null,crFlip=false,crLastTK=-1,crScored=-1,crAlive=false,crFrames=0;
 var CS=400,CM=14,CPR=21,crFx=[],crTick=0,STRK=["#fff6cf","#ffe08a","#c98a00"];
@@ -958,6 +1202,9 @@ function crFinish(){
   if(!sIn&&crLeft(p)===0&&CR.q!==2){
     var lastOwn=pot.filter(function(c){return c.c===p&&c.in}).pop();
     if(lastOwn){crRet(lastOwn);ownCnt--;msgs.push("Cover the queen first: last coin returned")}}
+  if(crLeft(o)===0&&CR.q!==2){
+    var lastOpp=pot.filter(function(c){return c.c===o&&c.in}).pop();
+    if(lastOpp){crRet(lastOpp);msgs.push("Queen uncovered: opponent's last coin returned")}}
   var next=p,keep;
   if(sIn){
     msgs.push("FOUL: striker pocketed!");
@@ -965,12 +1212,12 @@ function crFinish(){
     var mine=CR.coins.filter(function(c){return c.c===p&&c.in});
     if(mine.length){crRet(mine[mine.length-1]);msgs.push("One of your coins goes back")}else{CR.due[p]++;msgs.push("You owe one coin (due)")}
     next=o;
-  }else if(CR.q===1&&CR.qo===p&&!cov){msgs.push("Take another shot to cover the queen.");next=p}
+  }else if(CR.q===1&&CR.qo===p&&!cov&&!pend){msgs.push("Take another shot to cover the queen.");next=p}
   else if(pend&&!cov){var q2=CR.coins.filter(function(c){return c.c===2})[0];crRet(q2);CR.q=0;msgs.push("Queen not covered: back to centre");next=o}
   else if(ownCnt>0){msgs.push("Own coin: shoot again");next=p}
   else next=o;
   if(!msgs.length)msgs.push("No coin pocketed.");
-  if(crLeft(0)===0)CR.win=0;else if(crLeft(1)===0)CR.win=1;
+  if(CR.q!==1){if(crLeft(0)===0)CR.win=0;else if(crLeft(1)===0)CR.win=1}
   if(CR.win!==null){msgs.push(crName(CR.win)+" clears the board!");CR.fx="win"}
   else CR.fx=sIn?"foul":pot.length?"pot":null;
   if(next!==CR.turn)CR.tk=CR.seq+1;
@@ -1206,7 +1453,7 @@ function ramaSitaChitsGame(names){
  function newRound(){round++;roles=shuffle(['Rama','Sita','Hanuman','Ravana'].concat(names.slice(4).map(function(_,i){return 'Vanara '+(i+1)})));revealed=[];roles.forEach(function(r,i){if(r==='Rama')ramaIndex=i;if(r==='Sita')sitaIndex=i;if(r==='Hanuman')hanumanIndex=i;if(r==='Ravana')ravanaIndex=i});roleIndex=0;dealScreen()}
  function dealScreen(){stageMode='deal';if(roleIndex>=names.length){guessScreen();return;}var n=names[roleIndex];$('stage').innerHTML='<div class="c"><p class="big">Round '+round+' · Secret Chits</p><p>Pass the device to <b>'+esc(n)+'</b>. Make sure nobody else is looking.</p><button class="gold full" id="rsReveal">Reveal my chit</button></div>'; $('rsReveal').onclick=function(){var role=roles[roleIndex];$('stage').innerHTML='<div class="c"><p class="s">Only '+esc(n)+' should look at the screen.</p><p class="big" style="font-size:34px">'+({Rama:'🏹',Sita:'🌺',Hanuman:'🐒',Ravana:'👑'}[role]||'🙏')+'</p><p class="big">You are '+esc(role)+'!</p><p>Remember your role. Do not tell anyone.</p><button class="gold full" id="rsHide">Hide chit & pass device</button></div>'; $('rsHide').onclick=function(){roleIndex++;dealScreen()};};}
  function guessScreen(){stageMode='guess';$('stage').innerHTML='<div class="c"><p class="big">🏹 Rama, find Sita!</p><p>Only '+esc(names[ramaIndex])+' (Rama) should choose. Who do you think has Sita’s chit?</p><div class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+names.map(function(n,i){return i===ramaIndex?'':'<button class="g" data-guess="'+i+'">'+esc(n)+'</button>'}).join('')+'</div><p class="s">Do not select yourself. Choose one player.</p></div>';$('stage').querySelectorAll('[data-guess]').forEach(function(b){b.onclick=function(){scoreRound(+b.dataset.guess)}})}
- function scoreRound(guess){var found=guess===sitaIndex;scores[ramaIndex]+=found?1000:0;if(!found)scores[sitaIndex]+=1000;scores[hanumanIndex]+=900;scores[ravanaIndex]-=500;var top=Math.max.apply(null,scores);var reached=scores.some(function(v){return v>=10000});var leaders=names.filter(function(n,i){return scores[i]===top});var html='<div class="c"><p class="big">'+(found?'🎉 Rama found Sita!':'🌺 Rama could not find Sita')+'</p><p><b>Rama:</b> '+esc(names[ramaIndex])+'<br><b>Sita:</b> '+esc(names[sitaIndex])+'<br><b>Rama guessed:</b> '+esc(names[guess])+'</p><p>Round points: '+(found?'Rama +1000, Sita +0':'Rama +0, Sita +1000')+' · Hanuman +900 · Ravana −500</p><h3>Scoreboard</h3>'+names.map(function(n,i){return '<div class="lb"><span>'+esc(n)+(i===ramaIndex?' 🏹':i===sitaIndex?' 🌺':i===hanumanIndex?' 🐒':i===ravanaIndex?' 👑':'')+'</span><b>'+scores[i]+'</b></div>'}).join('');
+ function scoreRound(guess){var found=guess===sitaIndex;scores[ramaIndex]+=found?1000:0;if(!found)scores[sitaIndex]+=1000;scores[hanumanIndex]+=900;scores[ravanaIndex]-=500;if(R){var myIdx=names.indexOf(me.name);if(myIdx>=0)save(me,'ramasita',Math.max(0,scores[myIdx]))}else if(local){names.forEach(function(nm,idx){var pl=local.filter(function(x){return x.name===nm})[0];if(pl)save(pl,'ramasita',Math.max(0,scores[idx]))})}var top=Math.max.apply(null,scores);var reached=scores.some(function(v){return v>=10000});var leaders=names.filter(function(n,i){return scores[i]===top});var html='<div class="c"><p class="big">'+(found?'🎉 Rama found Sita!':'🌺 Rama could not find Sita')+'</p><p><b>Rama:</b> '+esc(names[ramaIndex])+'<br><b>Sita:</b> '+esc(names[sitaIndex])+'<br><b>Rama guessed:</b> '+esc(names[guess])+'</p><p>Round points: '+(found?'Rama +1000, Sita +0':'Rama +0, Sita +1000')+' · Hanuman +900 · Ravana −500</p><h3>Scoreboard</h3>'+names.map(function(n,i){return '<div class="lb"><span>'+esc(n)+(i===ramaIndex?' 🏹':i===sitaIndex?' 🌺':i===hanumanIndex?' 🐒':i===ravanaIndex?' 👑':'')+'</span><b>'+scores[i]+'</b></div>'}).join('');
  if(reached){var win=names.filter(function(n,i){return scores[i]===top});html+='<p class="big">🏆 '+esc(win.join(' & '))+' wins!</p><p>10,000-point threshold reached. Highest score wins; tied highest scores share the win.</p><button class="gold full" id="rsRestart">New game</button>';}else{html+='<button class="gold full" id="rsNext">Next round</button>';}html+='<button class="g full" id="rsExit">Back to games</button></div>';$('stage').innerHTML=html;if(reached)$('rsRestart').onclick=function(){scores=names.map(function(){return 0});round=0;newRound()};else $('rsNext').onclick=newRound;$('rsExit').onclick=function(){show('hub')};}
  newRound();
 }
@@ -1221,45 +1468,17 @@ function memoryGame(done,players,ramaSitaMode){
  function finish(){if(finished)return;finished=true;if(timer)clearInterval(timer);var best=Math.max.apply(null,scores),w=players.filter(function(n,i){return scores[i]===best});var score=Math.max(0,best*10+Math.max(0,60-seconds)-misses*2);done(score,(w.length>1?"Tie: ":"")+w.join(" & ")+" win! Final pairs — "+scores.map(function(v,i){return players[i]+": "+v}).join(" · "));}
  function draw(){
   var pairs=Object.keys(matched).length;
-  var html=`<div class="c"><p class="big">${ramaSitaMode?"💞 Rama–Sita Memory Match":"🧠 Itihasa Memory Match"}</p><p class="s">One turn per player: flip two cards. Match = score a pair and play again; miss = next player.</p><p class="big" style="color:var(--acc)">▶ ${esc(players[turn])}’s turn</p><div class="row c"><span>Pairs: ${pairs}/8</span><span>Moves: ${moves}</span><span>Time: ${seconds}s</span></div><div class="row c" style="flex-wrap:wrap">`;
+  var html=`<div class="c"><p class="big">${ramaSitaMode?"💞 Rama–Sita Memory Match":"🧠 Itihasa Memory Match"}</p><p class="s">One turn per player: flip two cards. Match = score a pair and play again; miss = next player.</p><p class="big" style="color:var(--acc)">▶ ${esc(players[turn])}’s turn</p><div class="row c"><span>Pairs: ${pairs}/8</span><span>Moves: ${moves}</span><span id="memTime">Time: ${seconds}s</span></div><div class="row c" style="flex-wrap:wrap">`;
   players.forEach(function(n,i){html+=`<span class="lb" style="padding:6px 9px;${i===turn?'border:2px solid var(--acc);':''}">${esc(n)}: <b>${scores[i]}</b></span>`});
   html+='</div></div><div class="memgrid" aria-label="Indian mythology memory cards">';
   deck.forEach(function(c,i){var face=matched[c.id]||open.indexOf(i)!==-1;html+='<button class="memcard'+(face?(matched[c.id]?' matched':' revealed'):'')+'" data-mi="'+i+'" aria-label="'+(face?c.name:'Hidden memory card')+'" '+(matched[c.id]?'disabled':'')+'>'+(face?'<span class="mi">'+c.icon+'</span><small>'+c.name+'</small>':'<span class="mi">🪔</span><small>Tap to reveal</small>')+'</button>'});
   html+='</div><p class="s c">Remember the positions and pass the device fairly.</p>';$('stage').innerHTML=html;$('stage').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){flip(+b.dataset.mi)}});
  }
  function flip(i){if(finished||locked||open.indexOf(i)!==-1||matched[deck[i].id])return;open.push(i);sfx("tap");if(open.length===2){moves++;var a=deck[open[0]],b=deck[open[1]];if(a.id===b.id){matched[a.id]=true;scores[turn]++;open=[];sfx("ok");burst(a.icon,4);draw();if(Object.keys(matched).length===8)after(450,finish);return}misses++;locked=true;draw();after(850,function(){open=[];locked=false;turn=(turn+1)%players.length;draw()});return}draw()}
- timer=every(1000,function(){if(finished)return;seconds++;draw()});draw();
+ timer=every(1000,function(){if(finished)return;seconds++;var t=$("memTime");if(t)t.textContent="Time: "+seconds+"s"});draw();
 }
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,brainvita:goli,memory:memoryGame,ramasita:memoryGame};
 })();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function(){try{
-if(!window.THREE)return;var T=THREE,el=document.getElementById("hero");
-var W=Math.min(el.clientWidth||320,420),H=170;
-var sc=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,.1,100);cam.position.set(0,2.2,7);cam.lookAt(0,.6,0);
-var r=new T.WebGLRenderer({antialias:true,alpha:true});r.setSize(W,H);r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));el.appendChild(r.domElement);
-var g=new T.Group();sc.add(g);
-var pts=[[.05,0],[.6,.04],[1.1,.2],[1.4,.55],[1.5,.7],[1.35,.72],[1.2,.45],[.8,.3],[.05,.25]].map(function(p){return new T.Vector2(p[0],p[1])});
-var bowl=new T.Mesh(new T.LatheGeometry(pts,40),new T.MeshStandardMaterial({color:0xc2571a,metalness:.35,roughness:.45,side:T.DoubleSide}));g.add(bowl);
-var oil=new T.Mesh(new T.CircleGeometry(1,32),new T.MeshStandardMaterial({color:0xffc107,emissive:0x6a4500,roughness:.2}));oil.rotation.x=-Math.PI/2;oil.position.y=.3;oil.scale.set(.85,.85,.85);g.add(oil);
-var flame=new T.Mesh(new T.ConeGeometry(.2,.7,20),new T.MeshBasicMaterial({color:0xffb300}));flame.position.set(1.0,.95,0);g.add(flame);
-var core=new T.Mesh(new T.SphereGeometry(.09,12,12),new T.MeshBasicMaterial({color:0xfff3b0}));core.position.set(1.0,.78,0);g.add(core);
-var wick=new T.Mesh(new T.CylinderGeometry(.03,.03,.25,8),new T.MeshStandardMaterial({color:0x3b2a1a}));wick.position.set(1.0,.55,0);g.add(wick);
-sc.add(new T.AmbientLight(0x6a4a7a,.9));var dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(3,5,4);sc.add(dl);
-var pl=new T.PointLight(0xffa000,2.2,9);pl.position.set(1,1.2,0);g.add(pl);
-var N=140,pos=new Float32Array(N*3),vel=[];for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*9;pos[i*3+1]=Math.random()*4-1;pos[i*3+2]=(Math.random()-.5)*4;vel.push(.004+Math.random()*.012)}
-var pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pos,3));
-var sp=new T.Points(pg,new T.PointsMaterial({color:0xffd54f,size:.09,transparent:true,opacity:.9}));sc.add(sp);
-var t0=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;t*=.001;
- g.rotation.y=t*.7;g.position.y=Math.sin(t*1.4)*.12;
- var f=1+Math.sin(t*14)*.12+Math.random()*.08;flame.scale.set(1/Math.sqrt(f),f,1/Math.sqrt(f));pl.intensity=1.9+Math.random()*.7;
- for(var i=0;i<N;i++){pos[i*3+1]+=vel[i];if(pos[i*3+1]>3)pos[i*3+1]=-1}pg.attributes.position.needsUpdate=true;
- r.render(sc,cam)}
-requestAnimationFrame(loop);
-var emo=document.getElementById("emo");if(emo)emo.style.display="none";
-}catch(e){}})();
 </script>
 </body>
 </html>
