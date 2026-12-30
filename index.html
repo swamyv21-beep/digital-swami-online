@@ -32,6 +32,22 @@
   --bad:#d25349;
   color-scheme:dark;
 }
+:root[data-theme="day"]{
+  --bg:#f3ead3;
+  --bg-soft:#eadbbf;
+  --card:#fffaf0;
+  --card-2:#f7ecd5;
+  --text:#2b1e14;
+  --mute:#6a523e;
+  --acc:#c24b22;
+  --acc-2:#9e3814;
+  --gold:#d18e19;
+  --gold-deep:#9a6510;
+  --line:#cfb48c;
+  --ok:#2f7d4d;
+  --bad:#b93b32;
+  color-scheme:light;
+}
 *{box-sizing:border-box}
 html{
   min-height:100%;
@@ -165,24 +181,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .row{display:flex;gap:8px;align-items:stretch}
 .row>*{flex:1;min-width:0}
 
-/* Music toggle */
-#snd{
-  position:fixed;
-  top:calc(env(safe-area-inset-top,0px) + 10px);
-  right:12px;
-  z-index:30;
-  min-height:42px;
-  min-width:42px;
-  padding:8px 11px;
-  border-radius:999px;
-  background:rgba(20,34,28,.88);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(233,188,84,.45);
-  box-shadow:0 6px 18px rgba(0,0,0,.4);
+/* Top Navigation Bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  padding:6px 4px;
 }
+.topbar-brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:.92rem;
+  color:var(--gold);
+  letter-spacing:.02em;
+}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.topbar-actions button{
+  min-height:40px;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.82rem;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+#snd{min-width:42px;justify-content:center;padding:7px 11px}
 
-/* Cinematic Palletooru Showcase */
+/* Cinematic SVG Village Panorama */
 .cinema-scene{
   position:relative;
   height:clamp(170px,32vw,230px);
@@ -191,42 +224,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   overflow:hidden;
   isolation:isolate;
   border:1px solid rgba(233,188,84,.38);
-  background:linear-gradient(180deg,#12292d 0%,#26584b 44%,#d88f4c 82%,#ebba6b 100%);
-  box-shadow:inset 0 -30px 45px rgba(13,23,19,.85),0 10px 26px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,#10252a 0%,#245348 48%,#ce8344 85%,#e9b664 100%);
+  box-shadow:inset 0 -24px 40px rgba(13,23,19,.7),0 10px 26px rgba(0,0,0,.32);
 }
-.cinema-scene:before{
-  content:"";
+.cinema-scene svg.hero-svg{
   position:absolute;
-  left:-8%;right:-8%;bottom:-24%;height:70%;
-  background:#1c352a;
-  clip-path:polygon(0 45%,16% 22%,29% 38%,44% 10%,58% 32%,75% 15%,100% 40%,100% 100%,0 100%);
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
 }
-.cinema-scene:after{
-  content:"";
-  position:absolute;
-  left:-4%;right:-4%;bottom:-38%;height:72%;
-  background:#102119;
-  clip-path:polygon(0 40%,20% 18%,38% 44%,57% 20%,76% 36%,100% 10%,100% 100%,0 100%);
+.hero-sun{opacity:0;transition:opacity .35s ease}
+.hero-stars,.hero-moon,.hero-fireflies{transition:opacity .35s ease}
+:root[data-theme="day"] .cinema-scene{
+  background:linear-gradient(180deg,#5ba3c9 0%,#9fd2d9 46%,#f6d38b 84%,#fce5ad 100%);
+  box-shadow:inset 0 -20px 30px rgba(120,85,30,.22),0 10px 24px rgba(80,55,20,.15);
 }
-.cinema-scene .moon{
-  position:absolute;right:12%;top:11%;font-size:2.3rem;color:#fff2bd;
-  text-shadow:0 0 26px rgba(255,235,165,.55);
-  animation:moonGlow 4s ease-in-out infinite alternate;
-}
-.cinema-scene .hut,.cinema-scene .tree,.cinema-scene .lamp{
-  position:absolute;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));
-}
-.cinema-scene .hut-a{left:14%;bottom:24%;font-size:clamp(2rem,6vw,3.1rem)}
-.cinema-scene .hut-b{right:20%;bottom:24%;font-size:clamp(1.7rem,5vw,2.7rem)}
-.cinema-scene .tree-a{left:3%;bottom:20%;font-size:clamp(2rem,6vw,3.1rem)}
-.cinema-scene .tree-b{right:3%;bottom:20%;font-size:clamp(2rem,6vw,3.1rem)}
-.cinema-scene .lamp-a{left:38%;bottom:18%;font-size:1.35rem;animation:lampGlow 2.4s ease-in-out infinite alternate}
-.cinema-scene .lamp-b{right:38%;bottom:18%;font-size:1.3rem;animation:lampGlow 2.8s ease-in-out infinite alternate}
+:root[data-theme="day"] .hero-sun{opacity:1}
+:root[data-theme="day"] .hero-stars,
+:root[data-theme="day"] .hero-moon,
+:root[data-theme="day"] .hero-fireflies{opacity:0}
+.hero-firefly{animation:ffly 4s ease-in-out infinite alternate}
+.hero-firefly.b{animation-duration:5.2s;animation-delay:1.1s}
+.hero-firefly.c{animation-duration:3.6s;animation-delay:2.2s}
+@keyframes ffly{0%{transform:translate(0,0);opacity:.35}50%{opacity:1}100%{transform:translate(10px,-12px);opacity:.45}}
 .scene-badge{
   position:absolute;z-index:3;left:12px;top:12px;
   padding:5px 11px;border-radius:999px;
-  background:rgba(13,23,19,.62);backdrop-filter:blur(6px);
-  border:1px solid rgba(233,188,84,.4);
+  background:rgba(13,23,19,.68);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(233,188,84,.45);
   font-size:.74rem;font-weight:600;letter-spacing:.04em;color:#f9df94;
 }
 .scene-caption{
@@ -234,13 +261,85 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   text-align:center;font-size:.84rem;font-weight:600;letter-spacing:.05em;
   color:#fff4d4;text-shadow:0 2px 6px rgba(0,0,0,.92);
 }
-@keyframes moonGlow{to{filter:brightness(1.22);transform:translateY(-3px)}}
-@keyframes lampGlow{to{filter:drop-shadow(0 0 8px #ffd57e);transform:scale(1.06)}}
 
 .pb{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.84rem;margin-top:8px}
-.pb span{opacity:.85;color:#f3c45b;animation:pbg 10s infinite}
+.pb span{opacity:.85;color:var(--gold);animation:pbg 10s infinite}
 .pb span:nth-child(2){animation-delay:2s}.pb span:nth-child(3){animation-delay:4s}.pb span:nth-child(4){animation-delay:6s}.pb span:nth-child(5){animation-delay:8s}
 @keyframes pbg{0%,18%{opacity:1;text-shadow:0 0 10px var(--gold);transform:scale(1.08)}28%,100%{opacity:.65;text-shadow:none;transform:none}}
+
+/* Game Hub Filter Chips & Badges */
+.filters{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:10px 0 4px;
+}
+.fchip{
+  min-height:36px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:600;
+  background:var(--bg-soft);
+  color:var(--mute);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+.fchip.on{
+  background:var(--gold);
+  color:#251908;
+  border-color:var(--gold);
+}
+.gbadge{
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:600;
+  background:rgba(233,188,84,.14);
+  color:var(--gold);
+  border:1px solid rgba(233,188,84,.28);
+}
+
+/* Day (Morning) Theme Surface Overrides */
+:root[data-theme="day"] body{
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -8%,rgba(233,188,84,.32),transparent 65%),
+    linear-gradient(180deg,#f7efda 0%,#efe2c4 60%,#e5d2ab 100%);
+}
+:root[data-theme="day"] header{
+  background:linear-gradient(180deg,rgba(255,250,238,.96),rgba(244,231,203,.98));
+  border-color:rgba(194,75,34,.28);
+  box-shadow:0 12px 30px rgba(95,62,25,.12);
+}
+:root[data-theme="day"] h1{color:#8f3213;text-shadow:0 1px 0 #fff7e2}
+:root[data-theme="day"] h2,:root[data-theme="day"] h3{color:#6e2b13}
+:root[data-theme="day"] .card,
+:root[data-theme="day"] .home-modes{
+  background:linear-gradient(155deg,rgba(255,251,242,.98),rgba(246,236,214,.98));
+  border-color:var(--line);
+  box-shadow:0 8px 22px rgba(95,62,25,.1);
+}
+:root[data-theme="day"] .mode-card,
+:root[data-theme="day"] .game{
+  background:linear-gradient(120deg,#fffaf0,#f3e5c7 85%);
+  color:var(--text);
+  border-color:var(--line);
+  box-shadow:0 3px 0 #d5bc92,0 6px 14px rgba(95,62,25,.08);
+}
+:root[data-theme="day"] .mode-card b{color:#7a2e14}
+:root[data-theme="day"] .mode-card small{color:var(--mute)}
+:root[data-theme="day"] .mode-cta{color:var(--acc)}
+:root[data-theme="day"] .mode-panel{background:rgba(244,233,209,.75)}
+:root[data-theme="day"] input,
+:root[data-theme="day"] select,
+:root[data-theme="day"] textarea{background:#fffdf8;border-color:var(--line);color:var(--text)}
+:root[data-theme="day"] button.g{background:#efe1c4;color:var(--text);border-color:var(--line)}
+:root[data-theme="day"] .opt,
+:root[data-theme="day"] .head{background:#f5ebd4;color:var(--text)}
+:root[data-theme="day"] .pad{background:#efe2c4}
+:root[data-theme="day"] .gbadge{background:rgba(194,75,34,.1);color:#8f3213;border-color:rgba(194,75,34,.25)}
 
 /* Three-mode Home Screen */
 .home-modes{
@@ -506,7 +605,89 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </head>
 <body>
 <main>
-<button class="g" id="snd" aria-label="Toggle music">🔊</button><header><div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village evening"><span class="scene-badge">🌾 1990s పల్లెటూరు</span><span class="moon">☾</span><span class="hut hut-a">🏡</span><span class="hut hut-b">🏠</span><span class="tree tree-a">🌴</span><span class="tree tree-b">🌳</span><span class="lamp lamp-a">🌾</span><span class="lamp lamp-b">🌺</span><span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span></div><h1>Digital Swami పల్లెటూరు ఆటలు</h1><p class="s">1990s Andhra &amp; Telangana Village Games · మన ఊరి ఆటలు, మన ఇంటి సందడి</p><div class="pb"><span>🌍 పృథ్వి</span><span>💧 జలం</span><span>🔥 అగ్ని</span><span>🌬️ వాయువు</span><span>🌌 ఆకాశం</span></div></header>
+<nav class="topbar" aria-label="App controls">
+  <span class="topbar-brand">🌴 Digital Swami</span>
+  <div class="topbar-actions">
+    <button type="button" class="g" id="thm" aria-label="Switch Morning or Evening theme">☀️ Morning</button>
+    <button type="button" class="g" id="snd" aria-label="Toggle music">🔊</button>
+  </div>
+</nav>
+<header>
+  <div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village panorama">
+    <svg class="hero-svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hutGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#e26c3d" stop-opacity="0.4"/>
+        </linearGradient>
+        <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="#f7c85c" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#f7c85c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Stars (Evening) -->
+      <g class="hero-stars" fill="#fff6d6">
+        <circle cx="95" cy="36" r="1.5" opacity=".8"/><circle cx="170" cy="24" r="1.2" opacity=".6"/>
+        <circle cx="255" cy="48" r="1.7" opacity=".75"/><circle cx="340" cy="22" r="1.3" opacity=".65"/>
+        <circle cx="430" cy="40" r="1.6" opacity=".8"/><circle cx="520" cy="26" r="1.2" opacity=".7"/>
+        <circle cx="610" cy="52" r="1.5" opacity=".65"/><circle cx="720" cy="32" r="1.4" opacity=".8"/>
+      </g>
+      <!-- Crescent Moon (Evening) -->
+      <g class="hero-moon" transform="translate(668,46)">
+        <circle cx="0" cy="0" r="24" fill="#ffeaa7" opacity=".2"/>
+        <path d="M-4,-15 A15,15 0 1,0 13,9 A12,12 0 1,1 -4,-15 Z" fill="#fff2bd"/>
+      </g>
+      <!-- Rising Sun (Morning) -->
+      <g class="hero-sun" transform="translate(650,58)">
+        <circle cx="0" cy="0" r="46" fill="url(#sunHalo)"/>
+        <circle cx="0" cy="0" r="20" fill="#fff2b2"/>
+      </g>
+      <!-- Distant Hills & Temple Gopuram -->
+      <path d="M0,175 Q140,120 290,160 T560,145 T800,165 L800,240 L0,240 Z" fill="#1b3a2e" opacity=".78"/>
+      <path d="M210,152 L222,152 L220,130 L218,130 L216,120 L214,130 L212,130 Z" fill="#173127"/>
+      <path d="M0,192 Q200,150 410,185 T800,178 L800,240 L0,240 Z" fill="#12281f"/>
+      <!-- Village Huts -->
+      <g transform="translate(150,148)">
+        <rect x="0" y="24" width="76" height="36" rx="2" fill="#2c241d"/>
+        <polygon points="-10,26 38,0 86,26" fill="#5e3e22"/>
+        <rect x="29" y="34" width="18" height="26" rx="2" fill="url(#hutGlow)"/>
+        <rect x="8" y="34" width="12" height="10" rx="1" fill="#ffd97d" opacity=".85"/>
+      </g>
+      <g transform="translate(515,154)">
+        <rect x="0" y="22" width="66" height="32" rx="2" fill="#261f18"/>
+        <polygon points="-8,24 33,0 74,24" fill="#52361d"/>
+        <rect x="25" y="30" width="15" height="24" rx="2" fill="url(#hutGlow)"/>
+      </g>
+      <!-- Coconut & Palmyra Palms -->
+      <g fill="#0c1a14">
+        <path d="M58,215 Q68,145 84,96" stroke="#0c1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M84,96 Q54,82 32,102 Q60,96 84,96 Z"/>
+        <path d="M84,96 Q68,68 48,74 Q72,82 84,96 Z"/>
+        <path d="M84,96 Q112,72 132,90 Q105,88 84,96 Z"/>
+        <path d="M84,96 Q116,96 128,118 Q104,104 84,96 Z"/>
+        <path d="M736,218 Q724,148 706,92" stroke="#0c1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M706,92 Q676,78 656,98 Q684,92 706,92 Z"/>
+        <path d="M706,92 Q692,66 672,72 Q694,80 706,92 Z"/>
+        <path d="M706,92 Q734,68 756,88 Q728,84 706,92 Z"/>
+        <path d="M706,92 Q740,92 752,114 Q726,100 706,92 Z"/>
+      </g>
+      <!-- Paddy Field Foreground -->
+      <path d="M0,204 Q240,192 480,206 T800,198 L800,240 L0,240 Z" fill="#0b1712"/>
+      <!-- Fireflies (Evening) -->
+      <g class="hero-fireflies" fill="#ffe28a">
+        <circle class="hero-firefly" cx="290" cy="176" r="2.2"/>
+        <circle class="hero-firefly b" cx="445" cy="166" r="2"/>
+        <circle class="hero-firefly c" cx="615" cy="182" r="2.2"/>
+      </g>
+    </svg>
+    <span class="scene-badge">🌾 1990s పల్లెటూరు</span>
+    <span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span>
+  </div>
+  <h1>Digital Swami పల్లెటూరు ఆటలు</h1>
+  <p class="s">1990s Andhra &amp; Telangana Village Games · మన ఊరి ఆటలు, మన ఇంటి సందడి</p>
+  <div class="pb"><span>🌍 పృథ్వి</span><span>💧 జలం</span><span>🔥 అగ్ని</span><span>🌬️ వాయువు</span><span>🌌 ఆకాశం</span></div>
+</header>
 
 <section id="home" class="card home-modes">
   <h2>Choose your play mode</h2>
@@ -558,17 +739,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section id="hub" class="hide">
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div>
   <div class="card"><h2>Choose a game</h2>
+    <div class="filters" role="tablist" aria-label="Filter games">
+      <button type="button" class="fchip on" data-f="all">All (10)</button>
+      <button type="button" class="fchip" data-f="board">Board Games</button>
+      <button type="button" class="fchip" data-f="party">Party &amp; Cards</button>
+      <button type="button" class="fchip" data-f="solo">Quick Solo</button>
+    </div>
     <div class="games-grid">
-      <button class="game" data-g="trivia"><span class="i">📖</span><span>Itihasa &amp; Village Trivia<small>10 questions, speed bonus</small></span></button>
-      <button class="game" data-g="dahan"><span class="i">🏹</span><span>Narakasura Vadha Archery<small>Hit each of the 10 heads as it glows</small></span></button>
-      <button class="game" data-g="deer"><span class="i">🥭</span><span>Golden Mango Catch<small>20 seconds of lightning reflexes</small></span></button>
-      <button class="game" data-g="brainvita"><span class="i">🔮</span><span>Golilla Atta (Brainvita)<small>Jump marbles, leave just one · solo score</small></span></button>
-      <button class="game" data-g="memory"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small></span></button>
-      <button class="game" data-g="ramasita"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must identify Sita · 4–8 players</small></span></button>
-      <button class="game" data-g="sos"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>2–4 players · mythology word-grid battle</small></span></button>
-      <button class="game" data-g="carrom"><span class="i">🎯</span><span>Village Carrom<small>2 players · village rules, queen cover &amp; dues</small></span></button>
-      <button class="game" data-g="panchabhuta"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space squares</small></span></button>
-      <button class="game" data-g="ashta"><span class="i">🐚</span><span>Ashta Chamma + Ammavari Powers<small>2–8 players · cowries, wooden coins &amp; goddess boons · mud-ground board</small></span></button>
+      <button class="game" data-g="trivia" data-cat="solo"><span class="i">📖</span><span>Itihasa &amp; Village Trivia<small>10 questions, speed bonus</small><span class="gbadge">Quick Solo · Turn-based</span></span></button>
+      <button class="game" data-g="dahan" data-cat="solo"><span class="i">🏹</span><span>Narakasura Vadha Archery<small>Hit each of the 10 heads as it glows</small><span class="gbadge">Reflex · Turn-based</span></span></button>
+      <button class="game" data-g="deer" data-cat="solo"><span class="i">🥭</span><span>Golden Mango Catch<small>20 seconds of lightning reflexes</small><span class="gbadge">20s Blitz · Turn-based</span></span></button>
+      <button class="game" data-g="brainvita" data-cat="solo board"><span class="i">🔮</span><span>Golilla Atta (Brainvita)<small>Jump marbles, leave just one</small><span class="gbadge">1 Player · Solo Board</span></span></button>
+      <button class="game" data-g="memory" data-cat="party"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small><span class="gbadge">2–8 Players · Pass &amp; Play</span></span></button>
+      <button class="game" data-g="ramasita" data-cat="party"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must find Sita</small><span class="gbadge">4–8 Players · Pass &amp; Play</span></span></button>
+      <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
+      <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
+      <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
+      <button class="game" data-g="ashta" data-cat="board"><span class="i">🐚</span><span>Ashta Chamma + Ammavari Powers<small>Cowries, wooden coins &amp; goddess boons</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
     </div>
   </div>
   <div class="card"><h2>🏆 Family leaderboard</h2><div id="lb"></div></div>
@@ -624,8 +811,29 @@ function chooseMode(mode) {
 }
 document.querySelectorAll(".mode-card").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
 document.querySelectorAll(".back-modes").forEach(function(b){b.addEventListener("click",function(){["hotspot","online","local"].forEach(function(m){$("mode-"+m).classList.add("hide")});$("err").textContent=""})});
+function setTheme(t){
+  var day=t==="day";
+  if(day)document.documentElement.setAttribute("data-theme","day");
+  else document.documentElement.removeAttribute("data-theme");
+  $("thm").textContent=day?"🌙 Evening":"☀️ Morning";
+  try{localStorage.setItem("vu-theme",day?"day":"evening")}catch(e){}
+}
+try{if(localStorage.getItem("vu-theme")==="day")setTheme("day")}catch(e){}
+$("thm").addEventListener("click",function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="day"?"evening":"day");
+});
+document.querySelectorAll(".fchip").forEach(function(c){
+  c.addEventListener("click",function(){
+    var f=c.dataset.f;
+    document.querySelectorAll(".fchip").forEach(function(x){x.classList.toggle("on",x===c)});
+    document.querySelectorAll("#hub .game").forEach(function(g){
+      var cats=(g.dataset.cat||"").split(" ");
+      g.classList.toggle("hide",f!=="all"&&cats.indexOf(f)<0);
+    });
+  });
+});
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
-var ICON={trivia:"📖",dahan:"🏹",deer:"🪔",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",sos:"🕉️"};
+var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",sos:"🕉️"};
 try{$("name").value=localStorage.getItem("vu-name")||""}catch(e){}
 
 function code4(){var a="ABCDEFGHJKMNPQRSTUVWXYZ",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
