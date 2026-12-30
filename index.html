@@ -1198,12 +1198,18 @@ document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
   var g=b.dataset.g;curGame=g;
   if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();if(g==="vamana")return vamanaGame();
   if(g==="memory"||g==="ramasita"){
-    var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return !x.isBot}).map(function(x){return x.name}).slice(0,8);
+    var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return g==="memory"||!x.isBot}).map(function(x){return x.name}).slice(0,8);
     if(mp.length<2)mp=[mp[0]||"Player 1","Player 2"];
     stopAll();show("play");
     if(g==="ramasita"){$("who").textContent="🕵️ Rama–Sita Chits · pass & play";ramaSitaChitsGame(mp);return;}
-    $("who").textContent="🧠 Memory Match · pass & play";
-    memoryGame(function(score,msg){stopAll();$("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(msg)+'</p><p class="big" style="color:var(--acc)">Winning score: '+score+'</p><button class="gold full" id="memBack">Back to games</button></div>';$('memBack').onclick=function(){show("hub")}},mp,false);return;
+    $("who").textContent="🧠 Memory Match";
+    memoryGame(function(score,msg){
+      stopAll();
+      if(R){save(me,"memory",score)}
+      else if(local&&local.length){local.slice(0,8).forEach(function(pl){save(pl,"memory",score)})}
+      $("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(msg)+'</p><p class="big" style="color:var(--acc)">Winning score: '+score+'</p><button class="gold full" id="memBack">Back to games</button></div>';
+      $('memBack').onclick=function(){show("hub")};
+    },mp,false);return;
   }
   if(R)return turn(me,g,function(){});
   var i=0;(function next(){
@@ -1534,6 +1540,32 @@ function lobby(){
   h+=ps.length>=2?'<button class="gold full" data-a="start" style="margin-top:10px">Start with '+Math.min(ps.length,8)+' players</button>':'<p class="s c">Share your room code and wait for at least one more player.</p>';
   $("stage").innerHTML=h;
 }
+function isAcBot(p){return !R&&local&&local[p]&&local[p].isBot}
+var acBotSeq=-1;
+function acBotSched(){
+  if(!AC||!AC.n||isWon()||ovr||!isAcBot(AC.turn)||acBotSeq===AC.seq)return;
+  acBotSeq=AC.seq;
+  var p=AC.turn;
+  if(AC.ph==="throw"){
+    after(750,function(){if(AC&&!isWon()&&!ovr&&AC.turn===p&&isAcBot(p)&&AC.ph==="throw")throwIt()});
+  }else if(AC.ph==="move"){
+    after(800,function(){
+      if(!AC||isWon()||ovr||AC.turn!==p||!isAcBot(p)||AC.ph!=="move")return;
+      var best=-1,bestSc=-999;
+      for(var i=0;i<4;i++){
+        if(!okMove(p,i,AC.roll))continue;
+        var t=AC.pc[p][i]+AC.roll,c=cellOf(p,t),k=c.join(),sc=t;
+        if(t===HM)sc+=200;
+        if(SAFE[k])sc+=30;
+        else{
+          for(var o=0;o<AC.n;o++){if(o===p)continue;for(var j=0;j<4;j++){var q=AC.pc[o][j];if(q<HM){var d=cellOf(o,q);if(d[0]===c[0]&&d[1]===c[1]&&AC.sh[o]!==j)sc+=120}}}
+        }
+        if(sc>bestSc){bestSc=sc;best=i}
+      }
+      if(best>=0)movePiece(best);
+    });
+  }
+}
 function draw(){sz();
   if(!AC)return;
   var rolling=false;
@@ -1541,7 +1573,7 @@ function draw(){sz();
   if(AC.hop&&AC.hop.s===AC.seq&&hopDone!==AC.seq){hopDone=AC.seq;hop(AC.hop)}
   if(!AC.n)return lobby();
   if(AC.tk!==lastTK&&!isWon()){lastTK=AC.tk;announce(AC.turn)}
-  var p=AC.turn,r=role(),w=isWon(),mine=r===p&&!w,map={},hl={},n=AC.n;
+  var p=AC.turn,r=role(),w=isWon(),botTurn=isAcBot(p),mine=r===p&&!w&&!botTurn,map={},hl={},n=AC.n;
   for(var pl=0;pl<n;pl++)for(var i=0;i<4;i++){
     var q=AC.pc[pl][i];if(ovr&&ovr.p===pl&&ovr.i===i)q=ovr.pos;if(q>=HM)continue;
     var k=cellOf(pl,q).join();(map[k]=map[k]||[]).push([pl,i]);
@@ -1553,6 +1585,7 @@ function draw(){sz();
     b+='<button class="cl'+((map[key]||[]).length>4?' many':'')+(SAFE[key]?' sf':'')+(hl[key]?' hl':'')+'" data-r="'+y+'" data-c="'+x+'">'+(t||(key===((NN-1)/2+","+(NN-1)/2)?"🛕":(SAFE[key]?"🏠":"")+(AC.pb&&EL[key]?'<span class="el">'+ELS[EL[key]]+'</span>':'')+'<span class="ar">'+arwAt(key)+'</span>'))+'</button>'}
   var ctl="";
   if(w)ctl='<p class="big c">🏆 '+esc(nm(AC.win))+' wins! Jai Ammavaru!</p><button class="gold full" data-a="new">Play again (same players)</button>'+(R?'<button class="g full" data-a="lobby">Change players</button>':'');
+  else if(botTurn)ctl='<p class="s c">🤖 '+esc(nm(p))+' is playing…</p>';
   else if(mine&&AC.ph==="throw"){var pw=AC.pw[p];ctl='<button class="full" data-a="throw">🐚 Throw the cowries</button><div class="pw">'+(pw.k?'<button class="g" data-a="k">🔱 Kavach</button>':'')+(pw.d?'<button class="g" data-a="d">🔥 Durga</button>':'')+(pw.a?'<button class="g" data-a="a">🌺 Aashirvad</button>':'')+'</div>'}
   else if(mine&&AC.ph==="target")ctl='<button class="g full" data-a="x">Cancel power</button>';
   else ctl='<p class="s c">'+(r>=0?"Waiting for "+esc(nm(p))+"…":"You’re watching this match.")+'</p>';
@@ -1564,16 +1597,17 @@ function draw(){sz();
   if(w&&scored!==AC.seq){scored=AC.seq;
     if(R){if(r>=0)save(me,"ashta",r===AC.win?50:5*home(r))}
     else for(var j=0;j<n;j++)save(local[j],"ashta",j===AC.win?50:5*home(j))}
+  acBotSched();
 }
 function ashta(pb){
   stopAll();show("play");wantPB=!!pb;var prevSeq=AC?AC.seq+1:0;if(AC&&!!AC.pb!==wantPB)AC=null;
   $("who").textContent=wantPB?"🌍 Panchabhuta Chamma · five elements":"🐚 Ashta Chamma · Village mud ground";
   var st=$("stage"),mode=R?"o":"l";
-  if(!R){var humans=(local||[]).filter(function(x){return !x.isBot});var key=humans.map(function(x){return x.name}).join("|");
-    if(!AC||AC.mode!=="l"||(AC.names||[]).join("|")!==key){AC=fresh(AC?AC.seq+1:0,AC?AC.dir:"ccw",Math.min(8,humans.length));AC.names=humans.slice(0,8).map(function(x){return x.name});AC.mode="l";AC.msg=AC.names[0]+" begins! Pick a direction, then throw."}}
+  if(!R){var loc=(local||[]).slice(0,8);var key=loc.map(function(x){return x.name}).join("|");
+    if(!AC||AC.mode!=="l"||(AC.names||[]).join("|")!==key){AC=fresh(AC?AC.seq+1:0,AC?AC.dir:"ccw",Math.min(8,loc.length));AC.names=loc.map(function(x){return x.name});AC.mode="l";AC.msg=AC.names[0]+" begins! Pick a direction, then throw."}}
   else if(!AC||AC.mode!=="o"){AC=fresh(AC?AC.seq+1:0,"ccw",0);AC.mode="o"}
   if(AC.seq<prevSeq)AC.seq=prevSeq;
-  fxSeq=AC.seq;hopDone=AC.seq;ovr=null;lastTK=-1;
+  fxSeq=AC.seq;hopDone=AC.seq;ovr=null;lastTK=-1;acBotSeq=-1;
   st.onclick=function(e){var a=e.target.closest("[data-a]"),c=e.target.closest("[data-r]");if(a)doAct(a.dataset.a);else if(c)cellTap(+c.dataset.r,+c.dataset.c)};
   cleanups.push(function(){st.onclick=null});
   var tmEl=document.createElement("div");tmEl.id="tm";tmEl.className="tm";tmEl.style.display="none";document.body.appendChild(tmEl);
@@ -1719,7 +1753,29 @@ function crDraw(){
     if(f.k==="p"){var t=f.t,px=f.x0+(f.x1-f.x0)*t,py=f.y0+(f.y1-f.y0)*t;x.globalAlpha=1-t*.85;coin3({x:px,y:py,r:f.r,vx:0,vy:0,rot:t*6},f.col,1-.6*t);x.globalAlpha=1}
     else{x.globalAlpha=1-f.t;x.beginPath();x.arc(f.x,f.y,5+f.t*18,0,7);x.strokeStyle="#fff3b0";x.lineWidth=2;x.stroke();x.globalAlpha=1}});
 }
-function crCanAct(){return CR&&CR.names&&!crRun&&CR.win===null&&crRole()===CR.turn}
+function isCrBot(p){return !R&&local&&local[p]&&local[p].isBot}
+var crBotSeq=-1;
+function crBotSched(){
+  if(!CR||!CR.names||crRun||CR.win!==null||!isCrBot(CR.turn)||crBotSeq===CR.seq)return;
+  crBotSeq=CR.seq;
+  var p=CR.turn;
+  after(850,function(){
+    if(!crAlive||!CR||crRun||CR.win!==null||CR.turn!==p||!isCrBot(p))return;
+    var targets=CR.coins.filter(function(k){return !k.in&&k.c===p});
+    if(CR.q===0&&Math.random()<.35){var qn=CR.coins.filter(function(k){return !k.in&&k.c===2});if(qn.length)targets=qn.concat(targets)}
+    if(!targets.length)targets=CR.coins.filter(function(k){return !k.in});
+    if(!targets.length)return;
+    var tgt=targets[Math.floor(Math.random()*Math.min(3,targets.length))];
+    var by=crBaseY(p),sx=Math.max(82,Math.min(318,Math.round(tgt.x+(Math.random()*30-15))));
+    for(var off=0;off<=240;off+=20){
+      var cand=Math.max(82,Math.min(318,sx+(off%40===0?off:-off)/2));
+      if(crFree(cand,by,14)){CR.sx=cand;break}
+    }
+    var dx=tgt.x-CR.sx,dy=tgt.y-by,d=Math.hypot(dx,dy)||1,spd=15+Math.random()*4;
+    crShoot(dx/d*spd,dy/d*spd);
+  });
+}
+function crCanAct(){return CR&&CR.names&&!crRun&&CR.win===null&&crRole()===CR.turn&&!isCrBot(CR.turn)}
 function crPt(e){var cv=$("crc"),r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*CS,y=(e.clientY-r.top)/r.height*CS;return crFlip?{x:CS-x,y:CS-y}:{x:x,y:y}}
 function crUI(){
   if(!CR)return;var st=$("stage");
@@ -1745,7 +1801,7 @@ function crUI(){
   var r=crRole();crFlip=R?r===1:CR.turn===1;
   var qtxt=CR.q===0?"👑 on board":CR.q===1?"👑 pending cover":"👑 covered by "+esc(crName(CR.qo));
   $("crs").innerHTML='<span style="'+(CR.turn===0&&CR.win===null?'font-weight:800;color:var(--acc)':'')+'">⚪ '+esc(crName(0))+' · '+crLeft(0)+' left</span> &nbsp; <span style="'+(CR.turn===1&&CR.win===null?'font-weight:800;color:var(--acc)':'')+'">⚫ '+esc(crName(1))+' · '+crLeft(1)+' left</span><br><small class="s">'+qtxt+(CR.due[0]||CR.due[1]?' · due: '+CR.due[0]+'/'+CR.due[1]:'')+'</small>';
-  $("crm").textContent=CR.win!==null?"🏆 "+crName(CR.win)+" wins! Jai Ammavaru!":(crRun?"Coins are moving…":CR.msg);
+  $("crm").textContent=CR.win!==null?"🏆 "+crName(CR.win)+" wins! Jai Ammavaru!":(crRun?"Coins are moving…":(isCrBot(CR.turn)?"🤖 "+crName(CR.turn)+" is aiming…":CR.msg));
   $("crr").value=CR.sx;$("crr").disabled=!crCanAct();$("crsl").style.display=CR.win===null?"":"none";
   $("crnew").classList.toggle("hide",CR.win===null);
   if(CR.tk!==crLastTK&&CR.win===null&&!crRun){crLastTK=CR.tk;crAnnounce()}
@@ -1753,13 +1809,14 @@ function crUI(){
   if(CR.win!==null&&crScored!==CR.seq){crScored=CR.seq;
     var lw=1-CR.win,cl=9-crLeft(lw);
     if(R){var rr=crRole();if(rr>=0)save(me,"carrom",rr===CR.win?50:5*(rr===0?9-crLeft(0):9-crLeft(1)))}
-    else{save(local[0],"carrom",CR.win===0?50:5*(9-crLeft(0)));save(local[1],"carrom",CR.win===1?50:5*(9-crLeft(1)))}}
+    else{if(local[0])save(local[0],"carrom",CR.win===0?50:5*(9-crLeft(0)));if(local[1])save(local[1],"carrom",CR.win===1?50:5*(9-crLeft(1)))}}
   crDraw();
+  crBotSched();
 }
 var crLastFx=-1;
 function crAnnounce(){var p=CR.turn,yours=R&&crRole()===p;popup('<div style="font-size:2rem">'+(p?'⚫':'⚪')+'</div><b>'+esc(crName(p))+'’s turn</b>'+(yours?'<br>🪔 That’s you!':''),1500,"");sfx("turn")}
 function carrom(){
-  stopAll();show("play");$("who").textContent="🎯 Village Carrom";crAlive=true;crRun=false;crSt=null;crAim=null;
+  stopAll();show("play");$("who").textContent="🎯 Village Carrom";crAlive=true;crRun=false;crSt=null;crAim=null;crBotSeq=-1;
   cleanups.push(function(){crAlive=false;crRun=false;crSt=null});
   var key;
   if(!R){key=local.slice(0,2).map(function(x){return x.name}).join("|");
@@ -1830,7 +1887,35 @@ function sosFresh(seq,n,names,ids,size){
 function sosName(p){return SS.names&&SS.names[p]||("Player "+(p+1))}
 function sosRole(){if(!R)return SS.turn;if(!SS.ids)return -1;return SS.ids.indexOf(myId())}
 function sosOver(){return SS.win!==null||SS.tie}
-function sosCanAct(){return SS&&SS.names&&!sosOver()&&sosRole()===SS.turn}
+function isSosBot(p){return !R&&local&&local[p]&&local[p].isBot}
+var sosBotSeq=-1;
+function sosBotSched(){
+  if(!SS||!SS.names||sosOver()||!isSosBot(SS.turn)||sosBotSeq===SS.seq)return;
+  sosBotSeq=SS.seq;
+  var p=SS.turn;
+  after(700,function(){
+    if(!SS||sosOver()||SS.turn!==p||!isSosBot(p))return;
+    var N=SS.N,empties=[],best=null;
+    for(var i=0;i<N*N;i++){
+      if(SS.b[i])continue;
+      var r=Math.floor(i/N),c=i%N;
+      empties.push([r,c]);
+      ["S","O"].forEach(function(ch){
+        SS.b[i]=ch;
+        var ln=sosFind(r,c);
+        SS.b[i]="";
+        if(ln.length&&(!best||ln.length>best.cnt))best={r:r,c:c,ch:ch,cnt:ln.length};
+      });
+    }
+    if(best){sosLet=best.ch;sosPlay(best.r,best.c,true);return}
+    if(empties.length){
+      var pick=empties[Math.floor(Math.random()*empties.length)];
+      sosLet=Math.random()<.55?"S":"O";
+      sosPlay(pick[0],pick[1],true);
+    }
+  });
+}
+function sosCanAct(){return SS&&SS.names&&!sosOver()&&sosRole()===SS.turn&&!isSosBot(SS.turn)}
 function sosFind(r,c){
   var N=SS.N,b=SS.b,res=[],D=[[0,1],[1,0],[1,1],[1,-1]],ch=b[r*N+c];
   function at(rr,cc){return rr>=0&&cc>=0&&rr<N&&cc<N?b[rr*N+cc]:""}
@@ -1839,8 +1924,10 @@ function sosFind(r,c){
     else{[1,-1].forEach(function(sg){if(at(r+sg*dr,c+sg*dc)==="O"&&at(r+2*sg*dr,c+2*sg*dc)==="S")res.push([r,c,r+2*sg*dr,c+2*sg*dc])})}});
   return res;
 }
-function sosPlay(r,c){
-  if(!sosCanAct())return;var N=SS.N,i=r*N+c;if(SS.b[i])return;
+function sosPlay(r,c,fromBot){
+  if(!fromBot&&!sosCanAct())return;
+  if(fromBot&&(!SS||sosOver()||!isSosBot(SS.turn)))return;
+  var N=SS.N,i=r*N+c;if(SS.b[i])return;
   var p=SS.turn;SS.b[i]=sosLet;SS.o[i]=p;
   var ln=sosFind(r,c);ln.forEach(function(l){SS.lines.push(l.concat(p))});SS.sc[p]+=ln.length;
   var full=SS.b.every(function(x){return x});
@@ -1874,6 +1961,7 @@ function sosUI(){
   h='<div class="c" style="margin-bottom:6px">'+sc+'</div><div class="sosw"><div class="sosb" style="grid-template-columns:repeat('+N+',1fr)">'+cells+'</div>'+svg+'</div>'+
     '<p class="s c" style="margin:8px 0">'+esc(SS.msg)+'</p>';
   if(sosOver())h+='<button class="gold full" id="sosnew">Play again</button>';
+  else if(isSosBot(SS.turn))h+='<p class="s c">🤖 '+esc(sosName(SS.turn))+' is thinking…</p>';
   else if(sosCanAct())h+='<div class="pw"><button class="'+(sosLet==="S"?"gold":"g")+'" id="sosS">🐚 S · Shankh</button><button class="'+(sosLet==="O"?"gold":"g")+'" id="sosO">🕉️ O · Om</button></div>';
   else h+='<p class="s c">'+(sosRole()>=0?"Waiting for "+esc(sosName(SS.turn))+"…":"You’re watching this match.")+'</p>';
   h+='<details class="s" style="margin-top:8px"><summary><b>How to play</b></summary><p>Take turns placing a Shankh 🐚 (the letter S) or an Om 🕉️ (the letter O) in any empty square. Whoever forms <b>S–O–S</b> in a straight line (across, down or diagonal) scores a point and plays again. When the board is full, the most points wins.<br>🏹 Arjuna, 🪈 Krishna, 🐒 Hanuman and 🔱 Parvati are the four player avatars.</p></details>';
@@ -1888,9 +1976,10 @@ function sosUI(){
     var pts=function(p){return(SS.win===p?50:0)+5*SS.sc[p]};
     if(R){var rr=sosRole();if(rr>=0)save(me,"sos",pts(rr))}
     else for(var k2=0;k2<SS.n;k2++)save(local[k2],"sos",pts(k2))}
+  sosBotSched();
 }
 function sosGame(){
-  stopAll();show("play");$("who").textContent="🕉️ SOS · Shankh–Om–Shankh";
+  stopAll();show("play");$("who").textContent="🕉️ SOS · Shankh–Om–Shankh";sosBotSeq=-1;
   if(!R){var nm2=local.slice(0,4).map(function(x){return x.name}),key=nm2.join("|");
     if(!SS||SS.mode!=="l"||(SS.names||[]).join("|")!==key){SS=sosFresh(SS?SS.seq+1:0,nm2.length,nm2,null,7);SS.mode="l"}}
   else if(!SS||SS.mode!=="o"){SS=sosFresh(SS?SS.seq+1:0,0,null,null,7);SS.mode="o"}
@@ -1922,20 +2011,46 @@ function ramaSitaChitsGame(names){
 function memoryGame(done,players,ramaSitaMode){
  var base=ramaSitaMode?[{id:"rama",icon:"🏹",name:"Sri Rama"},{id:"sita",icon:"🌺",name:"Sita Devi"},{id:"lakshmana",icon:"🏹",name:"Lakshmana"},{id:"hanuman",icon:"🐒",name:"Hanuman"},{id:"bharata",icon:"🙏",name:"Bharata"},{id:"jatayu",icon:"🦅",name:"Jatayu"},{id:"bow",icon:"🪃",name:"Shiva Dhanussu"},{id:"setu",icon:"🌉",name:"Rama Setu"}]:[{id:"rama",icon:"🏹",name:"Rama"},{id:"sita",icon:"🌺",name:"Sita"},{id:"hanuman",icon:"🐒",name:"Hanuman"},{id:"krishna",icon:"🪈",name:"Krishna"},{id:"ganesha",icon:"🐘",name:"Ganesha"},{id:"shiva",icon:"🔱",name:"Shiva"},{id:"lakshmi",icon:"🪷",name:"Lakshmi"},{id:"garuda",icon:"🦅",name:"Garuda"}];
  players=(players&&players.length?players:["Player 1","Player 2"]).slice(0,8);
- var scores=players.map(function(){return 0}),turn=0,deck=[],open=[],matched={},moves=0,misses=0,locked=false,seconds=0,finished=false,timer=null;
+ var scores=players.map(function(){return 0}),turn=0,deck=[],open=[],matched={},moves=0,misses=0,locked=false,seconds=0,finished=false,timer=null,botSeen={};
+ function isMemBot(idx){return !R&&local&&local[idx]&&local[idx].isBot}
  base.concat(base).forEach(function(c,i){deck.push({id:c.id,icon:c.icon,name:c.name,key:i})});
  for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=deck[i];deck[i]=deck[j];deck[j]=tmp}
  function finish(){if(finished)return;finished=true;if(timer)clearInterval(timer);var best=Math.max.apply(null,scores),w=players.filter(function(n,i){return scores[i]===best});var score=Math.max(0,best*10+Math.max(0,60-seconds)-misses*2);done(score,(w.length>1?"Tie: ":"")+w.join(" & ")+" win! Final pairs — "+scores.map(function(v,i){return players[i]+": "+v}).join(" · "));}
  function draw(){
   var pairs=Object.keys(matched).length;
-  var html=`<div class="c"><p class="big">${ramaSitaMode?"💞 Rama–Sita Memory Match":"🧠 Itihasa Memory Match"}</p><p class="s">One turn per player: flip two cards. Match = score a pair and play again; miss = next player.</p><p class="big" style="color:var(--acc)">▶ ${esc(players[turn])}’s turn</p><div class="row c"><span>Pairs: ${pairs}/8</span><span>Moves: ${moves}</span><span id="memTime">Time: ${seconds}s</span></div><div class="row c" style="flex-wrap:wrap">`;
+  var html=`<div class="c"><p class="big">${ramaSitaMode?"💞 Rama–Sita Memory Match":"🧠 Itihasa Memory Match"}</p><p class="s">One turn per player: flip two cards. Match = score a pair and play again; miss = next player.</p><p class="big" style="color:var(--acc)">▶ ${esc(players[turn])}’s turn${isMemBot(turn)?' (Bot)':''}</p><div class="row c"><span>Pairs: ${pairs}/8</span><span>Moves: ${moves}</span><span id="memTime">Time: ${seconds}s</span></div><div class="row c" style="flex-wrap:wrap">`;
   players.forEach(function(n,i){html+=`<span class="lb" style="padding:6px 9px;${i===turn?'border:2px solid var(--acc);':''}">${esc(n)}: <b>${scores[i]}</b></span>`});
   html+='</div></div><div class="memgrid" aria-label="Indian mythology memory cards">';
   deck.forEach(function(c,i){var face=matched[c.id]||open.indexOf(i)!==-1;html+='<button class="memcard'+(face?(matched[c.id]?' matched':' revealed'):'')+'" data-mi="'+i+'" aria-label="'+(face?c.name:'Hidden memory card')+'" '+(matched[c.id]?'disabled':'')+'><span class="memcard-inner"><span class="memcard-face memcard-back"><span class="mi">🪷</span><small>Itihasa</small></span><span class="memcard-face memcard-front"><span class="mi">'+c.icon+'</span><small>'+c.name+'</small></span></span></button>'});
-  html+='</div><p class="s c">Remember the positions and pass the device fairly.</p>';$('stage').innerHTML=html;$('stage').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){flip(+b.dataset.mi)}});
+  html+='</div><p class="s c">Remember the positions and pass the device fairly.</p>';$('stage').innerHTML=html;$('stage').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){if(!isMemBot(turn))flip(+b.dataset.mi)}});
  }
- function flip(i){if(finished||locked||open.indexOf(i)!==-1||matched[deck[i].id])return;open.push(i);sfx("tap");if(open.length===2){moves++;var a=deck[open[0]],b=deck[open[1]];if(a.id===b.id){matched[a.id]=true;scores[turn]++;open=[];sfx("ok");burst(a.icon,4);draw();if(Object.keys(matched).length===8)after(450,finish);return}misses++;locked=true;draw();after(850,function(){open=[];locked=false;turn=(turn+1)%players.length;draw()});return}draw()}
+ function botStep(){
+  if(finished||locked||!isMemBot(turn))return;
+  var avail=[];for(var k=0;k<deck.length;k++)if(!matched[deck[k].id]&&open.indexOf(k)<0)avail.push(k);
+  if(!avail.length)return;
+  var pick=-1;
+  if(open.length===1){
+    var firstId=deck[open[0]].id;
+    for(var a=0;a<avail.length;a++)if(botSeen[avail[a]]===firstId){pick=avail[a];break}
+  }else{
+    var seenById={};
+    for(var b=0;b<avail.length;b++){var id=botSeen[avail[b]];if(id){if(seenById[id]!==undefined){pick=seenById[id];break}seenById[id]=avail[b]}}
+  }
+  if(pick<0)pick=avail[Math.floor(Math.random()*avail.length)];
+  flip(pick);
+ }
+ function flip(i){
+  if(finished||locked||open.indexOf(i)!==-1||matched[deck[i].id])return;
+  botSeen[i]=deck[i].id;open.push(i);sfx("card");
+  if(open.length===2){
+   moves++;var a=deck[open[0]],b=deck[open[1]];
+   if(a.id===b.id){matched[a.id]=true;scores[turn]++;open=[];sfx("ok");burst(a.icon,4);draw();if(Object.keys(matched).length===8){after(450,finish);return}if(isMemBot(turn))after(650,botStep);return}
+   misses++;locked=true;draw();after(850,function(){open=[];locked=false;turn=(turn+1)%players.length;draw();if(isMemBot(turn))after(650,botStep)});return
+  }
+  draw();if(isMemBot(turn))after(550,botStep);
+ }
  timer=every(1000,function(){if(finished)return;seconds++;var t=$("memTime");if(t)t.textContent="Time: "+seconds+"s"});draw();
+ if(isMemBot(turn))after(650,botStep);
 }
 /* Telangana Rummy (13-card Friendly Mode) */
 function rummyGame(){
