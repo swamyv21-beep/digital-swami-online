@@ -14,9 +14,6 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Digital Swami పల్లెటూరు ఆటలు">
 <meta property="og:description" content="1990s Andhra and Telangana village-style family games.">
-<!-- Google AdSense Auto ads: replace ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID with your real publisher ID from AdSense before publishing. -->
-<meta name="google-adsense-account" content="ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_WITH_YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -727,6 +724,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .vg-seeds{font-size:.66rem;line-height:1;letter-spacing:-1px;max-width:100%;overflow:hidden;color:#ffe29a}
 .vg-store{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:rgba(0,0,0,.28);border-radius:12px;margin-bottom:8px;font-size:.88rem;color:#fff4d4}
 @media(max-width:360px){.vg-row{gap:4px}.vg-pit{min-height:40px;font-size:.74rem}}
+/* Daily Challenge */
+.daily-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(233,188,84,.18),rgba(23,122,94,.2));border:1px solid rgba(233,188,84,.45);margin-bottom:10px}
+.daily-card.done{border-color:#53cf87;background:linear-gradient(135deg,rgba(83,207,135,.18),rgba(23,122,94,.16))}
+.daily-card .dc-txt{min-width:0;flex:1}
+.daily-card .dc-title{font-weight:700;font-size:.9rem;color:var(--acc)}
+.daily-card .dc-sub{font-size:.78rem;color:var(--mute);margin-top:2px}
+/* Puli Meka (Tiger & Goats) */
+.pm-wrap{max-width:400px;margin:8px auto;background:radial-gradient(circle at 50% 25%,rgba(233,188,84,.12),rgba(18,32,26,.92));border:2px solid rgba(233,188,84,.5);border-radius:18px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.pm-svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.pm-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.25);font-size:.84rem;margin-bottom:8px}
+/* Vaikuntapali (Snakes & Ladders) */
+.vk-wrap{position:relative;max-width:390px;margin:8px auto;border:3px solid #e9bc54;border-radius:14px;overflow:hidden;background:#1b2e26;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.vk-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:100%;aspect-ratio:1/1}
+.vk-cell{position:relative;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:rgba(247,241,227,.78);padding:1px;user-select:none}
+.vk-cell.a{background:rgba(233,188,84,.12)}.vk-cell.b{background:rgba(255,255,255,.03)}
+.vk-cell.goal{background:linear-gradient(135deg,#e9bc54,#c9821e);color:#201304}
+.vk-num{position:absolute;top:1px;left:2px;font-size:.52rem;opacity:.75;line-height:1}
+.vk-toks{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;font-size:.78rem;line-height:1;z-index:3}
+.vk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.vk-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:390px;margin:8px auto 0}
+.vk-dice{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#fff8e7,#e8d6ad);color:#241608;font-size:1.55rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #e9bc54;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
@@ -870,8 +888,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section id="hub" class="hide">
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div>
   <div class="card"><h2>Choose a game</h2>
+    <div id="dailyBox"></div>
     <div class="filters" role="tablist" aria-label="Filter games">
-      <button type="button" class="fchip on" data-f="all">All (12)</button>
+      <button type="button" class="fchip on" data-f="all">All (14)</button>
       <button type="button" class="fchip" data-f="board">Board Games</button>
       <button type="button" class="fchip" data-f="party">Party &amp; Cards</button>
       <button type="button" class="fchip" data-f="solo">Quick Solo</button>
@@ -885,6 +904,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="game" data-g="ramasita" data-cat="party"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must find Sita</small><span class="gbadge">4–8 Players · Pass &amp; Play</span></span></button>
       <button class="game" data-g="rummy" data-cat="party board"><span class="i">🃏</span><span>Telangana Rummy (Friendly)<small>13-card family rummy · Pure sequence helper &amp; bot</small><span class="gbadge">1–4 Players · Friendly Mode</span></span></button>
       <button class="game" data-g="vamana" data-cat="board"><span class="i">🥣</span><span>Vamana Guntalu (వమన గుంటలు)<small>14-pit village shell-sowing &amp; capture classic</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
+      <button class="game" data-g="pulimeka" data-cat="board"><span class="i">🐯</span><span>Puli Meka (పులి మేక)<small>3 Tigers vs 15 Goats · classic Telugu strategy</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
+      <button class="game" data-g="vaikuntapali" data-cat="board party"><span class="i">🐍</span><span>Vaikuntapali (వైకుంఠపాళి)<small>100-square Telugu Snakes &amp; Ladders</small><span class="gbadge">2–4 Players · Bot / Local</span></span></button>
       <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
       <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
@@ -992,7 +1013,7 @@ function applyLang(l){
   var hubH2=$("hub").querySelectorAll("h2");
   if(hubH2[0])hubH2[0].textContent=te?"ఆటను ఎంచుకోండి":"Choose a game";
   if(hubH2[1])hubH2[1].textContent=te?"🏆 కుటుంబ లీడర్‌బోర్డ్":"🏆 Family leaderboard";
-  var fMap={all:["అన్నీ (12)","All (12)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
+  var fMap={all:["అన్నీ (14)","All (14)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
   document.querySelectorAll(".fchip").forEach(function(c){var f=c.dataset.f;if(fMap[f])c.textContent=te?fMap[f][0]:fMap[f][1]});
   var gMap={
     trivia:["ఇతిహాసం & పల్లెటూరి క్విజ్","10 ప్రశ్నలు, స్పీడ్ బోనస్","Itihasa & Village Trivia","10 questions, speed bonus"],
@@ -1003,6 +1024,8 @@ function applyLang(l){
     ramasita:["రామ–సీత చిట్స్: సీతను కనుగొనండి","రహస్య చిట్స్ · రాముడు సీతను గుర్తించాలి","Rama–Sita Chits: Find Sita","Secret character chits · Rama must find Sita"],
     rummy:["తెలంగాణ రమ్మీ (ఫ్రెండ్లీ)","13 కార్డుల ఫ్యామిలీ రమ్మీ · బాట్ & హెల్పర్","Telangana Rummy (Friendly)","13-card family rummy · Pure sequence helper & bot"],
     vamana:["వమన గుంటలు","14 గుంటల పల్లెటూరి గవ్వల ఆట","Vamana Guntalu (వమన గుంటలు)","14-pit village shell-sowing & capture classic"],
+    pulimeka:["పులి మేక","3 పులులు vs 15 మేకలు · వ్యూహాత్మక ఆట","Puli Meka (పులి మేక)","3 Tigers vs 15 Goats · classic Telugu strategy"],
+    vaikuntapali:["వైకుంఠపాళి","100 గడుల పల్లెటూరి పాము–నిచ్చెనల ఆట","Vaikuntapali (వైకుంఠపాళి)","100-square Telugu Snakes & Ladders"],
     sos:["SOS · శంఖం–ఓం–శంఖం","పదాల గ్రిడ్ యుద్ధం","SOS · Shankh–Om–Shankh","Mythology word-grid battle"],
     carrom:["పల్లెటూరి క్యారమ్","పల్లె రూల్స్, క్వీన్ కవర్ & డ్యూస్","Village Carrom","Village rules, queen cover & dues"],
     panchabhuta:["పంచభూత చమ్మ","భూమి, నీరు, అగ్ని, గాలి, ఆకాశం గడులతో","Panchabhuta Chamma (పంచభూతాలు)","Ashta Chamma with Earth, Water, Fire, Air & Space"],
@@ -1015,6 +1038,7 @@ function applyLang(l){
     var sm=wrap.querySelector("small");if(sm)sm.textContent=te?m[1]:m[3];
   });
   setTheme(document.documentElement.getAttribute("data-theme")==="day"?"day":"evening");
+  if(typeof renderDaily==="function")renderDaily();
   try{localStorage.setItem("vu-lang",curLang)}catch(e){}
 }
 $("lang").addEventListener("click",function(){applyLang(curLang==="te"?"en":"te")});
@@ -1041,7 +1065,7 @@ document.querySelectorAll(".fchip").forEach(function(c){
   });
 });
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
-var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",vamana:"🥣",sos:"🕉️"};
+var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",vamana:"🥣",pulimeka:"🐯",vaikuntapali:"🐍",sos:"🕉️"};
 try{$("name").value=localStorage.getItem("vu-name")||""}catch(e){}
 
 function code4(){var a="ABCDEFGHJKMNPQRSTUVWXYZ",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -1142,10 +1166,49 @@ $("leave").onclick=function(){if(R&&R.leave)try{R.leave()}catch(e){}R=null;local
 
 function total(s){return Object.keys(s||{}).reduce(function(a,k){return a+(s[k]||0)},0)}
 function renderLB(){
+  if(typeof renderDaily==="function")renderDaily();
   var rows=R?R.peers().map(function(p){return{n:p.presence.name||"Player",s:p.presence.s||{},you:p.isMe}}):(local||[]).map(function(p){return{n:p.name,s:p.s}});
   rows.sort(function(a,b){return total(b.s)-total(a.s)});
   $("lb").innerHTML=rows.map(function(r,i){
     return '<div class="lb"><span>'+(["🥇","🥈","🥉"][i]||(i+1)+".")+" "+esc(r.n)+(r.you?" (you)":"")+'<br><small>'+Object.keys(ICON).map(function(g){return ICON[g]+" "+(r.s[g]||0)}).join(" · ")+'</small></span><b>'+total(r.s)+'</b></div>'}).join("")||'<p class="s">Waiting for players…</p>';
+}
+var DAILY_POOL=[
+  {g:"pulimeka",en:"Play Puli Meka (పులి మేక)",te:"పులి మేక ఆడండి",min:15},
+  {g:"vaikuntapali",en:"Climb to 100 in Vaikuntapali",te:"వైకుంఠపాళిలో 100 చేరండి",min:20},
+  {g:"vamana",en:"Play Vamana Guntalu (వమన గుంటలు)",te:"వమన గుంటలు ఆడండి",min:20},
+  {g:"rummy",en:"Play Telangana Rummy",te:"తెలంగాణ రమ్మీ ఆడండి",min:20},
+  {g:"trivia",en:"Score 40+ in Itihasa Trivia",te:"ఇతిహాస క్విజ్‌లో 40+ స్కోర్ చేయండి",min:40},
+  {g:"deer",en:"Catch 8+ Golden Mangoes",te:"బంగారు మామిడి ఆటలో 8+ పట్టుకోండి",min:8}
+];
+function getDaily(){
+  var d=new Date().toISOString().slice(0,10),st={date:"",done:false,streak:0};
+  try{st=Object.assign(st,JSON.parse(localStorage.getItem("vu-daily")||"{}"))}catch(e){}
+  var seed=d.split("-").reduce(function(a,x){return a*31+Number(x)},7);
+  var ch=DAILY_POOL[Math.abs(seed)%DAILY_POOL.length];
+  return{today:d,ch:ch,done:st.date===d&&st.done,streak:st.streak||0};
+}
+function renderDaily(){
+  var box=$("dailyBox");if(!box)return;
+  var info=getDaily(),te=curLang==="te";
+  box.innerHTML='<div class="daily-card'+(info.done?' done':'')+'">'+
+    '<div class="dc-txt"><div class="dc-title">'+(info.done?'✅ ':'🎯 ')+(te?'నేటి ఛాలెంజ్':'Daily Challenge')+' · 🔥 '+info.streak+'</div>'+
+    '<div class="dc-sub">'+(ICON[info.ch.g]||'🎮')+' '+esc(te?info.ch.te:info.ch.en)+'</div></div>'+
+    '<button type="button" class="'+(info.done?'g':'gold')+'" id="dcPlay" style="flex:0 0 auto;min-height:38px;padding:7px 12px">'+(info.done?(te?'పూర్తయింది':'Done'):(te?'ఆడండి':'Play'))+'</button>'+
+  '</div>';
+  $("dcPlay").onclick=function(){
+    var btn=document.querySelector('#hub .game[data-g="'+info.ch.g+'"]');
+    if(btn)btn.click();
+  };
+}
+function completeDaily(g,score){
+  var info=getDaily();
+  if(info.done||info.ch.g!==g||score<info.ch.min)return;
+  var yest=new Date(Date.now()-86400000).toISOString().slice(0,10),st={};
+  try{st=JSON.parse(localStorage.getItem("vu-daily")||"{}")}catch(e){}
+  var streak=(st.date===yest)?(st.streak||0)+1:1;
+  try{localStorage.setItem("vu-daily",JSON.stringify({date:info.today,done:true,streak:streak}))}catch(e){}
+  renderDaily();
+  if(typeof celebrateWin==="function")celebrateWin("🔥 Daily Challenge Complete! Streak: "+streak);
 }
 function save(p,g,score){
   p.s[g]=Math.max(p.s[g]||0,score);
@@ -1153,6 +1216,7 @@ function save(p,g,score){
   else if(p&&p.name){
     try{var lb=JSON.parse(localStorage.getItem("vu-lb")||"{}");lb[p.name.toLowerCase()]=p.s;localStorage.setItem("vu-lb",JSON.stringify(lb))}catch(e){}
   }
+  if(!p.isBot)completeDaily(g,score);
   renderLB();
 }
 $("lbReset").onclick=function(){
@@ -1172,6 +1236,8 @@ var GAME_RULES={
   ramasita:"Each player secretly views their chit. Rama must guess who holds Sita's chit!",
   rummy:"Hold 13 cards, draw 1 and discard 1. Form at least 1 Pure Sequence + 1 more Sequence and meld all 13 cards to Declare!",
   vamana:"Tap a pit on your side to sow seeds counter-clockwise. Landing in a non-empty pit continues sowing; landing in an empty pit captures the next pit's seeds. Any pit reaching 4 seeds (Pasu) is captured by that side's owner!",
+  pulimeka:"3 Tigers vs 15 Goats! Goats place all 15 pieces onto empty points first, then move 1 step to trap all Tigers. Tigers move 1 step or jump over an adjacent Goat in a straight line to capture it (5 captures = Tiger win).",
+  vaikuntapali:"Roll the dice to climb from 1 to 100 (Vaikuntam). Ladders boost you up, Snakes slide you down! Rolling 6 gives an extra roll. Exact roll needed to land on 100.",
   sos:"Place S (Shankh) or O (Om) in any empty square. Forming S-O-S in a line scores 1 point and grants another turn.",
   carrom:"Pocket your own coins to shoot again. Pocket the Queen and cover it on your very next shot with your own coin.",
   ashta:"Throw 4 cowrie shells (4 or 8 = extra throw). Capture a rival coin before entering the inner ring. Use Ammavari powers once per game!",
@@ -1189,7 +1255,7 @@ $("quit").onclick=function(){stopAll();show("hub")};
 
 document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
   var g=b.dataset.g;curGame=g;
-  if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();if(g==="vamana")return vamanaGame();
+  if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();if(g==="vamana")return vamanaGame();if(g==="pulimeka")return puliMekaGame();if(g==="vaikuntapali")return vaikuntapaliGame();
   if(g==="memory"||g==="ramasita"){
     var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return g==="memory"||!x.isBot}).map(function(x){return x.name}).slice(0,8);
     if(mp.length<2)mp=[mp[0]||"Player 1","Player 2"];
@@ -1357,12 +1423,14 @@ function sfx(n){
   else if(n==="power")seq([392,523,659,784,1047],.07);
   else if(n==="turn")seq([660,880],.09,"triangle");
   else if(n==="home")seq([523,659,784],.1,"triangle");
+  else if(n==="dappu"){[0,.12,.24,.4].forEach(function(d){tone(110,t+d,.1,"triangle",.6,sg);tone(880,t+d,.28,"sine",.18,sg)})}
   else if(n==="win")seq([523,659,784,1047,784,1047,1319],.14,"triangle");
 }
 function burst(em,n){for(var i=0;i<n;i++){var s=document.createElement("span");s.className="pf";s.textContent=em;s.style.setProperty("--dx",(Math.random()*2-1)*170+"px");s.style.setProperty("--dy",-(Math.random()*240+30)+"px");document.body.appendChild(s);setTimeout(function(x){x.remove()},1300,s)}}
 function toast(t,low){var d=document.createElement("div");d.className="toast";if(low)d.style.top="calc(env(safe-area-inset-top,0px) + 112px)";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1700)}
 function shake(){var m=document.querySelector("main");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake");setTimeout(function(){m.classList.remove("shake")},420)}
 function confetti(){["🎉","🌾","✨","🌺","🎊"].forEach(function(e){burst(e,8)});sfx("win")}
+function celebrateWin(msg){confetti();sfx("dappu");if(msg)toast("🥁 "+msg)}
 function popup(html,ms,cls){var c=$("pops");if(!c){c=document.createElement("div");c.id="pops";document.body.appendChild(c)}var d=document.createElement("div");d.className="pop "+(cls||"");d.innerHTML=html;c.appendChild(d);var rm=function(){d.remove()};d.onclick=rm;setTimeout(rm,ms||1800)}
 function floatTxt(el,t){var r=el.getBoundingClientRect(),d=document.createElement("span");d.className="ft";d.textContent=t;d.style.left=(r.left+r.width/2)+"px";d.style.top=r.top+"px";document.body.appendChild(d);setTimeout(function(){d.remove()},1000)}
 function gavaluPop(){
@@ -2421,6 +2489,243 @@ function vamanaGame(){
   }
   render();
   if(pls[turn].isBot)after(850,botMove);
+}
+
+/* Puli Meka (Tiger & Goats - 23-node Pulijudam) */
+function puliMekaGame(){
+  stopAll();show("play");$("who").textContent="🐯 Puli Meka · పులి మేక";
+  var pls=local&&local.length>=2?local.slice(0,2):[R?{name:me.name||"Player 1",ref:me}:{name:me.name||"You",ref:me},{name:"Village Bot",isBot:true}];
+  var ys=[26,96,164,232,296],sl=[-0.52,-0.17,0.17,0.52],pts=[{x:180,y:26}];
+  [1,2,3].forEach(function(r){
+    var y=ys[r];
+    pts.push({x:24,y:y});
+    sl.forEach(function(s){pts.push({x:Math.round(180+s*(y-26)),y:y})});
+    pts.push({x:336,y:y});
+  });
+  sl.forEach(function(s){pts.push({x:Math.round(180+s*(296-26)),y:296})});
+  var LINES=[
+    [0,2,8,14,19],[0,3,9,15,20],[0,4,10,16,21],[0,5,11,17,22],
+    [1,2,3,4,5,6],[7,8,9,10,11,12],[13,14,15,16,17,18],[19,20,21,22],
+    [1,7,13],[6,12,18]
+  ];
+  var ADJ=pts.map(function(){return[]}),JUMPS=pts.map(function(){return[]});
+  LINES.forEach(function(L){
+    for(var i=0;i<L.length-1;i++){
+      if(ADJ[L[i]].indexOf(L[i+1])<0)ADJ[L[i]].push(L[i+1]);
+      if(ADJ[L[i+1]].indexOf(L[i])<0)ADJ[L[i+1]].push(L[i]);
+      if(i<L.length-2){
+        JUMPS[L[i]].push({over:L[i+1],to:L[i+2]});
+        JUMPS[L[i+2]].push({over:L[i+1],to:L[i]});
+      }
+    }
+  });
+  var board=pts.map(function(){return 0});
+  board[0]=1;board[3]=1;board[4]=1;
+  var toPlace=15,captured=0,turn="G",sel=-1,over=false,msg="🐐 Goats: Tap any empty point to place (15 left)";
+  function tigerMoves(from){
+    var ms=[];
+    ADJ[from].forEach(function(n){if(board[n]===0)ms.push({from:from,to:n,over:-1})});
+    JUMPS[from].forEach(function(j){if(board[j.over]===2&&board[j.to]===0)ms.push({from:from,to:j.to,over:j.over})});
+    return ms;
+  }
+  function allTigerMoves(){
+    var all=[];for(var i=0;i<23;i++)if(board[i]===1)all=all.concat(tigerMoves(i));
+    return all;
+  }
+  function allGoatMoves(){
+    var all=[];
+    if(toPlace>0){for(var i=0;i<23;i++)if(board[i]===0)all.push({from:-1,to:i});return all}
+    for(var i=0;i<23;i++)if(board[i]===2)ADJ[i].forEach(function(n){if(board[n]===0)all.push({from:i,to:n})});
+    return all;
+  }
+  function finishPM(winner){
+    over=true;
+    var wi=winner==="G"?0:1;
+    if(pls[0].ref)save(pls[0].ref,"pulimeka",wi===0?50:Math.max(15,35-captured*5));
+    if(pls[1].ref)save(pls[1].ref,"pulimeka",wi===1?50:15);
+    msg=(winner==="G"?"🐐 "+pls[0].name+" trapped all Tigers!":"🐯 "+pls[1].name+" captured 5 Goats!");
+    if(typeof celebrateWin==="function")celebrateWin(msg);else confetti();
+    render();
+  }
+  function checkEnd(){
+    if(captured>=5){finishPM("T");return true}
+    if(allTigerMoves().length===0){finishPM("G");return true}
+    if(turn==="G"&&allGoatMoves().length===0){finishPM("T");return true}
+    return false;
+  }
+  function nextTurn(){
+    turn=turn==="G"?"T":"G";sel=-1;
+    if(checkEnd())return;
+    msg=turn==="G"?(toPlace>0?"🐐 Goats: Place a goat ("+toPlace+" left)":"🐐 Goats: Tap a goat, then an adjacent point"):"🐯 Tigers: Tap a tiger to move or jump a goat";
+    render();
+    if(!over&&turn==="T"&&pls[1].isBot)after(650,botTiger);
+  }
+  function botTiger(){
+    if(over||turn!=="T"||!pls[1].isBot)return;
+    var ms=allTigerMoves();if(!ms.length){finishPM("G");return}
+    var caps=ms.filter(function(m){return m.over>=0});
+    var chosen=caps.length?caps[Math.floor(Math.random()*caps.length)]:null;
+    if(!chosen){
+      ms.sort(function(a,b){
+        var sa=ADJ[a.to].filter(function(n){return board[n]===0}).length;
+        var sb=ADJ[b.to].filter(function(n){return board[n]===0}).length;
+        return sb-sa;
+      });
+      chosen=ms[0];
+    }
+    execTiger(chosen);
+  }
+  function execTiger(m){
+    board[m.from]=0;board[m.to]=1;
+    if(m.over>=0){board[m.over]=0;captured++;sfx("cap");shake();toast("🐯 Goat captured! ("+captured+"/5)")}
+    else sfx("tap");
+    nextTurn();
+  }
+  function tapNode(i){
+    if(over)return;
+    if(turn==="T"&&pls[1].isBot)return;
+    if(turn==="G"){
+      if(toPlace>0){
+        if(board[i]!==0)return;
+        board[i]=2;toPlace--;sfx("tap");
+        nextTurn();return;
+      }
+      if(board[i]===2){sel=(sel===i?-1:i);sfx("tap");render();return}
+      if(sel>=0&&board[i]===0&&ADJ[sel].indexOf(i)>=0){
+        board[sel]=0;board[i]=2;sfx("tap");nextTurn();
+      }
+    }else{
+      if(board[i]===1){sel=(sel===i?-1:i);sfx("tap");render();return}
+      if(sel>=0){
+        var m=tigerMoves(sel).find(function(x){return x.to===i});
+        if(m)execTiger(m);
+      }
+    }
+  }
+  function render(){
+    var validTargets=[];
+    if(!over&&sel>=0){
+      if(turn==="G")validTargets=ADJ[sel].filter(function(n){return board[n]===0});
+      else validTargets=tigerMoves(sel).map(function(m){return m.to});
+    }
+    var linesSVG=LINES.map(function(L){
+      var p1=pts[L[0]],p2=pts[L[L.length-1]];
+      return'<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="rgba(233,188,84,.55)" stroke-width="3" stroke-linecap="round"/>';
+    }).join("");
+    var nodesSVG=pts.map(function(p,i){
+      var v=board[i],isSel=sel===i,isTgt=validTargets.indexOf(i)>=0;
+      var fill=v===1?"#ff8a3d":v===2?"#f7f1e3":isTgt?"rgba(83,207,135,.55)":"rgba(25,42,35,.95)";
+      var stroke=isSel?"#ffd54f":isTgt?"#53cf87":"rgba(233,188,84,.7)";
+      var ico=v===1?"🐯":v===2?"🐐":"";
+      return'<g data-pm="'+i+'" style="cursor:pointer">'+
+        '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(v?16:12)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isSel||isTgt?3:2)+'"/>'+
+        (ico?'<text x="'+p.x+'" y="'+(p.y+6)+'" text-anchor="middle" font-size="16">'+ico+'</text>':'')+
+      '</g>';
+    }).join("");
+    $("stage").innerHTML=
+      '<div class="pm-bar"><span>🐐 '+esc(pls[0].name)+' (Place: <b>'+toPlace+'</b>)</span><span>⚔️ Captured: <b>'+captured+'/5</b></span><span>'+(pls[1].isBot?'🤖 ':'🐯 ')+esc(pls[1].name)+'</span></div>'+
+      '<p class="c s" style="margin:4px 0">'+esc(msg)+'</p>'+
+      '<div class="pm-wrap"><svg class="pm-svg" viewBox="0 0 360 322" aria-label="Puli Meka board">'+linesSVG+nodesSVG+'</svg></div>'+
+      (over?'<button type="button" class="gold full" id="pmAgain">Play again</button><button type="button" class="g full" id="pmBack">Back to games</button>':'');
+    $("stage").querySelectorAll("[data-pm]").forEach(function(g){g.onclick=function(){tapNode(+g.getAttribute("data-pm"))}});
+    if($("pmAgain"))$("pmAgain").onclick=puliMekaGame;
+    if($("pmBack"))$("pmBack").onclick=function(){show("hub")};
+  }
+  render();
+}
+
+/* Vaikuntapali (100-square Telugu Snakes & Ladders) */
+function vaikuntapaliGame(){
+  stopAll();show("play");$("who").textContent="🐍 Vaikuntapali · వైకుంఠపాళి";
+  var pls=local&&local.length>=2?local.slice(0,4):[R?{name:me.name||"Player 1",ref:me}:{name:me.name||"You",ref:me},{name:"Village Bot",isBot:true}];
+  var TOKS=["🔴","🔵","🟢","🟡"];
+  var LADDERS={4:25,13:46,33:49,42:63,50:69,62:81,74:92};
+  var SNAKES={27:5,40:3,43:18,54:31,66:45,76:58,89:53,99:41};
+  var pos=pls.map(function(){return 1}),turn=0,lastDice="🎲",busy=false,over=false,msg="Tap Roll Dice to start climbing to Vaikuntam (100)!";
+  function cellXY(n){
+    var r=Math.floor((n-1)/10),c=(n-1)%10;
+    var col=(r%2===0)?c:(9-c);
+    return{x:5+col*10,y:95-r*10};
+  }
+  function overlaySVG(){
+    var out="";
+    Object.keys(LADDERS).forEach(function(k){
+      var a=cellXY(+k),b=cellXY(LADDERS[k]);
+      var dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,nx=(-dy/len)*1.6,ny=(dx/len)*1.6;
+      out+='<line x1="'+(a.x+nx)+'" y1="'+(a.y+ny)+'" x2="'+(b.x+nx)+'" y2="'+(b.y+ny)+'" stroke="#ffd54f" stroke-width="1.2" opacity=".85"/>';
+      out+='<line x1="'+(a.x-nx)+'" y1="'+(a.y-ny)+'" x2="'+(b.x-nx)+'" y2="'+(b.y-ny)+'" stroke="#ffd54f" stroke-width="1.2" opacity=".85"/>';
+      for(var s=1;s<=5;s++){
+        var t=s/6,px=a.x+dx*t,py=a.y+dy*t;
+        out+='<line x1="'+(px+nx)+'" y1="'+(py+ny)+'" x2="'+(px-nx)+'" y2="'+(py-ny)+'" stroke="#ffe082" stroke-width="1" opacity=".8"/>';
+      }
+    });
+    Object.keys(SNAKES).forEach(function(k){
+      var a=cellXY(+k),b=cellXY(SNAKES[k]);
+      var mx=(a.x+b.x)/2+(a.x<50?7:-7),my=(a.y+b.y)/2;
+      out+='<path d="M '+a.x+' '+a.y+' Q '+mx+' '+my+' '+b.x+' '+b.y+'" fill="none" stroke="#ff6b6b" stroke-width="2.1" stroke-linecap="round" opacity=".82"/>';
+      out+='<circle cx="'+a.x+'" cy="'+a.y+'" r="2.2" fill="#ff4757"/>';
+    });
+    return out;
+  }
+  function roll(){
+    if(busy||over)return;
+    busy=true;sfx("throw");
+    var d=Math.floor(Math.random()*6)+1;
+    lastDice=["⚀","⚁","⚂","⚃","⚄","⚅"][d-1];
+    var cur=pos[turn],nxt=cur+d;
+    if(nxt>100){
+      msg=pls[turn].name+" rolled "+d+" — needs exact "+(100-cur)+" to reach 100!";
+      sfx("miss");
+      after(550,function(){busy=false;turn=(turn+1)%pls.length;render();if(pls[turn].isBot)after(700,roll)});
+      render();return;
+    }
+    pos[turn]=nxt;sfx("tap");
+    msg=pls[turn].name+" rolled "+d+" → "+nxt;
+    render();
+    after(380,function(){
+      if(LADDERS[nxt]){
+        pos[turn]=LADDERS[nxt];sfx("power");burst("🪜",5);
+        msg="🪜 "+pls[turn].name+" climbed ladder "+nxt+" → "+pos[turn]+"!";
+      }else if(SNAKES[nxt]){
+        pos[turn]=SNAKES[nxt];sfx("cap");shake();
+        msg="🐍 "+pls[turn].name+" slid down snake "+nxt+" → "+pos[turn]+"!";
+      }
+      if(pos[turn]===100){
+        over=true;busy=false;
+        pls.forEach(function(pl,idx){if(pl.ref)save(pl.ref,"vaikuntapali",idx===turn?50:Math.min(40,Math.floor(pos[idx]/3)))});
+        msg="🛕 "+pls[turn].name+" reached Vaikuntam (100) and WON!";
+        if(typeof celebrateWin==="function")celebrateWin(msg);else confetti();
+        render();return;
+      }
+      busy=false;
+      if(d===6){msg+=" (Rolled 6 · Extra turn!)";render();if(pls[turn].isBot)after(700,roll)}
+      else{turn=(turn+1)%pls.length;render();if(pls[turn].isBot)after(700,roll)}
+    });
+  }
+  function render(){
+    var cells="";
+    for(var r=9;r>=0;r--){
+      for(var c=0;c<10;c++){
+        var n=r*10+(r%2===0?(c+1):(10-c));
+        var toks="";
+        pls.forEach(function(pl,idx){if(pos[idx]===n)toks+=TOKS[idx]});
+        var mark=LADDERS[n]?"🪜":SNAKES[n]?"🐍":n===100?"🛕":"";
+        cells+='<div class="vk-cell '+(n===100?"goal":((r+c)%2===0?"a":"b"))+'"><span class="vk-num">'+n+'</span>'+(mark?'<span style="font-size:.66rem;opacity:.65">'+mark+'</span>':'')+(toks?'<div class="vk-toks">'+toks+'</div>':'')+'</div>';
+      }
+    }
+    var scores=pls.map(function(pl,i){return TOKS[i]+' '+esc(pl.name)+': <b>'+pos[i]+'</b>'}).join(" · ");
+    $("stage").innerHTML=
+      '<p class="c s" style="margin:2px 0 6px">'+scores+'</p>'+
+      '<p class="c s" style="margin:0 0 6px">'+esc(msg)+'</p>'+
+      '<div class="vk-wrap"><div class="vk-grid">'+cells+'</div><svg class="vk-svg" viewBox="0 0 100 100">'+overlaySVG()+'</svg></div>'+
+      (over?'<button type="button" class="gold full" id="vkAgain" style="margin-top:8px">Play again</button><button type="button" class="g full" id="vkBack">Back to games</button>':
+      '<div class="vk-ctrl"><div class="vk-dice" aria-label="Dice">'+lastDice+'</div><button type="button" class="gold" id="vkRoll" '+(busy||pls[turn].isBot?'disabled':'')+'>'+(pls[turn].isBot?'🤖 Bot rolling…':'🎲 Roll Dice ('+esc(pls[turn].name)+')')+'</button></div>');
+    if($("vkRoll"))$("vkRoll").onclick=roll;
+    if($("vkAgain"))$("vkAgain").onclick=vaikuntapaliGame;
+    if($("vkBack"))$("vkBack").onclick=function(){show("hub")};
+  }
+  render();
+  if(pls[turn].isBot)after(700,roll);
 }
 
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,brainvita:goli,memory:memoryGame,ramasita:memoryGame};

@@ -1,4 +1,4 @@
-const CACHE = 'ds-palletooru-v1';
+const CACHE = 'ds-palletooru-v2';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
