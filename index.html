@@ -712,6 +712,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .rcard{min-width:43px;width:43px;height:63px;min-height:63px;margin-left:-13px}
   .rcard .rc-tl,.rcard .rc-br{font-size:.58rem}
 }
+/* Vamana Guntalu (Pallanguzhi) */
+.vg-board{
+  background:radial-gradient(circle at 25% 30%,rgba(255,235,200,.1),transparent 40%),linear-gradient(155deg,#7a4a24,#4f2d14 70%,#613819);
+  border:4px solid #e9bc54;
+  border-radius:20px;
+  padding:12px 10px;
+  margin:10px auto;
+  max-width:460px;
+  box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 2px 6px rgba(255,235,200,.15);
+}
+.vg-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:5px 0}
+.vg-pit{
+  width:100%;min-width:0;aspect-ratio:1/1.12;min-height:42px;padding:3px 2px;border-radius:50%/42%;
+  background:radial-gradient(circle at 50% 60%,#1c0e06,#3d210e 80%);
+  border:2px solid rgba(233,188,84,.45);
+  box-shadow:inset 0 5px 10px rgba(0,0,0,.85);
+  color:#fff4d4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:.82rem;font-weight:800;
+}
+.vg-pit.act{border-color:#ffd54f;box-shadow:inset 0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(255,213,79,.45);cursor:pointer}
+.vg-pit.last{outline:2px solid #53cf87;outline-offset:1px}
+.vg-pit:disabled{opacity:.68;cursor:default}
+.vg-seeds{font-size:.66rem;line-height:1;letter-spacing:-1px;max-width:100%;overflow:hidden;color:#ffe29a}
+.vg-store{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:rgba(0,0,0,.28);border-radius:12px;margin-bottom:8px;font-size:.88rem;color:#fff4d4}
+@media(max-width:360px){.vg-row{gap:4px}.vg-pit{min-height:40px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
@@ -857,7 +882,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div>
   <div class="card"><h2>Choose a game</h2>
     <div class="filters" role="tablist" aria-label="Filter games">
-      <button type="button" class="fchip on" data-f="all">All (11)</button>
+      <button type="button" class="fchip on" data-f="all">All (12)</button>
       <button type="button" class="fchip" data-f="board">Board Games</button>
       <button type="button" class="fchip" data-f="party">Party &amp; Cards</button>
       <button type="button" class="fchip" data-f="solo">Quick Solo</button>
@@ -870,17 +895,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="game" data-g="memory" data-cat="party"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small><span class="gbadge">2–8 Players · Pass &amp; Play</span></span></button>
       <button class="game" data-g="ramasita" data-cat="party"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must find Sita</small><span class="gbadge">4–8 Players · Pass &amp; Play</span></span></button>
       <button class="game" data-g="rummy" data-cat="party board"><span class="i">🃏</span><span>Telangana Rummy (Friendly)<small>13-card family rummy · Pure sequence helper &amp; bot</small><span class="gbadge">1–4 Players · Friendly Mode</span></span></button>
+      <button class="game" data-g="vamana" data-cat="board"><span class="i">🥣</span><span>Vamana Guntalu (వమన గుంటలు)<small>14-pit village shell-sowing &amp; capture classic</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
       <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
       <button class="game" data-g="ashta" data-cat="board"><span class="i">🐚</span><span>Ashta Chamma + Ammavari Powers<small>Cowries, wooden coins &amp; goddess boons</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
     </div>
   </div>
-  <div class="card"><h2>🏆 Family leaderboard</h2><div id="lb"></div></div>
+  <div class="card"><div class="row" style="align-items:center;margin-bottom:6px"><h2 style="margin:0">🏆 Family leaderboard</h2><button type="button" class="g" id="lbReset" style="flex:0 0 auto;min-height:36px;padding:6px 10px;font-size:.78rem">Reset</button></div><div id="lb"></div></div>
 </section>
 
 <section id="play" class="card hide">
-  <div class="row" style="align-items:center"><b id="who"></b><button class="g" id="quit" style="flex:0 0 auto">Quit</button></div>
+  <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
   <div id="stage" style="margin-top:10px"></div>
 </section>
 <section class="card" id="ads-note" aria-label="Advertisement information">
@@ -968,10 +994,12 @@ function applyLang(l){
   document.querySelectorAll(".back-modes").forEach(function(b){b.textContent=te?"← వెనుకకు":"← Back to modes"});
   $("leave").textContent=te?"బయటకు":"Exit";
   $("quit").textContent=te?"ఆపండి":"Quit";
+  if($("rulesBtn"))$("rulesBtn").textContent=te?"📖 నియమాలు":"📖 Rules";
+  if($("lbReset"))$("lbReset").textContent=te?"రీసెట్":"Reset";
   var hubH2=$("hub").querySelectorAll("h2");
   if(hubH2[0])hubH2[0].textContent=te?"ఆటను ఎంచుకోండి":"Choose a game";
   if(hubH2[1])hubH2[1].textContent=te?"🏆 కుటుంబ లీడర్‌బోర్డ్":"🏆 Family leaderboard";
-  var fMap={all:["అన్నీ (11)","All (11)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
+  var fMap={all:["అన్నీ (12)","All (12)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
   document.querySelectorAll(".fchip").forEach(function(c){var f=c.dataset.f;if(fMap[f])c.textContent=te?fMap[f][0]:fMap[f][1]});
   var gMap={
     trivia:["ఇతిహాసం & పల్లెటూరి క్విజ్","10 ప్రశ్నలు, స్పీడ్ బోనస్","Itihasa & Village Trivia","10 questions, speed bonus"],
@@ -981,6 +1009,7 @@ function applyLang(l){
     memory:["ఇతిహాస మెమరీ మ్యాచ్","8 జతలను సరిపోల్చండి","Itihasa Memory Match","Match 8 pairs from Indian mythology"],
     ramasita:["రామ–సీత చిట్స్: సీతను కనుగొనండి","రహస్య చిట్స్ · రాముడు సీతను గుర్తించాలి","Rama–Sita Chits: Find Sita","Secret character chits · Rama must find Sita"],
     rummy:["తెలంగాణ రమ్మీ (ఫ్రెండ్లీ)","13 కార్డుల ఫ్యామిలీ రమ్మీ · బాట్ & హెల్పర్","Telangana Rummy (Friendly)","13-card family rummy · Pure sequence helper & bot"],
+    vamana:["వమన గుంటలు","14 గుంటల పల్లెటూరి గవ్వల ఆట","Vamana Guntalu (వమన గుంటలు)","14-pit village shell-sowing & capture classic"],
     sos:["SOS · శంఖం–ఓం–శంఖం","పదాల గ్రిడ్ యుద్ధం","SOS · Shankh–Om–Shankh","Mythology word-grid battle"],
     carrom:["పల్లెటూరి క్యారమ్","పల్లె రూల్స్, క్వీన్ కవర్ & డ్యూస్","Village Carrom","Village rules, queen cover & dues"],
     panchabhuta:["పంచభూత చమ్మ","భూమి, నీరు, అగ్ని, గాలి, ఆకాశం గడులతో","Panchabhuta Chamma (పంచభూతాలు)","Ashta Chamma with Earth, Water, Fire, Air & Space"],
@@ -1019,7 +1048,7 @@ document.querySelectorAll(".fchip").forEach(function(c){
   });
 });
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
-var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",sos:"🕉️"};
+var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",vamana:"🥣",sos:"🕉️"};
 try{$("name").value=localStorage.getItem("vu-name")||""}catch(e){}
 
 function code4(){var a="ABCDEFGHJKMNPQRSTUVWXYZ",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -1109,8 +1138,9 @@ $("local").onclick=function(){
   var used={};n=n.map(function(x){return x.slice(0,18)}).filter(function(x){var k=x.toLowerCase();if(used[k])return false;used[k]=true;return true});
   if(!n.length){$("err").textContent="Please enter a valid human player name.";return}
   if(n.length+bots>8){$("err").textContent="Maximum 8 players total, including bots.";return}
-  R=null;local=n.map(function(x){return{name:x,s:{},isBot:false}});
-  for(var bi=1;bi<=bots;bi++)local.push({name:"Village Bot "+bi,s:{},isBot:true});
+  var savedLB={};try{savedLB=JSON.parse(localStorage.getItem("vu-lb")||"{}")}catch(e){}
+  R=null;local=n.map(function(x){return{name:x,s:Object.assign({},savedLB[x.toLowerCase()]||{}),isBot:false}});
+  for(var bi=1;bi<=bots;bi++){var bn="Village Bot "+bi;local.push({name:bn,s:Object.assign({},savedLB[bn.toLowerCase()]||{}),isBot:true})}
   $("mode").textContent="Pass & play · "+local.length+" players ("+n.length+" human, "+bots+" bot)";
   $("share").textContent="One device · Bots play automatically in quick score games";
   $("err").textContent="";show("hub");renderLB();
@@ -1124,7 +1154,40 @@ function renderLB(){
   $("lb").innerHTML=rows.map(function(r,i){
     return '<div class="lb"><span>'+(["🥇","🥈","🥉"][i]||(i+1)+".")+" "+esc(r.n)+(r.you?" (you)":"")+'<br><small>'+Object.keys(ICON).map(function(g){return ICON[g]+" "+(r.s[g]||0)}).join(" · ")+'</small></span><b>'+total(r.s)+'</b></div>'}).join("")||'<p class="s">Waiting for players…</p>';
 }
-function save(p,g,score){p.s[g]=Math.max(p.s[g]||0,score);if(R)R.presence({name:me.name,s:me.s}).catch(function(){});renderLB()}
+function save(p,g,score){
+  p.s[g]=Math.max(p.s[g]||0,score);
+  if(R)R.presence({name:me.name,s:me.s}).catch(function(){});
+  else if(p&&p.name){
+    try{var lb=JSON.parse(localStorage.getItem("vu-lb")||"{}");lb[p.name.toLowerCase()]=p.s;localStorage.setItem("vu-lb",JSON.stringify(lb))}catch(e){}
+  }
+  renderLB();
+}
+$("lbReset").onclick=function(){
+  try{localStorage.removeItem("vu-lb")}catch(e){}
+  if(local)local.forEach(function(p){p.s={}});
+  if(R){me.s={};R.presence({name:me.name,s:{}}).catch(function(){})}
+  renderLB();toast("🏆 Leaderboard reset!");
+};
+
+var curGame="";
+var GAME_RULES={
+  trivia:"Answer 10 Ramayana & village questions. Faster answers earn bonus points!",
+  dahan:"Tap each glowing Narakasura head before the timer runs out. Hit all 10 for a perfect bonus!",
+  deer:"Tap the Golden Mango as fast as you can for 20 seconds.",
+  brainvita:"Jump one marble orthogonally over another into an empty hole. Aim to leave just 1 marble in the centre.",
+  memory:"Flip 2 cards per turn to find matching pairs. Matching a pair gives you an extra turn.",
+  ramasita:"Each player secretly views their chit. Rama must guess who holds Sita's chit!",
+  rummy:"Hold 13 cards, draw 1 and discard 1. Form at least 1 Pure Sequence + 1 more Sequence and meld all 13 cards to Declare!",
+  vamana:"Tap a pit on your side to sow seeds counter-clockwise. Landing in a non-empty pit continues sowing; landing in an empty pit captures the next pit's seeds. Any pit reaching 4 seeds (Pasu) is captured by that side's owner!",
+  sos:"Place S (Shankh) or O (Om) in any empty square. Forming S-O-S in a line scores 1 point and grants another turn.",
+  carrom:"Pocket your own coins to shoot again. Pocket the Queen and cover it on your very next shot with your own coin.",
+  ashta:"Throw 4 cowrie shells (4 or 8 = extra throw). Capture a rival coin before entering the inner ring. Use Ammavari powers once per game!",
+  panchabhuta:"Ashta Chamma with 5 elemental squares: Earth shields, Water flows +1, Fire burns neighbors, Air gives an extra throw, Space restores a power!"
+};
+$("rulesBtn").onclick=function(){
+  var txt=GAME_RULES[curGame]||"Follow the on-screen instructions to play!";
+  popup('<b>📖 '+(curLang==="te"?"ఆట నియమాలు":"How to Play")+'</b><p style="margin:6px 0 0;font-size:.88rem;line-height:1.4">'+esc(txt)+'</p>',6500,"");
+};
 
 function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[]}
 function after(ms,f){var t=setTimeout(f,ms);cleanups.push(function(){clearTimeout(t)});return t}
@@ -1132,7 +1195,8 @@ function every(ms,f){var t=setInterval(f,ms);cleanups.push(function(){clearInter
 $("quit").onclick=function(){stopAll();show("hub")};
 
 document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
-  var g=b.dataset.g;if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();
+  var g=b.dataset.g;curGame=g;
+  if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();if(g==="vamana")return vamanaGame();
   if(g==="memory"||g==="ramasita"){
     var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return !x.isBot}).map(function(x){return x.name}).slice(0,8);
     if(mp.length<2)mp=[mp[0]||"Player 1","Player 2"];
@@ -1287,6 +1351,8 @@ function sfx(n){
   else if(n==="hit")seq([880,440],.05,"square");
   else if(n==="miss")tone(150,t,.2,"triangle",.4,sg);
   else if(n==="tap")tone(660,t,.08,"sine",.4,sg);
+  else if(n==="card"){var bs=AU.createBufferSource(),bf=AU.createBiquadFilter(),bg=AU.createGain();bs.buffer=noiseBuf();bf.type="bandpass";bf.frequency.value=1800;bf.Q.value=1.2;bg.gain.setValueAtTime(.35,t);bg.gain.exponentialRampToValueAtTime(.001,t+.06);bs.connect(bf);bf.connect(bg);bg.connect(sg);bs.start(t,0,.06)}
+  else if(n==="deal"){[0,.08,.16].forEach(function(d){tone(420+d*600,t+d,.05,"triangle",.25,sg)})}
   else if(n==="throw")seq([300,380,460,540],.06,"square");
   else if(n==="cap"){tone(200,t,.4,"sawtooth",.35,sg);tone(100,t+.1,.4,"sawtooth",.35,sg)}
   else if(n==="power")seq([392,523,659,784,1047],.07);
@@ -2128,7 +2194,7 @@ function rummyGame(){
     };
     if($("rmDisc"))$("rmDisc").onclick=function(){
       if(phase!=="discard"||sel<0)return;
-      var disc=h.splice(sel,1)[0];open.push(disc);sfx("tap");
+      var disc=h.splice(sel,1)[0];open.push(disc);sfx("card");
       turn=(turn+1)%pls.length;phase="draw";sel=-1;swapMode=false;revealed=humans<=1;
       msg=pls[(turn+pls.length-1)%pls.length].name+" discarded "+cLabel(disc)+".";
       render();if(pls[turn].isBot)after(950,botTurn);
@@ -2147,14 +2213,106 @@ function rummyGame(){
       b.onclick=function(){
         var idx=+b.dataset.ri;
         if(swapMode&&sel>=0&&sel!==idx){
-          var t=h[sel];h[sel]=h[idx];h[idx]=t;sel=-1;swapMode=false;sfx("tap");render();return;
+          var t=h[sel];h[sel]=h[idx];h[idx]=t;sel=-1;swapMode=false;sfx("card");render();return;
         }
-        sel=(sel===idx)?-1:idx;sfx("tap");render();
+        sel=(sel===idx)?-1:idx;sfx("card");render();
       };
     });
   }
   render();
   if(pls[turn].isBot)after(950,botTurn);
+}
+
+/* Vamana Guntalu (14-pit Pallanguzhi) */
+function vamanaGame(){
+  stopAll();show("play");$("who").textContent="🥣 Vamana Guntalu · వమన గుంటలు";
+  var pls=[];
+  if(R){
+    R.peers().slice(0,2).forEach(function(x){pls.push({name:x.presence.name||"Player",isBot:false,ref:x.isMe?me:null})});
+  }else if(local&&local.length){
+    local.slice(0,2).forEach(function(x){pls.push({name:x.name,isBot:!!x.isBot,ref:x})});
+  }
+  if(!pls.length)pls.push({name:"Player 1",isBot:false,ref:null});
+  if(pls.length<2)pls.push({name:"Village Bot",isBot:true,ref:null});
+
+  var pits=[],store=[0,0],turn=0,lastPit=-1,over=false,msg=pls[0].name+" begins! Tap a pit on your bottom row.";
+  for(var i=0;i<14;i++)pits.push(5);
+
+  function sideSum(p){var s=0,a=p*7;for(var k=0;k<7;k++)s+=pits[a+k];return s}
+  function simSow(arr,st,p,idx){
+    var pitsC=arr.slice(),stC=st.slice(),hand=pitsC[idx],cur=idx,ops=0,pasu=0;
+    pitsC[idx]=0;
+    while(hand>0&&++ops<220){
+      cur=(cur+1)%14;
+      pitsC[cur]++;
+      hand--;
+      if(pitsC[cur]===4){var own=cur<7?0:1;stC[own]+=4;pitsC[cur]=0;pasu+=own===p?4:0}
+      if(hand===0){
+        if(pitsC[cur]>1){hand=pitsC[cur];pitsC[cur]=0}
+        else{var nxt=(cur+1)%14;stC[p]+=pitsC[nxt];pitsC[nxt]=0;break}
+      }
+    }
+    return{pits:pitsC,store:stC,last:cur,gained:stC[p]-st[p]};
+  }
+  function checkOver(){
+    if(sideSum(0)===0||sideSum(1)===0||(sideSum(0)+sideSum(1)<=1)){
+      store[0]+=sideSum(0);store[1]+=sideSum(1);
+      for(var k=0;k<14;k++)pits[k]=0;
+      over=true;
+      var w=store[0]>store[1]?0:(store[1]>store[0]?1:-1);
+      sfx("win");if(w>=0)confetti();
+      if(pls[0].ref)save(pls[0].ref,"vamana",w===0?50:Math.min(40,store[0]));
+      if(pls[1].ref)save(pls[1].ref,"vamana",w===1?50:Math.min(40,store[1]));
+      msg=w<0?"It’s a draw! 🤝":("🏆 "+pls[w].name+" wins Vamana Guntalu!");
+      return true;
+    }
+    return false;
+  }
+  function playPit(idx){
+    if(over||pits[idx]<=0)return;
+    var p=turn;if((p===0&&idx>6)||(p===1&&idx<7))return;
+    var res=simSow(pits,store,p,idx);
+    pits=res.pits;store=res.store;lastPit=res.last;
+    sfx(res.gained>0?"home":"tap");
+    msg=pls[p].name+" sowed pit "+((idx%7)+1)+(res.gained?" and captured "+res.gained+" shells! 🐚":".");
+    turn=1-p;
+    if(!checkOver()&&pls[turn].isBot){
+      render();
+      after(850,botMove);
+      return;
+    }
+    render();
+  }
+  function botMove(){
+    if(over||!pls[turn].isBot)return;
+    var bestIdx=-1,bestGain=-1;
+    for(var idx=7;idx<14;idx++){
+      if(pits[idx]<=0)continue;
+      var sim=simSow(pits,store,1,idx);
+      if(sim.gained>bestGain){bestGain=sim.gained;bestIdx=idx}
+    }
+    if(bestIdx>=0)playPit(bestIdx);
+  }
+  function pitHTML(idx,canTap){
+    var n=pits[idx],dots="";
+    for(var d=0;d<Math.min(n,10);d++)dots+="🐚";
+    return'<button type="button" class="vg-pit'+(canTap?' act':'')+(idx===lastPit?' last':'')+'" data-vp="'+idx+'" '+(canTap?'':'disabled')+'><span>'+n+'</span><span class="vg-seeds">'+(dots||'·')+'</span></button>';
+  }
+  function render(){
+    var topRow="",botRow="";
+    for(var t=13;t>=7;t--)topRow+=pitHTML(t,!over&&turn===1&&!pls[1].isBot&&pits[t]>0);
+    for(var b=0;b<7;b++)botRow+=pitHTML(b,!over&&turn===0&&!pls[0].isBot&&pits[b]>0);
+    $("stage").innerHTML=
+      '<div class="vg-store"><span>👤 '+esc(pls[0].name)+': <b>'+store[0]+'</b> 🐚</span><span>'+(pls[1].isBot?'🤖 ':'👤 ')+esc(pls[1].name)+': <b>'+store[1]+'</b> 🐚</span></div>'+
+      '<p class="c s" style="margin:4px 0">'+esc(msg)+'</p>'+
+      '<div class="vg-board"><div class="vg-row">'+topRow+'</div><div class="vg-row">'+botRow+'</div></div>'+
+      (over?'<button type="button" class="gold full" id="vgAgain">Play again</button><button type="button" class="g full" id="vgBack">Back to games</button>':'<p class="s c">'+(pls[turn].isBot?'🤖 Bot is thinking…':'▶ '+esc(pls[turn].name)+'’s turn ('+(turn===0?'bottom row':'top row')+')')+'</p>');
+    $("stage").querySelectorAll("[data-vp]").forEach(function(btn){btn.onclick=function(){playPit(+btn.dataset.vp)}});
+    if($("vgAgain"))$("vgAgain").onclick=vamanaGame;
+    if($("vgBack"))$("vgBack").onclick=function(){show("hub")};
+  }
+  render();
+  if(pls[turn].isBot)after(850,botMove);
 }
 
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,brainvita:goli,memory:memoryGame,ramasita:memoryGame};
