@@ -90,29 +90,19 @@ header{
   position:relative;
   overflow:hidden;
   text-align:center;
-  padding:14px 14px 16px;
-  margin-bottom:14px;
+  padding:10px 12px 12px;
+  margin-bottom:12px;
   border:1px solid rgba(233,188,84,.3);
-  border-radius:20px;
+  border-radius:18px;
   background:linear-gradient(180deg,rgba(28,48,39,.95),rgba(17,30,24,.98));
-  box-shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(247,241,227,.08);
-}
-header:before{
-  content:"🌿  మామిడి తోరణం · పల్లెటూరి సంప్రదాయం  🌿";
-  display:block;
-  font-size:.78rem;
-  font-weight:600;
-  color:var(--gold);
-  letter-spacing:.06em;
-  margin-bottom:8px;
-  text-shadow:0 0 14px rgba(233,188,84,.3);
+  box-shadow:0 14px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(247,241,227,.08);
 }
 h1{
   font-family:"Cinzel","Noto Sans Telugu",serif;
-  font-size:clamp(1.3rem,4.5vw,1.85rem);
+  font-size:clamp(1.22rem,4.2vw,1.7rem);
   font-weight:700;
   letter-spacing:.02em;
-  margin:6px 0 4px;
+  margin:4px 0 2px;
   color:#f9df94;
   text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 24px rgba(60,157,103,.25);
   line-height:1.25;
@@ -223,8 +213,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Cinematic SVG Village Panorama */
 .cinema-scene{
   position:relative;
-  height:clamp(170px,32vw,230px);
-  margin:2px 0 12px;
+  height:clamp(122px,24vw,172px);
+  margin:0 0 10px;
   border-radius:14px;
   overflow:hidden;
   isolation:isolate;
@@ -754,7 +744,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <button type="button" class="g" id="snd" aria-label="Toggle music">🔊</button>
   </div>
 </nav>
-<header>
+<header id="hdr">
   <div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village panorama">
     <svg class="hero-svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
@@ -827,8 +817,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span>
   </div>
   <h1>Digital Swami పల్లెటూరు ఆటలు</h1>
-  <p class="s">1990s Andhra &amp; Telangana Village Games · మన ఊరి ఆటలు, మన ఇంటి సందడి</p>
-  <div class="pb"><span>🌍 పృథ్వి</span><span>💧 జలం</span><span>🔥 అగ్ని</span><span>🌬️ వాయువు</span><span>🌌 ఆకాశం</span></div>
+  <p class="s" style="margin-bottom:0">1990s Andhra &amp; Telangana Village Games</p>
 </header>
 
 <section id="home" class="card home-modes">
@@ -909,16 +898,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
   <div id="stage" style="margin-top:10px"></div>
 </section>
-<section class="card" id="ads-note" aria-label="Advertisement information">
-  <p class="s" style="margin:0"><strong>Ad settings:</strong> Google AdSense Auto ads are prepared for this site. Ads will not appear until you replace the placeholder publisher ID with your own AdSense ID, publish the site on an approved domain, and complete Google's site review. Keep ads clearly separate from game controls.</p>
-</section>
+<footer id="ads-note" class="c s" style="margin:6px 0 0;opacity:.72;font-size:.78rem" aria-label="Footer">
+  Digital Swami · 1990s Andhra &amp; Telangana Village Games
+</footer>
 </main>
 
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function show(id){["home","hub","play"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function show(id){
+  ["home","hub","play"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});
+  if($("hdr"))$("hdr").classList.toggle("hide",id!=="home");
+  if($("ads-note"))$("ads-note").classList.toggle("hide",id==="play");
+}
 var singlePlayerMode = false;
 
 function chooseMode(mode) {
