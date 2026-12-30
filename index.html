@@ -597,6 +597,42 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .game span.i{font-size:1.55rem;width:1.9rem;flex-basis:1.9rem}
   .row>*{min-width:100%}
 }
+/* Telangana Rummy (Friendly Mode) */
+.rtable{background:radial-gradient(circle at 50% 35%,rgba(46,125,75,.28),rgba(13,28,20,.9));border:2px solid rgba(233,188,84,.45);border-radius:16px;padding:12px;margin-bottom:10px}
+.rpiles{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.rpile{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rpile small{font-size:.74rem;color:var(--mute)}
+.rhand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.rcard{
+  position:relative;
+  min-width:46px;width:46px;height:66px;min-height:66px;
+  padding:4px 3px;
+  border-radius:9px;
+  background:linear-gradient(160deg,#fffdf8,#f2e8d4);
+  color:#1c1c1c;
+  border:2px solid #cbb692;
+  box-shadow:0 3px 6px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  font-weight:800;font-size:.88rem;line-height:1;
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.rcard.red{color:#c62828}
+.rcard.back{
+  background:repeating-linear-gradient(45deg,#8b2f1f,#8b2f1f 5px,#a93f2b 5px,#a93f2b 10px);
+  color:#ffe29a;border-color:#e9bc54;justify-content:center;font-size:1.35rem;
+}
+.rcard.jok{border-color:#d18e19;background:linear-gradient(160deg,#fff7d6,#f9df94)}
+.rcard.sel{transform:translateY(-8px);border-color:var(--acc);box-shadow:0 0 0 2px var(--gold),0 8px 14px rgba(0,0,0,.45)}
+.rcard .rs{font-size:1.05rem}
+.rcard .rj{position:absolute;top:2px;right:3px;font-size:.62rem}
+.rmelds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.rmeld{font-size:.76rem;padding:4px 9px;border-radius:999px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.rmeld.ok{background:rgba(60,157,103,.24);border-color:#3c9d67;color:#a5f0c5}
+.rmeld.no{background:rgba(210,83,73,.18);border-color:#d25349;color:#ffb4ad}
+:root[data-theme="day"] .rtable{background:radial-gradient(circle at 50% 35%,rgba(47,125,77,.14),rgba(232,217,188,.85))}
+:root[data-theme="day"] .rmeld.ok{color:#165b33}
+:root[data-theme="day"] .rmeld.no{color:#8c231b}
+@media(max-width:360px){.rcard{min-width:40px;width:40px;height:58px;min-height:58px;font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
@@ -740,7 +776,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div>
   <div class="card"><h2>Choose a game</h2>
     <div class="filters" role="tablist" aria-label="Filter games">
-      <button type="button" class="fchip on" data-f="all">All (10)</button>
+      <button type="button" class="fchip on" data-f="all">All (11)</button>
       <button type="button" class="fchip" data-f="board">Board Games</button>
       <button type="button" class="fchip" data-f="party">Party &amp; Cards</button>
       <button type="button" class="fchip" data-f="solo">Quick Solo</button>
@@ -752,6 +788,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="game" data-g="brainvita" data-cat="solo board"><span class="i">🔮</span><span>Golilla Atta (Brainvita)<small>Jump marbles, leave just one</small><span class="gbadge">1 Player · Solo Board</span></span></button>
       <button class="game" data-g="memory" data-cat="party"><span class="i">🧠</span><span>Itihasa Memory Match<small>Match 8 pairs from Indian mythology</small><span class="gbadge">2–8 Players · Pass &amp; Play</span></span></button>
       <button class="game" data-g="ramasita" data-cat="party"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must find Sita</small><span class="gbadge">4–8 Players · Pass &amp; Play</span></span></button>
+      <button class="game" data-g="rummy" data-cat="party board"><span class="i">🃏</span><span>Telangana Rummy (Friendly)<small>13-card family rummy · Pure sequence helper &amp; bot</small><span class="gbadge">1–4 Players · Friendly Mode</span></span></button>
       <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
       <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
@@ -833,7 +870,7 @@ document.querySelectorAll(".fchip").forEach(function(c){
   });
 });
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
-var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",sos:"🕉️"};
+var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",sos:"🕉️"};
 try{$("name").value=localStorage.getItem("vu-name")||""}catch(e){}
 
 function code4(){var a="ABCDEFGHJKMNPQRSTUVWXYZ",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
@@ -946,7 +983,7 @@ function every(ms,f){var t=setInterval(f,ms);cleanups.push(function(){clearInter
 $("quit").onclick=function(){stopAll();show("hub")};
 
 document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
-  var g=b.dataset.g;if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();
+  var g=b.dataset.g;if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();
   if(g==="memory"||g==="ramasita"){
     var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return !x.isBot}).map(function(x){return x.name}).slice(0,8);
     if(mp.length<2)mp=[mp[0]||"Player 1","Player 2"];
@@ -1685,6 +1722,285 @@ function memoryGame(done,players,ramaSitaMode){
  function flip(i){if(finished||locked||open.indexOf(i)!==-1||matched[deck[i].id])return;open.push(i);sfx("tap");if(open.length===2){moves++;var a=deck[open[0]],b=deck[open[1]];if(a.id===b.id){matched[a.id]=true;scores[turn]++;open=[];sfx("ok");burst(a.icon,4);draw();if(Object.keys(matched).length===8)after(450,finish);return}misses++;locked=true;draw();after(850,function(){open=[];locked=false;turn=(turn+1)%players.length;draw()});return}draw()}
  timer=every(1000,function(){if(finished)return;seconds++;var t=$("memTime");if(t)t.textContent="Time: "+seconds+"s"});draw();
 }
+/* Telangana Rummy (13-card Friendly Mode) */
+function rummyGame(){
+  stopAll();show("play");$("who").textContent="🃏 Telangana Rummy · Friendly Mode";
+  var SUITS=["♠","♥","♦","♣"],RNK=["","A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  function mkDeck(){
+    var d=[],id=0;
+    for(var s=0;s<4;s++)for(var r=1;r<=13;r++)d.push({id:id++,s:s,r:r,pj:false});
+    d.push({id:id++,s:-1,r:0,pj:true});d.push({id:id++,s:-1,r:0,pj:true});
+    for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}
+    return d;
+  }
+  var pls=[];
+  if(R){
+    R.peers().slice(0,4).forEach(function(x){pls.push({name:x.presence.name||"Player",isBot:false,ref:x.isMe?me:null})});
+  }else if(local&&local.length){
+    local.slice(0,4).forEach(function(x){pls.push({name:x.name,isBot:!!x.isBot,ref:x})});
+  }
+  if(!pls.length)pls.push({name:"Player 1",isBot:false,ref:null});
+  if(pls.length<2)pls.push({name:"Village Bot",isBot:true,ref:null});
+  var humans=pls.filter(function(p){return !p.isBot}).length;
+
+  var deck=mkDeck(),hands=pls.map(function(){return deck.splice(0,13)}),wild=deck.pop();
+  var wildRank=(wild&&!wild.pj)?wild.r:1;
+  var open=[deck.pop()],turn=0,phase="draw",sel=-1,swapMode=false,revealed=humans<=1,over=false,msg="Draw a card from the closed deck or open pile.";
+
+  function isJok(c){return c.pj||c.r===wildRank}
+  function cPts(c){return isJok(c)?0:(c.r===1||c.r>=10?10:c.r)}
+  function cLabel(c){return c.pj?"🃏":(RNK[c.r]+SUITS[c.s])}
+  function isRed(c){return c.s===1||c.s===2}
+  function sortHand(h){
+    h.sort(function(a,b){
+      var ja=a.pj?1:0,jb=b.pj?1:0;if(ja!==jb)return ja-jb;
+      return (a.s-b.s)||(a.r-b.r);
+    });
+  }
+  hands.forEach(sortHand);
+
+  function isPureSeq(grp){
+    if(grp.length<3||grp.some(function(c){return c.pj}))return false;
+    var s=grp[0].s;if(grp.some(function(c){return c.s!==s}))return false;
+    var rs=grp.map(function(c){return c.r}).sort(function(a,b){return a-b});
+    var okLow=true;for(var i=1;i<rs.length;i++)if(rs[i]!==rs[i-1]+1){okLow=false;break}
+    if(okLow)return true;
+    if(rs[0]===1){
+      var rsHi=rs.slice(1).concat(14),okHi=true;
+      for(var j=1;j<rsHi.length;j++)if(rsHi[j]!==rsHi[j-1]+1){okHi=false;break}
+      if(okHi)return true;
+    }
+    return false;
+  }
+  function isImpureSeq(grp){
+    if(grp.length<3)return false;
+    var nat=grp.filter(function(c){return !isJok(c)}),joks=grp.length-nat.length;
+    if(!nat.length)return false;
+    var s=nat[0].s;if(nat.some(function(c){return c.s!==s}))return false;
+    function fit(ranks){
+      ranks=ranks.slice().sort(function(a,b){return a-b});
+      for(var i=1;i<ranks.length;i++)if(ranks[i]===ranks[i-1])return false;
+      var span=ranks[ranks.length-1]-ranks[0]+1;
+      var needed=span-ranks.length;
+      return needed<=joks&&span<=13;
+    }
+    var rs=nat.map(function(c){return c.r});
+    if(fit(rs))return true;
+    if(rs.indexOf(1)>=0&&fit(rs.map(function(r){return r===1?14:r})))return true;
+    return false;
+  }
+  function isSet(grp){
+    if(grp.length<3||grp.length>4)return false;
+    var nat=grp.filter(function(c){return !isJok(c)});
+    if(!nat.length)return false;
+    var r=nat[0].r,seen={};
+    for(var i=0;i<nat.length;i++){
+      if(nat[i].r!==r||seen[nat[i].s])return false;
+      seen[nat[i].s]=1;
+    }
+    return true;
+  }
+  function findMelds(cards){
+    var n=cards.length,best={valid:false,pure:0,seq:0,dead:80},ops=0;
+    var used=new Array(n).fill(false);
+    function deadSum(){var sum=0;for(var k=0;k<n;k++)if(!used[k])sum+=cPts(cards[k]);return Math.min(80,sum)}
+    function step(idx,pure,seq){
+      if(++ops>4000)return false;
+      while(idx<n&&used[idx])idx++;
+      if(idx>=n){
+        var d=deadSum(),allUsed=used.every(Boolean);
+        if(allUsed&&pure>=1&&seq>=2){best={valid:true,pure:pure,seq:seq,dead:0};return true}
+        if(d<best.dead||(d===best.dead&&(pure>best.pure||(pure===best.pure&&seq>best.seq)))){
+          best={valid:false,pure:pure,seq:seq,dead:d};
+        }
+        return false;
+      }
+      var rem=[];for(var j=idx+1;j<n;j++)if(!used[j])rem.push(j);
+      for(var sz=3;sz<=Math.min(5,rem.length+1);sz++){
+        var comb=function(start,picked){
+          if(ops>4000)return false;
+          if(picked.length===sz){
+            var grp=picked.map(function(i){return cards[i]});
+            var p=isPureSeq(grp),sq=p||isImpureSeq(grp),st=!sq&&isSet(grp);
+            if(p||sq||st){
+              picked.forEach(function(i){used[i]=true});
+              var won=step(idx+1,pure+(p?1:0),seq+(sq?1:0));
+              picked.forEach(function(i){used[i]=false});
+              if(won)return true;
+            }
+            return false;
+          }
+          for(var m=start;m<rem.length;m++){
+            picked.push(rem[m]);
+            if(comb(m+1,picked))return true;
+            picked.pop();
+          }
+          return false;
+        };
+        if(comb(0,[idx]))return true;
+      }
+      return step(idx+1,pure,seq);
+    }
+    step(0,0,0);
+    return best;
+  }
+  function canDeclare14(h14){
+    for(var i=0;i<h14.length;i++){
+      var sub=h14.slice(0,i).concat(h14.slice(i+1));
+      if(findMelds(sub).valid)return i;
+    }
+    return -1;
+  }
+  function refill(){
+    if(deck.length)return;
+    if(open.length<=1)return;
+    var top=open.pop();
+    deck=open.splice(0);
+    for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}
+    open=[top];
+  }
+  function finishWin(winnerIdx,dropped){
+    over=true;sfx("win");confetti();
+    var rows=pls.map(function(pl,idx){
+      if(idx===winnerIdx)return{name:pl.name,pts:0,win:true,ref:pl.ref};
+      var pts=dropped&&idx===turn?20:findMelds(hands[idx]).dead;
+      return{name:pl.name,pts:pts,win:false,ref:pl.ref};
+    });
+    var pool=rows.reduce(function(a,r){return a+r.pts},0);
+    var winScore=Math.max(25,pool);
+    rows.forEach(function(r){
+      if(r.ref)save(r.ref,"rummy",r.win?winScore:Math.max(5,30-Math.floor(r.pts/3)));
+    });
+    $("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(pls[winnerIdx].name)+' wins Telangana Rummy!</p><p class="s">'+(dropped?'Opponent took a friendly drop.':'Valid Pure Sequence + Melds declared!')+'</p><h3>Friendly Points</h3>'+
+      rows.map(function(r){return'<div class="lb"><span>'+esc(r.name)+(r.win?' 👑 Winner':'')+'</span><b>'+(r.win?'+'+winScore+' pts':r.pts+' deadwood')+'</b></div>'}).join('')+
+      '<button class="gold full" id="rmAgain" style="margin-top:10px">Play again</button><button class="g full" id="rmBack">Back to games</button></div>';
+    $("rmAgain").onclick=rummyGame;$("rmBack").onclick=function(){show("hub")};
+  }
+  function botTurn(){
+    if(over)return;
+    var h=hands[turn],topOpen=open[open.length-1],curBest=findMelds(h);
+    var takeOpen=false;
+    if(topOpen){
+      var withOpen=h.concat([topOpen]);
+      if(canDeclare14(withOpen)>=0||isJok(topOpen))takeOpen=true;
+      else{
+        var tryOpen=findMelds(withOpen);
+        if(tryOpen.dead<curBest.dead)takeOpen=true;
+      }
+    }
+    refill();
+    var drawn=takeOpen?open.pop():(deck.length?deck.pop():open.pop());
+    if(!drawn){finishWin(turn,false);return}
+    h.push(drawn);
+    var decIdx=canDeclare14(h);
+    if(decIdx>=0){
+      open.push(h.splice(decIdx,1)[0]);
+      msg=pls[turn].name+" declared Rummy!";
+      finishWin(turn,false);return;
+    }
+    var bestIdx=0,bestScore=999;
+    for(var i=0;i<h.length;i++){
+      if(isJok(h[i])&&h.some(function(c){return !isJok(c)}))continue;
+      var sub=h.slice(0,i).concat(h.slice(i+1));
+      var ev=findMelds(sub);
+      var sc=ev.dead*10-ev.pure*25-ev.seq*10-cPts(h[i])*0.1;
+      if(sc<bestScore){bestScore=sc;bestIdx=i}
+    }
+    var disc=h.splice(bestIdx,1)[0];
+    open.push(disc);sortHand(h);
+    msg=pls[turn].name+" "+(takeOpen?"picked "+cLabel(drawn):"drew from deck")+" and discarded "+cLabel(disc)+".";
+    turn=(turn+1)%pls.length;phase="draw";sel=-1;revealed=humans<=1;
+    render();
+    if(pls[turn].isBot)after(950,botTurn);
+  }
+  function cardHTML(c,idx,cls){
+    return '<button type="button" class="rcard'+(isRed(c)?' red':'')+(isJok(c)?' jok':'')+(cls?' '+cls:'')+'"'+(idx!==null?' data-ri="'+idx+'"':'')+'>'+
+      (isJok(c)?'<span class="rj">★</span>':'')+
+      '<span>'+(c.pj?'JOK':RNK[c.r])+'</span><span class="rs">'+(c.pj?'🃏':SUITS[c.s])+'</span></button>';
+  }
+  function render(){
+    if(over)return;
+    var p=pls[turn];
+    if(p.isBot){
+      $("stage").innerHTML='<div class="rtable c"><p class="big">🤖 '+esc(p.name)+' is thinking…</p><p class="s">'+esc(msg)+'</p></div>';
+      return;
+    }
+    if(!revealed){
+      $("stage").innerHTML='<div class="rtable c"><p class="big">🃏 '+esc(p.name)+'’s Turn</p><p class="s">Pass the device to '+esc(p.name)+'. Keep your 13 cards secret!</p><button class="gold full" id="rmRev">Reveal my cards</button></div>';
+      $("rmRev").onclick=function(){revealed=true;render()};
+      return;
+    }
+    var h=hands[turn],topOpen=open[open.length-1];
+    var ev=h.length===13?findMelds(h):null,decIdx=h.length===14?canDeclare14(h):-1;
+    var status=pls.map(function(pl,i){return'<span style="'+(i===turn?'font-weight:800;color:var(--gold)':'opacity:.75')+'">'+(i===turn?'▶ ':'')+esc(pl.name)+' ('+hands[i].length+')</span>'}).join(" · ");
+    var meldUI="";
+    if(ev){
+      meldUI='<div class="rmelds"><span class="rmeld '+(ev.pure>=1?'ok':'no')+'">Pure Seq: '+(ev.pure>=1?'✅':'Need 1')+'</span><span class="rmeld '+(ev.seq>=2?'ok':'no')+'">2+ Sequences: '+(ev.seq>=2?'✅':'Need '+(2-ev.seq))+'</span><span class="rmeld '+(ev.valid?'ok':'')+'">Deadwood: '+ev.dead+' pts</span></div>';
+    }else{
+      meldUI='<div class="rmelds"><span class="rmeld '+(decIdx>=0?'ok':'')+'">'+(decIdx>=0?'🎉 Valid 13-card Rummy ready! Tap Declare':'Select 1 card to discard (or Swap to arrange)')+'</span></div>';
+    }
+    $("stage").innerHTML=
+      '<div class="c s" style="margin-bottom:6px">'+status+'</div>'+
+      '<div class="rtable">'+
+        '<div class="rpiles">'+
+          '<div class="rpile"><button type="button" class="rcard back" id="rmDrawDeck" '+(phase!=="draw"?'disabled':'')+'>🂠</button><small>Deck ('+deck.length+')</small></div>'+
+          '<div class="rpile"><div id="rmOpenWrap">'+(topOpen?cardHTML(topOpen,null,phase==="draw"?"":""): '<span class="rcard back" style="opacity:.4">—</span>')+'</div><small>Open Pile</small></div>'+
+          '<div class="rpile"><span class="rmeld ok">Wild ★: '+(wild.pj?'Ace':RNK[wildRank])+'</span><small>Joker Rank</small></div>'+
+        '</div>'+
+        '<p class="c s" style="margin:4px 0">'+esc(msg)+'</p>'+meldUI+
+        '<div class="rhand">'+h.map(function(c,i){return cardHTML(c,i,i===sel?'sel':'')}).join("")+'</div>'+
+        '<div class="pw">'+
+          '<button type="button" class="g" id="rmSort">↕ Sort</button>'+
+          '<button type="button" class="g" id="rmSwap">'+(swapMode?'✅ Swapping':'⇄ Swap')+'</button>'+
+          (phase==="discard"?'<button type="button" class="gold" id="rmDisc"'+(sel<0?' disabled':'')+'>Discard</button>':'<button type="button" class="g" id="rmDrop">🤝 Drop</button>')+
+        '</div>'+
+        (phase==="discard"&&decIdx>=0?'<button type="button" class="gold full" id="rmDec" style="margin-top:8px">🏆 Declare &amp; Show Rummy!</button>':'')+
+      '</div>'+
+      '<details class="s"><summary><b>Telangana Friendly Rummy Rules</b></summary><p>Each player holds 13 cards. Draw 1 card from the Deck or Open Pile, then discard 1 card. Form at least <b>1 Pure Sequence</b> (3+ consecutive same-suit cards, no Joker) + <b>1 more Sequence</b>, and meld all remaining cards into Sequences or Sets (3–4 same-rank cards of different suits). Wild Joker (★) substitutes for any card in impure sequences &amp; sets.</p></details>';
+    $("rmSort").onclick=function(){sortHand(h);sel=-1;sfx("tap");render()};
+    $("rmSwap").onclick=function(){swapMode=!swapMode;render()};
+    if($("rmDrawDeck"))$("rmDrawDeck").onclick=function(){
+      if(phase!=="draw")return;refill();if(!deck.length)return;
+      var c=deck.pop();h.push(c);phase="discard";sel=-1;sfx("tap");
+      msg="Drew "+cLabel(c)+" from deck. Select a card to discard.";render();
+    };
+    var openBtn=$("rmOpenWrap").querySelector("button");
+    if(openBtn)openBtn.onclick=function(){
+      if(phase!=="draw"||!open.length)return;
+      var c=open.pop();h.push(c);phase="discard";sel=-1;sfx("tap");
+      msg="Picked "+cLabel(c)+" from open pile. Select a card to discard.";render();
+    };
+    if($("rmDisc"))$("rmDisc").onclick=function(){
+      if(phase!=="discard"||sel<0)return;
+      var disc=h.splice(sel,1)[0];open.push(disc);sfx("tap");
+      turn=(turn+1)%pls.length;phase="draw";sel=-1;swapMode=false;revealed=humans<=1;
+      msg=pls[(turn+pls.length-1)%pls.length].name+" discarded "+cLabel(disc)+".";
+      render();if(pls[turn].isBot)after(950,botTurn);
+    };
+    if($("rmDec"))$("rmDec").onclick=function(){
+      if(decIdx<0)return;
+      var dIdx=sel>=0&&findMelds(h.slice(0,sel).concat(h.slice(sel+1))).valid?sel:decIdx;
+      open.push(h.splice(dIdx,1)[0]);
+      finishWin(turn,false);
+    };
+    if($("rmDrop"))$("rmDrop").onclick=function(){
+      var next=(turn+1)%pls.length;
+      finishWin(next,true);
+    };
+    $("stage").querySelectorAll("[data-ri]").forEach(function(b){
+      b.onclick=function(){
+        var idx=+b.dataset.ri;
+        if(swapMode&&sel>=0&&sel!==idx){
+          var t=h[sel];h[sel]=h[idx];h[idx]=t;sel=-1;swapMode=false;sfx("tap");render();return;
+        }
+        sel=(sel===idx)?-1:idx;sfx("tap");render();
+      };
+    });
+  }
+  render();
+  if(pls[turn].isBot)after(950,botTurn);
+}
+
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,brainvita:goli,memory:memoryGame,ramasita:memoryGame};
 })();
 </script>
