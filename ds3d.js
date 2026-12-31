@@ -2,25 +2,24 @@
 (function (global) {
   'use strict';
 
-  let threePromise = null;
   function loadThree() {
     if (global.THREE) return Promise.resolve(global.THREE);
-    if (threePromise) return threePromise;
-    threePromise = new Promise(function (resolve, reject) {
+    if (global.__threeLoadP) return global.__threeLoadP;
+    global.__threeLoadP = new Promise(function (resolve, reject) {
       const s = document.createElement('script');
       s.src = './three.r169.min.js';
       s.async = true;
       s.onload = function () {
         if (global.THREE) resolve(global.THREE);
-        else reject(new Error('THREE missing after loading local bundle'));
+        else { global.__threeLoadP = null; reject(new Error('THREE missing after loading local bundle')); }
       };
       s.onerror = function () {
-        threePromise = null;
+        global.__threeLoadP = null;
         reject(new Error('Failed to load local three.r169.min.js'));
       };
       document.head.appendChild(s);
     });
-    return threePromise;
+    return global.__threeLoadP;
   }
 
   function mkRng(seed) {
@@ -272,6 +271,12 @@
 
     const prmMQ = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
     let reduced = !!(prmMQ && prmMQ.matches);
+    function onPrmChange(e) {
+      reduced = !!e.matches;
+      if (reduced && rafId) { cancelAnimationFrame(rafId); rafId = 0; renderOnce(0); }
+      else if (!reduced && !disposed && !document.hidden && !rafId && frameFn) rafId = requestAnimationFrame(tick);
+    }
+    if (prmMQ && prmMQ.addEventListener) prmMQ.addEventListener('change', onPrmChange);
 
     function resize() {
       const w = canvas.clientWidth || 320;
@@ -286,6 +291,7 @@
     global.addEventListener('resize', resize);
 
     let rafId = 0, disposed = false, px = 0, py = 0, pulseT = 0, frameFn = null;
+    const disposeHooks = [];
     const t0 = performance.now();
 
     function onPtrMove(e) {
@@ -294,6 +300,19 @@
       py = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5);
     }
     canvas.addEventListener('pointermove', onPtrMove, { passive: true });
+
+    function onCtxLost(e) {
+      e.preventDefault();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+    function onCtxRestored() {
+      if (!disposed && !document.hidden && !rafId && frameFn) {
+        renderOnce((performance.now() - t0) * 0.001);
+        if (!reduced) rafId = requestAnimationFrame(tick);
+      }
+    }
+    canvas.addEventListener('webglcontextlost', onCtxLost);
+    canvas.addEventListener('webglcontextrestored', onCtxRestored);
 
     const themeObs = new MutationObserver(function () {
       syncTheme();
@@ -304,7 +323,7 @@
     function onVis() {
       if (document.hidden) {
         if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      } else if (!disposed && !reduced && !rafId) {
+      } else if (!disposed && !reduced && !rafId && frameFn) {
         rafId = requestAnimationFrame(tick);
       }
     }
@@ -333,14 +352,21 @@
       if (reduced && !disposed) renderOnce((performance.now() - t0) * 0.001);
     }
 
+    function onDispose(fn) { if (typeof fn === 'function') disposeHooks.push(fn); }
+
     function dispose() {
       if (disposed) return;
       disposed = true;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      disposeHooks.forEach(function (fn) { try { fn(); } catch (e) {} });
+      disposeHooks.length = 0;
       themeObs.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       global.removeEventListener('resize', resize);
+      if (prmMQ && prmMQ.removeEventListener) prmMQ.removeEventListener('change', onPrmChange);
       canvas.removeEventListener('pointermove', onPtrMove);
+      canvas.removeEventListener('webglcontextlost', onCtxLost);
+      canvas.removeEventListener('webglcontextrestored', onCtxRestored);
       const seen = new Set();
       scene.traverse(function (o) {
         if (o.geometry && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
@@ -362,7 +388,7 @@
     return {
       THREE: THREE, scene: scene, camera: camera, renderer: renderer,
       hemi: hemi, sun: sun, rim: rim, isDay: isDay,
-      start: start, renderOnce: renderOnce, pulse: pulse, dispose: dispose,
+      start: start, renderOnce: renderOnce, pulse: pulse, onDispose: onDispose, dispose: dispose,
       getStats: function () {
         return {
           calls: renderer.info.render.calls,
@@ -377,44 +403,46 @@
      SPECIALIZED 3D SCENE BUILDERS FOR EVERY DIGITAL SWAMI GAME
      ============================================================ */
 
-  // 1. CHESS — 3D Staunton walnut/ivory board + turned pieces + live sync
-  function buildChessPiece(THREE, type, mat) {
+  // 1. CHESS — 3D Staunton walnut/ivory board + cached shared geometries (zero GPU leak)
+  function createChessGeoCache(THREE) {
+    const mkLathe = function (pts) {
+      return new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 16);
+    };
+    return {
+      p: mkLathe([[0.01, 0], [0.22, 0], [0.20, 0.06], [0.12, 0.14], [0.09, 0.34], [0.14, 0.38], [0.08, 0.42], [0.12, 0.50], [0.01, 0.57]]),
+      r: mkLathe([[0.01, 0], [0.25, 0], [0.22, 0.08], [0.16, 0.16], [0.15, 0.48], [0.22, 0.55], [0.22, 0.66], [0.15, 0.66], [0.01, 0.60]]),
+      b: mkLathe([[0.01, 0], [0.24, 0], [0.21, 0.07], [0.13, 0.16], [0.10, 0.44], [0.16, 0.58], [0.11, 0.72], [0.05, 0.80], [0.01, 0.82]]),
+      nBase: mkLathe([[0.01, 0], [0.24, 0], [0.21, 0.07], [0.14, 0.16], [0.12, 0.24], [0.01, 0.24]]),
+      nNeck: new THREE.BoxGeometry(0.16, 0.38, 0.24),
+      nHead: new THREE.BoxGeometry(0.15, 0.18, 0.34),
+      q: mkLathe([[0.01, 0], [0.27, 0], [0.24, 0.08], [0.15, 0.18], [0.11, 0.54], [0.19, 0.66], [0.14, 0.78], [0.17, 0.86], [0.06, 0.90], [0.01, 0.96]]),
+      k: mkLathe([[0.01, 0], [0.28, 0], [0.25, 0.08], [0.16, 0.18], [0.12, 0.58], [0.20, 0.70], [0.15, 0.82], [0.18, 0.90], [0.06, 0.94], [0.01, 0.94]]),
+      kV: new THREE.BoxGeometry(0.055, 0.22, 0.055),
+      kH: new THREE.BoxGeometry(0.17, 0.05, 0.055)
+    };
+  }
+
+  function buildChessPiece(THREE, type, mat, cache) {
     const g = new THREE.Group();
-    const lathe = function (pts) {
-      const m = new THREE.Mesh(
-        new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 16),
-        mat
-      );
+    const addM = function (geo) {
+      const m = new THREE.Mesh(geo, mat);
       m.castShadow = true;
       m.receiveShadow = true;
+      g.add(m);
       return m;
     };
-    if (type === 'p') {
-      g.add(lathe([[0.01, 0], [0.22, 0], [0.20, 0.06], [0.12, 0.14], [0.09, 0.34], [0.14, 0.38], [0.08, 0.42], [0.12, 0.50], [0.01, 0.57]]));
-    } else if (type === 'r') {
-      g.add(lathe([[0.01, 0], [0.25, 0], [0.22, 0.08], [0.16, 0.16], [0.15, 0.48], [0.22, 0.55], [0.22, 0.66], [0.15, 0.66], [0.01, 0.60]]));
-    } else if (type === 'b') {
-      g.add(lathe([[0.01, 0], [0.24, 0], [0.21, 0.07], [0.13, 0.16], [0.10, 0.44], [0.16, 0.58], [0.11, 0.72], [0.05, 0.80], [0.01, 0.82]]));
-    } else if (type === 'n') {
-      g.add(lathe([[0.01, 0], [0.24, 0], [0.21, 0.07], [0.14, 0.16], [0.12, 0.24], [0.01, 0.24]]));
-      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.38, 0.24), mat);
-      neck.position.set(0, 0.40, 0);
-      neck.rotation.x = -0.18;
-      neck.castShadow = true;
-      g.add(neck);
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.18, 0.34), mat);
-      head.position.set(0, 0.58, 0.08);
-      head.rotation.x = 0.26;
-      head.castShadow = true;
-      g.add(head);
-    } else if (type === 'q') {
-      g.add(lathe([[0.01, 0], [0.27, 0], [0.24, 0.08], [0.15, 0.18], [0.11, 0.54], [0.19, 0.66], [0.14, 0.78], [0.17, 0.86], [0.06, 0.90], [0.01, 0.96]]));
-    } else {
-      g.add(lathe([[0.01, 0], [0.28, 0], [0.25, 0.08], [0.16, 0.18], [0.12, 0.58], [0.20, 0.70], [0.15, 0.82], [0.18, 0.90], [0.06, 0.94], [0.01, 0.94]]));
-      const cv = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.22, 0.055), mat);
-      cv.position.y = 1.03; cv.castShadow = true; g.add(cv);
-      const ch = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.05, 0.055), mat);
-      ch.position.y = 1.05; ch.castShadow = true; g.add(ch);
+    if (type === 'p') addM(cache.p);
+    else if (type === 'r') addM(cache.r);
+    else if (type === 'b') addM(cache.b);
+    else if (type === 'n') {
+      addM(cache.nBase);
+      const neck = addM(cache.nNeck); neck.position.set(0, 0.40, 0); neck.rotation.x = -0.18;
+      const head = addM(cache.nHead); head.position.set(0, 0.58, 0.08); head.rotation.x = 0.26;
+    } else if (type === 'q') addM(cache.q);
+    else {
+      addM(cache.k);
+      const cv = addM(cache.kV); cv.position.y = 1.03;
+      const ch = addM(cache.kH); ch.position.y = 1.05;
     }
     return g;
   }
@@ -423,6 +451,8 @@
     const core = createCore(THREE, canvas, { camPos: [0, 8.8, 7.6], lookAt: [0, 0.1, 0], fov: 38, shadowSpan: 6.4 });
     if (!core) return null;
     const { scene, camera } = core;
+    const geoCache = createChessGeoCache(THREE);
+    core.onDispose(function () { Object.keys(geoCache).forEach(function (k) { geoCache[k].dispose(); }); });
     const grp = new THREE.Group();
     const walnut = new THREE.MeshPhysicalMaterial({ map: makeWoodTex(THREE, 0x4b2a17, 11), roughness: 0.36, clearcoat: 0.4, clearcoatRoughness: 0.24 });
     const maple = new THREE.MeshPhysicalMaterial({ map: makeWoodTex(THREE, 0xe8d5b0, 22), roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.26 });
@@ -481,7 +511,7 @@
           if (p) {
             const isW = p === p.toUpperCase();
             const type = p.toLowerCase();
-            const mesh = buildChessPiece(THREE, type, isW ? ivory : ebony);
+            const mesh = buildChessPiece(THREE, type, isW ? ivory : ebony, geoCache);
             mesh.position.set((c - 3.5) * 0.7, isSel ? 0.24 : 0.04, (r - 3.5) * 0.7);
             if (!isW) mesh.rotation.y = Math.PI;
             pieceLayer.add(mesh);
@@ -506,6 +536,7 @@
       }
     }
     canvas.addEventListener('pointerdown', onDown);
+    core.onDispose(function () { canvas.removeEventListener('pointerdown', onDown); });
 
     core.start(function (t, info) {
       syncPieces();
@@ -515,8 +546,6 @@
       }
     });
 
-    const origDispose = core.dispose;
-    core.dispose = function () { canvas.removeEventListener('pointerdown', onDown); origDispose(); };
     return core;
   }
 
@@ -693,9 +722,9 @@
     return core;
   }
 
-  // 5. VAMANA GUNTALU — 3D carved tamarind wood board + 14 concave pits + glossy seeds
+  // 5. VAMANA GUNTALU — true 14-pit (0..6 bottom, 7..13 top) + 2 end stores with pooled seeds
   function mountVamana(THREE, canvas, getState, onPit) {
-    const core = createCore(THREE, canvas, { camPos: [0, 5.2, 4.4], lookAt: [0, 0, 0], fov: 38, shadowSpan: 5 });
+    const core = createCore(THREE, canvas, { camPos: [0, 5.4, 4.7], lookAt: [0, 0, 0], fov: 38, shadowSpan: 5.5 });
     if (!core) return null;
     const { scene, camera } = core;
     const grp = new THREE.Group();
@@ -705,55 +734,69 @@
     const seedMat = new THREE.MeshPhysicalMaterial({ color: 0x6b2f10, roughness: 0.15, clearcoat: 0.95, envMapIntensity: 1.4 });
     const cowrieMat = new THREE.MeshPhysicalMaterial({ color: 0xf6ebd2, roughness: 0.14, clearcoat: 0.95 });
 
-    const body = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.44, 2.35), wood);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.44, 2.35), wood);
     body.position.y = -0.22; body.castShadow = true; body.receiveShadow = true; grp.add(body);
-    // Brass center hinge
     const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.38, 12), brass);
     hinge.rotation.x = Math.PI / 2; hinge.position.set(0, 0.01, 0); grp.add(hinge);
 
-    const pitMeshes = [], seedGroup = new THREE.Group();
-    grp.add(seedGroup);
-    const pitGeo = new THREE.CylinderGeometry(0.34, 0.26, 0.08, 22);
+    const pitMeshes = [], hitPits = [];
+    const pitGeo = new THREE.CylinderGeometry(0.31, 0.24, 0.08, 20);
     for (let i = 0; i < 14; i++) {
-      const isStore = (i === 6 || i === 13);
-      if (isStore) {
-        const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.35, 0.09, 22), pitMat);
-        sm.position.set(i === 6 ? 2.65 : -2.65, -0.01, 0);
-        sm.scale.set(1, 1, 1.9);
-        sm.userData = { pit: i };
-        grp.add(sm); pitMeshes.push(sm);
-      } else {
-        const isBottom = i < 6;
-        const col = isBottom ? i : (12 - i);
-        const pm = new THREE.Mesh(pitGeo, pitMat);
-        pm.position.set((col - 2.5) * 0.82, -0.01, isBottom ? 0.56 : -0.56);
-        pm.userData = { pit: i };
-        grp.add(pm); pitMeshes.push(pm);
-      }
+      const isBottom = i < 7;
+      const col = isBottom ? i : (13 - i);
+      const pm = new THREE.Mesh(pitGeo, pitMat);
+      pm.position.set((col - 3) * 0.74, -0.01, isBottom ? 0.56 : -0.56);
+      pm.userData = { pit: i };
+      grp.add(pm); pitMeshes.push(pm); hitPits.push(pm);
     }
+    const storeGeo = new THREE.CylinderGeometry(0.42, 0.32, 0.09, 22);
+    const storeMeshes = [2.98, -2.98].map(function (sx) {
+      const sm = new THREE.Mesh(storeGeo, pitMat);
+      sm.position.set(sx, -0.01, 0);
+      sm.scale.set(1, 1, 1.9);
+      grp.add(sm);
+      return sm;
+    });
     scene.add(grp);
 
-    const seedGeo = new THREE.SphereGeometry(0.085, 10, 8);
+    // Pre-allocated pooled seed meshes (zero GC/GPU churn!)
+    const seedGeo = new THREE.SphereGeometry(0.078, 10, 8);
+    const MAX_SEEDS = 160;
+    const seedPool = [];
+    for (let i = 0; i < MAX_SEEDS; i++) {
+      const sm = new THREE.Mesh(seedGeo, i % 3 === 0 ? cowrieMat : seedMat);
+      sm.castShadow = true;
+      sm.visible = false;
+      grp.add(sm);
+      seedPool.push(sm);
+    }
+
     let lastSig = '';
     function syncSeeds() {
       const st = getState();
       if (!st || !st.pits) return;
-      const sig = st.pits.join(',');
+      const stores = st.stores || [0, 0];
+      const sig = st.pits.join(',') + '|' + stores.join(',');
       if (sig === lastSig) return;
       lastSig = sig;
-      while (seedGroup.children.length) seedGroup.remove(seedGroup.children[0]);
-      st.pits.forEach(function (cnt, pi) {
-        const pm = pitMeshes[pi]; if (!pm) return;
-        const show = Math.min(cnt, 14);
-        for (let k = 0; k < show; k++) {
+      let cursor = 0;
+      const placeCluster = function (cx, cz, cnt, maxShow, radMax) {
+        const show = Math.min(cnt, maxShow);
+        for (let k = 0; k < show && cursor < MAX_SEEDS; k++, cursor++) {
           const ang = k * 2.39996;
-          const rad = Math.min(0.24, Math.sqrt(k) * 0.085);
-          const sm = new THREE.Mesh(seedGeo, k % 3 === 0 ? cowrieMat : seedMat);
-          sm.position.set(pm.position.x + Math.cos(ang) * rad, 0.06 + Math.floor(k / 6) * 0.09, pm.position.z + Math.sin(ang) * rad);
-          sm.castShadow = true;
-          seedGroup.add(sm);
+          const rad = Math.min(radMax, Math.sqrt(k) * 0.078);
+          const sm = seedPool[cursor];
+          sm.visible = true;
+          sm.position.set(cx + Math.cos(ang) * rad, 0.055 + Math.floor(k / 7) * 0.085, cz + Math.sin(ang) * rad);
         }
-      });
+      };
+      for (let pi = 0; pi < 14 && pi < st.pits.length; pi++) {
+        const pm = pitMeshes[pi];
+        placeCluster(pm.position.x, pm.position.z, st.pits[pi] || 0, 8, 0.21);
+      }
+      placeCluster(storeMeshes[0].position.x, 0, stores[0] || 0, 22, 0.28);
+      placeCluster(storeMeshes[1].position.x, 0, stores[1] || 0, 22, 0.28);
+      for (let i = cursor; i < MAX_SEEDS; i++) seedPool[i].visible = false;
     }
 
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -763,16 +806,15 @@
       ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       ray.setFromCamera(ptr, camera);
-      const h = ray.intersectObjects(pitMeshes, false);
+      const h = ray.intersectObjects(hitPits, false);
       if (h.length) onPit(h[0].object.userData.pit);
     }
     canvas.addEventListener('pointerdown', onDown);
+    core.onDispose(function () { canvas.removeEventListener('pointerdown', onDown); });
     core.start(function (t, info) {
       syncSeeds();
       if (!info.reduced) grp.rotation.y += (info.px * 0.14 - grp.rotation.y) * 0.06;
     });
-    const od = core.dispose;
-    core.dispose = function () { canvas.removeEventListener('pointerdown', onDown); od(); };
     return core;
   }
 

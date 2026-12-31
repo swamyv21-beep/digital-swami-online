@@ -1,5 +1,5 @@
-const CACHE = 'ds-palletooru-v4';
-const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg'];
+const CACHE = 'ds-palletooru-v5';
+const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/ds3d.js', '/three.r169.min.js'];
 const FETCH_TIMEOUT_MS = 4000;
 
 self.addEventListener('install', (e) => {

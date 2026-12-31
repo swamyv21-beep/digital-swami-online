@@ -1854,7 +1854,7 @@ function ds3dDispose(){
   try{delete window.__ds3d}catch(e){}
   var sl=$("ds3dSlot");if(sl){sl.innerHTML="";sl.classList.add("hide");sl.classList.remove("tall")}
 }
-function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];ds3dDispose();var tb=$("ds3dToggle");if(tb)tb.classList.add("hide")}
+function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];ds3dDispose();ds3dKey="";var tb=$("ds3dToggle");if(tb)tb.classList.add("hide")}
 function after(ms,f){var t=setTimeout(f,ms);cleanups.push(function(){clearTimeout(t)});return t}
 function every(ms,f){var t=setInterval(f,ms);cleanups.push(function(){clearInterval(t)});return t}
 $("quit").onclick=function(){stopAll();show("hub")};
@@ -1871,6 +1871,7 @@ var DS3D_TALL={chess:1,carrom:1,vamana:1,ashta:1,panchabhuta:1,pulimeka:1,sholog
 
 function mountGame3D(g){
   if(g==="rally"||g==="brainvita")return;
+  ds3dDispose();
   ds3dKey=g;
   var tb=$("ds3dToggle");
   if(tb){
@@ -1920,13 +1921,14 @@ function mountGame3D(g){
         inst=window.DS3D.mountVamana(THREE,cv,function(){
           var pits=[];
           for(var i=0;i<14;i++){
-            if(i===6){pits.push(+$("vgS0")?.textContent||0);continue}
-            if(i===13){pits.push(+$("vgS1")?.textContent||0);continue}
             var btn=$("stage").querySelector('[data-vp="'+i+'"]');
-            var num=btn?parseInt((btn.textContent||"").replace(/\D+/g,""),10):0;
+            var num=btn?parseInt((btn.querySelector("span")?.textContent||btn.textContent||"").replace(/\D+/g,""),10):0;
             pits.push(isNaN(num)?0:num);
           }
-          return{pits:pits};
+          var sbs=$("stage").querySelectorAll(".vg-store b");
+          var s0=sbs[0]?parseInt(sbs[0].textContent||"0",10)||0:0;
+          var s1=sbs[1]?parseInt(sbs[1].textContent||"0",10)||0:0;
+          return{pits:pits,stores:[s0,s1]};
         },function(pi){
           var btn=$("stage").querySelector('[data-vp="'+pi+'"]');
           if(btn&&!btn.disabled)btn.click();
@@ -1945,7 +1947,7 @@ function mountGame3D(g){
       ds3dActive=inst;
       function onAct(){if(ds3dActive&&ds3dActive.pulse)ds3dActive.pulse()}
       $("stage").addEventListener("pointerdown",onAct,{passive:true});
-      cleanups.push(function(){$("stage").removeEventListener("pointerdown",onAct)});
+      if(inst.onDispose)inst.onDispose(function(){$("stage").removeEventListener("pointerdown",onAct)});
       window.__ds3d={
         key:g,ready:true,renderer:inst.renderer,
         getStats:function(){return Object.assign({key:g},inst.getStats())}
@@ -2977,12 +2979,12 @@ function goli(done){
     g=snap.g;mcMap=snap.mcMap;moves--;sel=null;lastHop=null;
     sfx("miss");announce("Undid last move. Marbles left: "+cnt()+".");
     updateHud();
-    if(view3d)view3d.sync();else render2d();
+    if(view3d)view3d.resetAnim();else render2d();
   }
   function restart(){
     init();updateHud();
     announce("Board reset. 32 marbles ready.");
-    if(view3d)view3d.sync();else render2d();
+    if(view3d)view3d.resetAnim();else render2d();
   }
 
   function render2d(){
@@ -2999,14 +3001,17 @@ function goli(done){
   }
 
   function loadThree(){
+    if(window.DS3D&&window.DS3D.loadThree)return window.DS3D.loadThree();
     if(window.THREE)return Promise.resolve(window.THREE);
-    return new Promise(function(resolve,reject){
+    if(window.__threeLoadP)return window.__threeLoadP;
+    window.__threeLoadP=new Promise(function(resolve,reject){
       var s=document.createElement("script");
       s.src="./three.r169.min.js";s.async=true;
-      s.onload=function(){window.THREE?resolve(window.THREE):reject(new Error("THREE missing"))};
-      s.onerror=function(){reject(new Error("Failed to load local Three.js"))};
+      s.onload=function(){if(window.THREE)resolve(window.THREE);else{window.__threeLoadP=null;reject(new Error("THREE missing"))}};
+      s.onerror=function(){window.__threeLoadP=null;reject(new Error("Failed to load local Three.js"))};
       document.head.appendChild(s);
     });
+    return window.__threeLoadP;
   }
 
   function dispose3d(){
@@ -3182,7 +3187,6 @@ function goli(done){
 
       function sync(){
         var tgs=sel?tg(sel[0],sel[1]):[];
-        var capIdx=0;
         for(var r=0;r<7;r++){
           for(var c=0;c<7;c++){
             var mb=marbleMeshes[r][c];if(!mb)continue;
@@ -3304,6 +3308,7 @@ function goli(done){
 
       view3d={
         sync:function(){sync();wake()},
+        resetAnim:function(){hopAnim=null;sync();wake()},
         showKbRing:function(v){kbRing.visible=!!v;wake()},
         animateJump:function(fr,fc,mr,mc,tr,tc,mc1,mc2){animateJump(fr,fc,mr,mc,tr,tc,mc1,mc2);wake()},
         dispose:function(){
@@ -4874,15 +4879,18 @@ var GAMES={trivia:trivia,dahan:dahan,deer:deer,cocobowl:cocoBowlGame,brainvita:g
   if(!cv||!hdr)return;
 
   function loadThree(){
+    if(window.DS3D&&window.DS3D.loadThree)return window.DS3D.loadThree();
     if(window.THREE)return Promise.resolve(window.THREE);
-    return new Promise((resolve,reject)=>{
+    if(window.__threeLoadP)return window.__threeLoadP;
+    window.__threeLoadP=new Promise((resolve,reject)=>{
       const s=document.createElement("script");
       s.src="./three.r169.min.js";
       s.async=true;
-      s.onload=()=>window.THREE?resolve(window.THREE):reject(new Error("THREE missing"));
-      s.onerror=()=>reject(new Error("Failed to load local Three.js"));
+      s.onload=()=>{if(window.THREE)resolve(window.THREE);else{window.__threeLoadP=null;reject(new Error("THREE missing"))}};
+      s.onerror=()=>{window.__threeLoadP=null;reject(new Error("Failed to load local Three.js"))};
       document.head.appendChild(s);
     });
+    return window.__threeLoadP;
   }
 
   let THREE;

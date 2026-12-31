@@ -1019,6 +1019,16 @@ function addTempleGopuram(x, y, z) {
 }
 
 function buildWorld(levelIdx) {
+  if (worldGroup && worldGroup.children.length) {
+    const keepGeos = new Set([skyGeo, starGeo, pillarGeo, hlGeo, wGeo, hubGeo, dustGeo, frondGeo]);
+    const seenG = new Set();
+    worldGroup.traverse(obj => {
+      if (obj.geometry && !keepGeos.has(obj.geometry) && !seenG.has(obj.geometry)) {
+        seenG.add(obj.geometry);
+        obj.geometry.dispose();
+      }
+    });
+  }
   scene.remove(worldGroup);
   worldGroup = new THREE.Group();
   scene.add(worldGroup);
@@ -1321,9 +1331,18 @@ document.getElementById('btnRetry').onclick = () => startLevel(levelIdx);
 document.getElementById('btnEndMenu').onclick = () => showMenu('menuStart');
 document.getElementById('btnNext').onclick = () => startLevel((levelIdx + 1) % LEVELS.length);
 
+function clearInputs() {
+  for (const k in keys) keys[k] = false;
+  touch.gas = false; touch.brk = false; touch.joyX = 0; touch.joyY = 0;
+  if (joyKnob) joyKnob.style.transform = 'translate3d(0,0,0)';
+  document.querySelectorAll('.pedal.active').forEach(el => el.classList.remove('active'));
+}
+window.addEventListener('blur', clearInputs);
+
 function showMenu(id) {
+  clearInputs();
   ['menuStart', 'menuPause', 'menuEnd'].forEach(m => document.getElementById(m).classList.toggle('hide', m !== id));
-  if (id === 'menuStart') { mode = 'menu'; sfx.updateEngine(0, false, false); }
+  if (id === 'menuStart') { mode = 'menu'; shake = 0; sfx.updateEngine(0, false, false); }
 }
 
 function resetCar() {
@@ -1336,6 +1355,7 @@ function resetCar() {
 }
 
 function startLevel(idx) {
+  clearInputs();
   levelIdx = idx;
   buildWorld(idx);
   resetCar();
@@ -1347,11 +1367,13 @@ function startLevel(idx) {
 }
 
 function togglePause() {
-  if (mode === 'playing') { mode = 'paused'; sfx.updateEngine(0, false, false); document.getElementById('menuPause').classList.remove('hide'); }
-  else if (mode === 'paused') { mode = 'playing'; document.getElementById('menuPause').classList.add('hide'); }
+  if (mode === 'playing') { clearInputs(); mode = 'paused'; sfx.updateEngine(0, false, false); document.getElementById('menuPause').classList.remove('hide'); }
+  else if (mode === 'paused') { clearInputs(); mode = 'playing'; document.getElementById('menuPause').classList.add('hide'); }
 }
 
 function endGame(won, reason) {
+  if (mode === 'end') return;
+  clearInputs();
   mode = 'end';
   sfx.updateEngine(0, false, false);
   if (won) {
