@@ -1,9 +1,12 @@
-const CACHE = 'ds-palletooru-v2';
-const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE = 'ds-palletooru-v4';
+const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg'];
+const FETCH_TIMEOUT_MS = 4000;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => Promise.allSettled(ASSETS.map((url) => c.add(url))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -18,17 +21,32 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname === '/health') return;
+
+  const isNav = e.request.mode === 'navigate';
+  const cacheKey = isNav
+    ? (url.pathname === '/index.html' ? '/' : url.pathname)
+    : e.request;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, {signal: controller.signal})
       .then((res) => {
-        if (res && res.ok) {
+        if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          caches.open(CACHE).then((c) => c.put(cacheKey, copy));
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match('/')))
+      .catch(() =>
+        caches.match(cacheKey).then((r) => {
+          if (r) return r;
+          if (isNav) return caches.match('/').then((home) => home || Response.error());
+          return Response.error();
+        })
+      )
+      .finally(() => clearTimeout(timer))
   );
 });

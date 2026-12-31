@@ -7,59 +7,155 @@ const path = require('path');
 const WebSocket = require('ws');
 const crypto = require('crypto');
 
-const PORT = Number(process.env.PORT || 10000);
+function parsePort(raw) {
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 1 && n <= 65535 ? n : 10000;
+}
+
+const PORT = parsePort(process.env.PORT);
 const MAX_PLAYERS = 8;
+const MAX_CONNECTIONS = 200;
+const MAX_ROOMS = 100;
+const MAX_SCORES = 32;
+const RATE_LIMIT_MAX = 40;
+const RATE_LIMIT_WINDOW_MS = 1000;
+const HEARTBEAT_INTERVAL_MS = 30000;
+
+const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS
+  ? new Set(process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).filter(Boolean))
+  : null;
+
+const SCORE_KEY_RE = /^[a-z0-9_]{1,24}$/;
+const UNSAFE_NAME_CHARS = /[<>]|[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g;
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://unpkg.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob:",
+    "media-src 'self' data: blob:",
+    "connect-src 'self' ws: wss: https://unpkg.com",
+    "worker-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'"
+  ].join('; ')
+};
+
+const staticRoutes = new Map([
+  ['/', {file: 'index.html', type: 'text/html; charset=utf-8'}],
+  ['/index.html', {file: 'index.html', type: 'text/html; charset=utf-8'}],
+  ['/manifest.webmanifest', {file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8'}],
+  ['/sw.js', {file: 'sw.js', type: 'application/javascript; charset=utf-8'}],
+  ['/icon.svg', {file: 'icon.svg', type: 'image/svg+xml; charset=utf-8'}]
+]);
+
+const staticCache = new Map();
+for (const route of staticRoutes.values()) {
+  if (staticCache.has(route.file)) continue;
+  try {
+    staticCache.set(route.file, fs.readFileSync(path.join(__dirname, route.file)));
+  } catch (err) {
+    console.error(`Failed to preload ${route.file}:`, err.message);
+  }
+}
+
 const rooms = new Map();
 const peers = new Map();
 
+function writeResponse(res, status, headers, body, isHead) {
+  const merged = {...SECURITY_HEADERS, ...headers};
+  if (body !== undefined && body !== null && !('Content-Length' in merged)) {
+    merged['Content-Length'] = Buffer.byteLength(body);
+  }
+  res.writeHead(status, merged);
+  res.end(isHead ? undefined : body);
+}
+
 const server = http.createServer((req, res) => {
+  const isHead = req.method === 'HEAD';
+  if (req.method !== 'GET' && !isHead) {
+    return writeResponse(
+      res,
+      405,
+      {'Allow': 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8'},
+      'Method not allowed',
+      false
+    );
+  }
+
   let pathname;
   try {
-    pathname = new URL(req.url, 'http://localhost').pathname;
+    pathname = new URL(req.url || '/', 'http://localhost').pathname;
   } catch {
-    res.writeHead(400);
-    return res.end('Bad request');
+    return writeResponse(res, 400, {'Content-Type': 'text/plain; charset=utf-8'}, 'Bad request', isHead);
   }
 
   if (pathname === '/health') {
-    res.writeHead(200, {'Content-Type': 'application/json'});
-    return res.end(JSON.stringify({ok: true, rooms: rooms.size}));
+    const body = JSON.stringify({ok: true, rooms: rooms.size});
+    return writeResponse(res, 200, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}, body, isHead);
   }
 
-  const staticRoutes = {
-    '/': {file: 'index.html', type: 'text/html; charset=utf-8'},
-    '/index.html': {file: 'index.html', type: 'text/html; charset=utf-8'},
-    '/manifest.webmanifest': {file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8'},
-    '/sw.js': {file: 'sw.js', type: 'application/javascript; charset=utf-8'},
-    '/icon.svg': {file: 'icon.svg', type: 'image/svg+xml; charset=utf-8'}
-  };
-
-  const route = staticRoutes[pathname];
+  const route = staticRoutes.get(pathname);
   if (!route) {
-    res.writeHead(404);
-    return res.end('Not found');
+    return writeResponse(res, 404, {'Content-Type': 'text/plain; charset=utf-8'}, 'Not found', isHead);
+  }
+
+  const cached = staticCache.get(route.file);
+  if (cached) {
+    return writeResponse(res, 200, {'Content-Type': route.type, 'Cache-Control': 'no-cache'}, cached, isHead);
   }
 
   const file = path.join(__dirname, route.file);
-
   fs.readFile(file, (err, data) => {
     if (err) {
-      res.writeHead(500);
-      return res.end(route.file + ' could not be loaded');
+      return writeResponse(
+        res,
+        500,
+        {'Content-Type': 'text/plain; charset=utf-8'},
+        route.file + ' could not be loaded',
+        isHead
+      );
     }
 
-    res.writeHead(200, {
-      'Content-Type': route.type,
-      'Cache-Control': 'no-cache'
-    });
-    res.end(data);
+    staticCache.set(route.file, data);
+    writeResponse(res, 200, {'Content-Type': route.type, 'Cache-Control': 'no-cache'}, data, isHead);
   });
+});
+
+server.on('error', err => {
+  console.error('HTTP server error:', err);
 });
 
 function send(ws, obj) {
   if (ws.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify(obj));
+    try {
+      ws.send(JSON.stringify(obj));
+    } catch {
+      // Ignore send errors on closing sockets.
+    }
   }
+}
+
+function sanitizeScores(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (count >= MAX_SCORES) break;
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) continue;
+    if (!SCORE_KEY_RE.test(k)) continue;
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+    out[k] = Math.min(v, 1e9);
+    count += 1;
+  }
+  return out;
 }
 
 function snapshot(room) {
@@ -95,21 +191,85 @@ function remove(ws) {
   leaveRoom(p);
 }
 
-const wss = new WebSocket.Server({server, maxPayload: 256 * 1024});
+const wss = new WebSocket.Server({
+  server,
+  maxPayload: 256 * 1024,
+  verifyClient: (info, cb) => {
+    if (peers.size >= MAX_CONNECTIONS) {
+      return cb(false, 503, 'Server busy');
+    }
+    if (ALLOWED_ORIGINS && ALLOWED_ORIGINS.size > 0 && info.origin) {
+      if (!ALLOWED_ORIGINS.has(info.origin)) {
+        return cb(false, 403, 'Origin not allowed');
+      }
+    }
+    cb(true);
+  }
+});
+
+wss.on('error', err => {
+  console.error('WebSocket server error:', err);
+});
+
+const heartbeat = setInterval(() => {
+  for (const ws of wss.clients) {
+    if (ws.isAlive === false) {
+      remove(ws);
+      ws.terminate();
+      continue;
+    }
+    ws.isAlive = false;
+    try {
+      ws.ping();
+    } catch {
+      remove(ws);
+      ws.terminate();
+    }
+  }
+}, HEARTBEAT_INTERVAL_MS);
+
+wss.on('close', () => {
+  clearInterval(heartbeat);
+});
 
 wss.on('connection', ws => {
+  if (peers.size >= MAX_CONNECTIONS) {
+    ws.close(1013, 'Server busy');
+    return;
+  }
+
+  ws.isAlive = true;
+  ws.on('pong', () => {
+    ws.isAlive = true;
+  });
+
   const p = {
     id: crypto.randomBytes(8).toString('hex'),
     ws,
     room: null,
     name: 'Player',
-    presence: null
+    presence: null,
+    rateStart: Date.now(),
+    rateCount: 0
   };
 
   peers.set(ws, p);
   send(ws, {type: 'welcome', peer: p.id});
 
   ws.on('message', raw => {
+    const now = Date.now();
+    if (now - p.rateStart >= RATE_LIMIT_WINDOW_MS) {
+      p.rateStart = now;
+      p.rateCount = 0;
+    }
+    p.rateCount += 1;
+    if (p.rateCount > RATE_LIMIT_MAX) {
+      if (p.rateCount === RATE_LIMIT_MAX + 1) {
+        send(ws, {type: 'error', message: 'Rate limit exceeded. Slow down.'});
+      }
+      return;
+    }
+
     let m;
     try {
       m = JSON.parse(raw.toString());
@@ -117,17 +277,30 @@ wss.on('connection', ws => {
       return send(ws, {type: 'error', message: 'Invalid message format.'});
     }
 
-    if (m.type === 'join') {
-      const code = String(m.room || '')
-        .toUpperCase()
-        .replace(/[^A-Z0-9_-]/g, '')
-        .slice(0, 32);
+    if (!m || typeof m !== 'object' || Array.isArray(m)) {
+      return send(ws, {type: 'error', message: 'Invalid message format.'});
+    }
 
-      if (!code) {
-        return send(ws, {type: 'error', message: 'Room code is required.'});
+    if (m.type === 'join') {
+      if (typeof m.room !== 'string') {
+        return send(ws, {type: 'error', message: 'Invalid room code.'});
+      }
+      const rawCode = m.room.trim().toUpperCase();
+      const code = rawCode.replace(/[^A-Z0-9_-]/g, '');
+
+      if (!code || code !== rawCode || code.length > 32) {
+        return send(ws, {type: 'error', message: 'Invalid room code. Use only letters, numbers, - or _.'});
       }
 
-      if (p.room) leaveRoom(p);
+      const targetRoom = rooms.get(code);
+      if (!targetRoom && rooms.size >= MAX_ROOMS) {
+        return send(ws, {type: 'error', message: 'Maximum room limit reached. Try again later.'});
+      }
+      if (targetRoom && targetRoom.size >= MAX_PLAYERS && p.room !== code) {
+        return send(ws, {type: 'error', message: 'Room is full (maximum 8 players).'});
+      }
+
+      if (p.room && p.room !== code) leaveRoom(p);
 
       let room = rooms.get(code);
       if (!room) {
@@ -135,13 +308,11 @@ wss.on('connection', ws => {
         rooms.set(code, room);
       }
 
-      if (room.size >= MAX_PLAYERS) {
-        return send(ws, {type: 'error', message: 'Room is full (maximum 8 players).'});
-      }
-
+      const sameRoom = p.room === code;
       p.room = code;
-      p.name = String(m.name || 'Player').replace(/[<>]/g, '').slice(0, 24);
-      p.presence = {name: p.name, s: {}};
+      const rawName = typeof m.name === 'string' ? m.name : 'Player';
+      p.name = rawName.replace(UNSAFE_NAME_CHARS, '').trim().slice(0, 24) || 'Player';
+      p.presence = {name: p.name, s: sameRoom && p.presence ? sanitizeScores(p.presence.s) : {}};
       room.set(p.id, p);
       broadcastPeers(room);
       return;
@@ -158,25 +329,40 @@ wss.on('connection', ws => {
       const incoming = m.presence && typeof m.presence === 'object' && !Array.isArray(m.presence)
         ? m.presence
         : {};
-      const scores = incoming.s && typeof incoming.s === 'object' && !Array.isArray(incoming.s)
-        ? incoming.s
-        : {};
+      const scores = sanitizeScores(incoming.s);
       p.presence = {name: p.name, s: scores};
       broadcastPeers(room);
       return;
     }
 
     if (m.type === 'event') {
-      const eventName = String(m.name || '').slice(0, 40);
+      if (typeof m.name !== 'string') return;
+      const eventName = m.name.slice(0, 40);
       if (!eventName) return;
 
+      const payload = {
+        type: 'event',
+        peer: p.id,
+        name: eventName,
+        data: m.data
+      };
+
+      if (eventName === 'rtc') {
+        if (m.data && typeof m.data === 'object' && typeof m.data.to === 'string') {
+          const target = room.get(m.data.to);
+          if (target && target.id !== p.id) {
+            send(target.ws, payload);
+          }
+          return;
+        }
+        for (const other of room.values()) {
+          if (other.id !== p.id) send(other.ws, payload);
+        }
+        return;
+      }
+
       for (const other of room.values()) {
-        send(other.ws, {
-          type: 'event',
-          peer: p.id,
-          name: eventName,
-          data: m.data
-        });
+        send(other.ws, payload);
       }
     }
   });
