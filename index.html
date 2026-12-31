@@ -244,6 +244,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   height:100%;
   display:block;
 }
+#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s ease}
+#hero3d.ready{opacity:1}
 .hero-sun{opacity:0;transition:opacity .35s ease}
 .hero-stars,.hero-moon,.hero-fireflies{transition:opacity .35s ease}
 :root[data-theme="day"] .cinema-scene{
@@ -891,6 +893,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <circle class="hero-firefly c" cx="615" cy="182" r="2.2"/>
       </g>
     </svg>
+    <canvas id="hero3d" aria-hidden="true"></canvas>
     <span class="scene-badge">🌾 1990s పల్లెటూరు</span>
     <span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span>
   </div>
@@ -3399,6 +3402,181 @@ function chessGame(){
 }
 
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,cocobowl:cocoBowlGame,brainvita:goli,memory:memoryGame,ramasita:memoryGame};
+})();
+</script>
+<script type="module">
+(async function(){
+  const cv=document.getElementById("hero3d"),hdr=document.getElementById("hdr");
+  if(!cv||!hdr)return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let THREE;
+  try{THREE=await import("https://unpkg.com/three@0.169.0/build/three.module.js")}catch{return}
+  let renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:"high-performance"});
+  }catch{return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x0d1f18,0.032);
+  const camera=new THREE.PerspectiveCamera(36,3,0.1,80);
+  camera.position.set(0,2.55,8.2);
+  camera.lookAt(0,1.05,0);
+
+  const hemi=new THREE.HemisphereLight(0xa3d9c9,0x1d2b1f,0.75);
+  scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffe1a8,1.5);
+  sun.position.set(6,8,5);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.near=1;sun.shadow.camera.far=25;
+  sun.shadow.camera.left=-6;sun.shadow.camera.right=6;sun.shadow.camera.top=5;sun.shadow.camera.bottom=-3;
+  sun.shadow.bias=-0.001;
+  scene.add(sun);
+
+  const lampLight=new THREE.PointLight(0xff9b3d,4.2,9,2);
+  lampLight.position.set(0,1.95,1.8);
+  scene.add(lampLight);
+
+  // Courtyard Ground
+  const ground=new THREE.Mesh(
+    new THREE.CircleGeometry(14,48),
+    new THREE.MeshStandardMaterial({color:0x15241d,roughness:0.92,metalness:0.05})
+  );
+  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
+  scene.add(ground);
+
+  // Muggu Pindi Chalk Ring
+  const mugguMat=new THREE.MeshBasicMaterial({color:0xfbf6ea,side:THREE.DoubleSide,transparent:true,opacity:0.86});
+  const mugguRing=new THREE.Mesh(new THREE.RingGeometry(1.55,1.64,48),mugguMat);
+  mugguRing.rotation.x=-Math.PI/2;mugguRing.position.set(0,0.015,1.8);
+  scene.add(mugguRing);
+  const dotGeo=new THREE.CircleGeometry(0.05,12);
+  for(let i=0;i<16;i++){
+    const a=(i/16)*Math.PI*2,dot=new THREE.Mesh(dotGeo,mugguMat);
+    dot.rotation.x=-Math.PI/2;
+    dot.position.set(Math.cos(a)*1.85,0.018,1.8+Math.sin(a)*1.85);
+    scene.add(dot);
+  }
+
+  // Brass Deepam Pillar (LatheGeometry)
+  const lathePts=[
+    [0.01,0],[0.38,0],[0.34,0.08],[0.14,0.16],[0.09,0.55],[0.16,0.62],[0.08,1.05],[0.32,1.16],[0.26,1.22],[0.05,1.25]
+  ].map(([r,y])=>new THREE.Vector2(r,y));
+  const brassMat=new THREE.MeshStandardMaterial({color:0xf3c65f,roughness:0.3,metalness:0.82});
+  const deepam=new THREE.Mesh(new THREE.LatheGeometry(lathePts,24),brassMat);
+  deepam.position.set(0,0,1.8);deepam.castShadow=true;
+  scene.add(deepam);
+  const flame=new THREE.Mesh(
+    new THREE.ConeGeometry(0.075,0.22,12),
+    new THREE.MeshBasicMaterial({color:0xffcf56})
+  );
+  flame.position.set(0,1.38,1.8);
+  scene.add(flame);
+
+  // Village Temple Gopuram Backdrop
+  const stoneMat=new THREE.MeshStandardMaterial({color:0x9b663b,roughness:0.78});
+  const goldTrim=new THREE.MeshStandardMaterial({color:0xf3c65f,roughness:0.38,metalness:0.7});
+  const gopuram=new THREE.Group();
+  [[2.4,0.9,1.4,0.45],[1.9,0.65,1.15,1.2],[1.4,0.55,0.9,1.8],[0.9,0.45,0.65,2.3]].forEach(([w,h,d,y])=>{
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),stoneMat);
+    m.position.y=y;m.castShadow=true;m.receiveShadow=true;gopuram.add(m);
+  });
+  const kalasam=new THREE.Mesh(new THREE.ConeGeometry(0.24,0.55,12),goldTrim);
+  kalasam.position.y=2.8;kalasam.castShadow=true;gopuram.add(kalasam);
+  gopuram.position.set(0,0,-2.1);
+  scene.add(gopuram);
+
+  // Procedural Swaying Palm Trees
+  const trunkMat=new THREE.MeshStandardMaterial({color:0x5a3e24,roughness:0.9});
+  const leafMat=new THREE.MeshStandardMaterial({color:0x2d6a4f,roughness:0.72});
+  const palms=[];
+  function addPalm(px,pz,sc){
+    const g=new THREE.Group();
+    const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.09*sc,0.16*sc,2.9*sc,8),trunkMat);
+    tr.position.y=1.45*sc;tr.castShadow=true;g.add(tr);
+    const crown=new THREE.Group();crown.position.y=2.85*sc;
+    for(let i=0;i<6;i++){
+      const f=new THREE.Mesh(new THREE.ConeGeometry(0.16*sc,1.25*sc,5),leafMat);
+      f.rotation.z=Math.PI/2.6;f.rotation.y=(i/6)*Math.PI*2;
+      f.position.set(Math.cos(f.rotation.y)*0.45*sc,0,-Math.sin(f.rotation.y)*0.45*sc);
+      crown.add(f);
+    }
+    g.add(crown);g.position.set(px,0,pz);scene.add(g);palms.push(crown);
+  }
+  addPalm(-3.4,-0.8,1.0);addPalm(3.6,-1.1,0.95);addPalm(-4.9,-2.2,1.15);addPalm(4.8,-2.0,1.1);
+
+  // Floating Fireflies
+  const fCount=36,fPos=new Float32Array(fCount*3);
+  for(let i=0;i<fCount;i++){
+    fPos[i*3]=(Math.random()-0.5)*9;
+    fPos[i*3+1]=0.4+Math.random()*2.4;
+    fPos[i*3+2]=(Math.random()-0.5)*5;
+  }
+  const fGeo=new THREE.BufferGeometry();
+  fGeo.setAttribute("position",new THREE.BufferAttribute(fPos,3));
+  const fPts=new THREE.Points(fGeo,new THREE.PointsMaterial({color:0xffe484,size:0.09,transparent:true,opacity:0.9}));
+  scene.add(fPts);
+
+  function syncTheme(){
+    const day=document.documentElement.getAttribute("data-theme")==="day";
+    if(day){
+      scene.fog.color.setHex(0xd8e8d4);
+      hemi.color.setHex(0xfff4d6);hemi.groundColor.setHex(0x7c6342);hemi.intensity=1.15;
+      sun.color.setHex(0xfff1c4);sun.intensity=2.1;
+      lampLight.intensity=1.1;fPts.visible=false;
+      renderer.toneMappingExposure=1.12;
+    }else{
+      scene.fog.color.setHex(0x0d1f18);
+      hemi.color.setHex(0x88c9b8);hemi.groundColor.setHex(0x18251a);hemi.intensity=0.65;
+      sun.color.setHex(0xffd088);sun.intensity=0.85;
+      lampLight.intensity=4.4;fPts.visible=true;
+      renderer.toneMappingExposure=1.05;
+    }
+  }
+  syncTheme();
+  new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+  function resize(){
+    const w=cv.clientWidth||360,h=cv.clientHeight||140;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.fov=w/h<1.8?46:36;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize",resize);
+
+  let px=0,py=0;
+  window.addEventListener("pointermove",(e)=>{
+    px=(e.clientX/Math.max(1,window.innerWidth)-0.5)*0.7;
+    py=(e.clientY/Math.max(1,window.innerHeight)-0.5)*0.25;
+  },{passive:true});
+
+  const t0=performance.now();
+  function tick(now){
+    requestAnimationFrame(tick);
+    if(hdr.classList.contains("hide"))return;
+    const t=(now-t0)*0.001;
+    flame.scale.y=0.92+Math.sin(t*9)*0.14;
+    lampLight.intensity=(document.documentElement.getAttribute("data-theme")==="day"?1.1:4.2)+Math.sin(t*7)*0.45;
+    palms.forEach((c,i)=>{c.rotation.z=Math.sin(t*1.3+i)*0.045});
+    if(fPts.visible){
+      fPts.position.y=Math.sin(t*1.2)*0.12;
+      fPts.rotation.y=t*0.08;
+    }
+    camera.position.x+=(px-camera.position.x)*0.05;
+    camera.position.y+=(2.55-py-camera.position.y)*0.05;
+    camera.lookAt(0,1.05,0);
+    renderer.render(scene,camera);
+  }
+  cv.classList.add("ready");
+  window.__app={renderer,scene,camera};
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
