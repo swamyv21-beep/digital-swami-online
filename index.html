@@ -19,35 +19,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d1713;
-  --bg-soft:#14221c;
-  --card:#192a23;
-  --card-2:#22382f;
-  --text:#f7f1e3;
-  --mute:#c8dbd0;
-  --acc:#d96234;
-  --acc-2:#b2471f;
-  --gold:#e9bc54;
-  --gold-deep:#a97a20;
-  --line:#385648;
-  --ok:#3c9d67;
-  --bad:#d25349;
+  --bg:#091410;
+  --bg-soft:#12231c;
+  --card:#162921;
+  --card-2:#1e352b;
+  --text:#fbf5e8;
+  --mute:#cbe0d4;
+  --acc:#e86f3f;
+  --acc-2:#bf4b20;
+  --gold:#f3c65f;
+  --gold-deep:#b5811c;
+  --line:#3a5c4c;
+  --ok:#3fae70;
+  --bad:#e05a4f;
   color-scheme:dark;
 }
 :root[data-theme="day"]{
-  --bg:#f3ead3;
-  --bg-soft:#eadbbf;
-  --card:#fffaf0;
-  --card-2:#f7ecd5;
-  --text:#2b1e14;
-  --mute:#594230;
-  --acc:#c24b22;
-  --acc-2:#9e3814;
-  --gold:#d18e19;
-  --gold-deep:#9a6510;
-  --line:#cfb48c;
-  --ok:#2f7d4d;
-  --bad:#b93b32;
+  --bg:#faf3e2;
+  --bg-soft:#efe1c2;
+  --card:#fffdf7;
+  --card-2:#f6ead0;
+  --text:#24160c;
+  --mute:#563e2c;
+  --acc:#b8421a;
+  --acc-2:#91300f;
+  --gold:#c98312;
+  --gold-deep:#8e5908;
+  --line:#d2b68a;
+  --ok:#2c7a4b;
+  --bad:#b9382e;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -279,10 +279,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   margin:10px 0 4px;
 }
 .fchip{
-  min-height:36px;
-  padding:6px 12px;
+  min-height:44px;
+  padding:8px 14px;
   border-radius:999px;
-  font-size:.8rem;
+  font-size:.82rem;
   font-weight:600;
   background:var(--bg-soft);
   color:var(--mute);
@@ -294,6 +294,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   color:#251908;
   border-color:var(--gold);
 }
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 10px}
+.hero-pill{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(243,198,95,.12);color:var(--gold);border:1px solid rgba(243,198,95,.28)}
+:root[data-theme="day"] .hero-pill{background:rgba(184,66,26,.09);color:#8f3213;border-color:rgba(184,66,26,.25)}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;font-size:.96rem;border-radius:999px}
 .gbadge{
   display:inline-block;
   margin-top:4px;
@@ -885,7 +889,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span>
   </div>
   <h1>Digital Swami పల్లెటూరు ఆటలు</h1>
-  <p class="s" style="margin-bottom:0">1990s Andhra &amp; Telangana Village Games</p>
+  <p class="s" style="margin-bottom:2px">1990s Andhra &amp; Telangana Village Games</p>
+  <div class="hero-pills" aria-label="Highlights">
+    <span class="hero-pill">🎲 18 Classic Games</span>
+    <span class="hero-pill">🤍 Muggu Boards</span>
+    <span class="hero-pill">🎙️ Live Voice Chat</span>
+  </div>
+  <button type="button" class="gold hero-cta" id="quickStartBtn">⚡ Quick Play vs Bot</button>
 </header>
 
 <section id="home" class="card home-modes">
@@ -1024,6 +1034,7 @@ function chooseMode(mode) {
   }
 }
 document.querySelectorAll(".mode-card").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
+if($("quickStartBtn"))$("quickStartBtn").addEventListener("click",function(){chooseMode("single");$("local").click()});
 document.querySelectorAll(".back-modes").forEach(function(b){b.addEventListener("click",function(){["hotspot","online","local"].forEach(function(m){$("mode-"+m).classList.add("hide")});$("err").textContent=""})});
 var curLang="en";
 function setTheme(t){
@@ -1042,6 +1053,7 @@ function applyLang(l){
   var te=curLang==="te";
   document.documentElement.lang=te?"te":"en";
   $("lang").textContent=te?"EN":"తెలుగు";
+  if($("quickStartBtn"))$("quickStartBtn").textContent=te?"⚡ వెంటనే ఆడండి (బాట్)":"⚡ Quick Play vs Bot";
   $("home").querySelector("h2").textContent=te?"ఆడే విధానం ఎంచుకోండి":"Choose your play mode";
   $("home").querySelector("p.s").textContent=te?"మీ కుటుంబంతో ఎలా ఆడాలో ఎంచుకోండి":"మీ ఆటను ఎంచుకోండి · Choose how your family wants to play";
   var mCards=[
