@@ -24,7 +24,7 @@
   --card:#192a23;
   --card-2:#22382f;
   --text:#f7f1e3;
-  --mute:#b8cabf;
+  --mute:#c8dbd0;
   --acc:#d96234;
   --acc-2:#b2471f;
   --gold:#e9bc54;
@@ -40,7 +40,7 @@
   --card:#fffaf0;
   --card-2:#f7ecd5;
   --text:#2b1e14;
-  --mute:#6a523e;
+  --mute:#594230;
   --acc:#c24b22;
   --acc-2:#9e3814;
   --gold:#d18e19;
@@ -104,8 +104,10 @@ h1{
   text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 24px rgba(60,157,103,.25);
   line-height:1.25;
 }
+h1,h2,h3{text-wrap:balance}
 h2{font-size:1.12rem;font-weight:700;margin:0 0 6px;color:#f6e2a7;letter-spacing:.01em}
 h3{font-size:1rem;font-weight:700;margin:0 0 10px;color:#f6e2a7}
+.lb b,#cbS,#cbR,#ds,#dt,.vg-store b,.pm-bar b{font-variant-numeric:tabular-nums}
 .s{color:var(--mute);font-size:.88rem;margin:0 0 10px}
 .c{text-align:center}
 .big{font-size:1.22rem;font-weight:700}
@@ -175,13 +177,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* Top Navigation Bar */
 .topbar{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:20;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
   margin-bottom:10px;
-  padding:6px 4px;
+  padding:7px 10px;
+  border-radius:14px;
+  background:rgba(13,23,19,.86);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(233,188,84,.22);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
 }
+:root[data-theme="day"] .topbar{background:rgba(243,234,211,.88);border-color:rgba(154,101,16,.28)}
 .topbar-brand{
   display:flex;
   align-items:center;
@@ -927,6 +939,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcBtn" style="min-height:36px;padding:6px 10px;font-size:.78rem">🎙️ Voice</button><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div></div>
   <div class="card"><h2>Choose a game</h2>
     <div id="dailyBox"></div>
+    <input type="search" id="gameSearch" placeholder="🔍 Search 18 village games…" aria-label="Search games" style="margin-bottom:8px">
     <div class="filters" role="tablist" aria-label="Filter games">
       <button type="button" class="fchip on" data-f="all">All (18)</button>
       <button type="button" class="fchip" data-f="board">Board Games</button>
@@ -1085,6 +1098,7 @@ function applyLang(l){
     var sm=wrap.querySelector("small");if(sm)sm.textContent=te?m[1]:m[3];
   });
   setTheme(document.documentElement.getAttribute("data-theme")==="day"?"day":"evening");
+  if($("gameSearch"))$("gameSearch").placeholder=te?"🔍 18 ఆటలలో వెతకండి…":"🔍 Search 18 village games…";
   if(typeof renderDaily==="function")renderDaily();
   try{localStorage.setItem("vu-lang",curLang)}catch(e){}
 }
@@ -1101,16 +1115,24 @@ $("inst").addEventListener("click",function(){
   deferredPrompt.prompt();
   deferredPrompt.userChoice.finally(function(){deferredPrompt=null;$("inst").classList.add("hide")});
 });
+var curCat="all";
+function filterHub(){
+  var q=($("gameSearch")?$("gameSearch").value:"").trim().toLowerCase();
+  document.querySelectorAll("#hub .game").forEach(function(g){
+    var cats=(g.dataset.cat||"").split(" ");
+    var catOk=curCat==="all"||cats.indexOf(curCat)>=0;
+    var txtOk=!q||g.textContent.toLowerCase().indexOf(q)>=0||(g.dataset.g||"").indexOf(q)>=0;
+    g.classList.toggle("hide",!(catOk&&txtOk));
+  });
+}
 document.querySelectorAll(".fchip").forEach(function(c){
   c.addEventListener("click",function(){
-    var f=c.dataset.f;
+    curCat=c.dataset.f;
     document.querySelectorAll(".fchip").forEach(function(x){x.classList.toggle("on",x===c)});
-    document.querySelectorAll("#hub .game").forEach(function(g){
-      var cats=(g.dataset.cat||"").split(" ");
-      g.classList.toggle("hide",f!=="all"&&cats.indexOf(f)<0);
-    });
+    filterHub();
   });
 });
+if($("gameSearch"))$("gameSearch").addEventListener("input",filterHub);
 var R=null,me={name:"",s:{}},local=null,cleanups=[];
 var ICON={trivia:"📖",dahan:"🏹",deer:"🥭",boatrace:"🛶",cocobowl:"🥥",ashta:"🐚",carrom:"🎯",brainvita:"🔮",memory:"🧠",ramasita:"🕵️",rummy:"🃏",chess:"♟️",vamana:"🥣",pulimeka:"🐯",shologuti:"⚫",vaikuntapali:"🐍",sos:"🕉️"};
 try{$("name").value=localStorage.getItem("vu-name")||""}catch(e){}
