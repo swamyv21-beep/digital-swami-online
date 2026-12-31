@@ -53,6 +53,7 @@ const staticRoutes = new Map([
   ['/index.html', {file: 'index.html', type: 'text/html; charset=utf-8'}],
   ['/rally.html', {file: 'rally.html', type: 'text/html; charset=utf-8'}],
   ['/three.r169.min.js', {file: 'three.r169.min.js', type: 'application/javascript; charset=utf-8'}],
+  ['/ds3d.js', {file: 'ds3d.js', type: 'application/javascript; charset=utf-8'}],
   ['/manifest.webmanifest', {file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8'}],
   ['/sw.js', {file: 'sw.js', type: 'application/javascript; charset=utf-8'}],
   ['/icon.svg', {file: 'icon.svg', type: 'image/svg+xml; charset=utf-8'}]

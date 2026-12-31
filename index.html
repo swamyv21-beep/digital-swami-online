@@ -924,7 +924,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
+.ds3d-slot{
+  width:100%;max-width:620px;margin:10px auto 4px;aspect-ratio:16/9;max-height:290px;
+  border-radius:16px;overflow:hidden;border:1.5px solid var(--line);
+  background:radial-gradient(circle at 50% 42%,rgba(246,196,83,.14),rgba(9,18,14,.9));
+  box-shadow:0 12px 28px rgba(0,0,0,.44);position:relative;
+}
+.ds3d-slot.tall{aspect-ratio:4/3;max-height:360px}
+.ds3d-slot canvas{width:100%;height:100%;display:block;touch-action:none}
+.ds3d-tag{
+  position:absolute;top:8px;left:10px;padding:2px 9px;border-radius:99px;pointer-events:none;
+  font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--gold);background:rgba(10,18,14,.72);border:1px solid var(--line);
+}
+@media(max-width:520px){.ds3d-slot{aspect-ratio:16/10;max-height:210px}.ds3d-slot.tall{aspect-ratio:5/4;max-height:260px}}
 </style>
+<script src="./ds3d.js" defer></script>
 </head>
 <body>
 <main>
@@ -1104,7 +1119,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <section id="play" class="card hide">
-  <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcPlayBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
+  <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcPlayBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button type="button" class="g hide" id="ds3dToggle" aria-pressed="true" aria-label="Toggle 3D stage" style="min-height:44px;padding:8px 12px;font-size:.8rem">🧊 3D</button><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
+  <div id="ds3dSlot" class="ds3d-slot hide" aria-hidden="false"></div>
   <div id="stage" style="margin-top:10px"></div>
 </section>
 <div id="vcAudios" style="display:none" aria-hidden="true"></div>
@@ -1830,10 +1846,125 @@ $("rulesBtn").onclick=function(){
   popup('<b>📖 '+(curLang==="te"?"ఆట నియమాలు":"How to Play")+'</b><p style="margin:6px 0 0;font-size:.88rem;line-height:1.4">'+esc(txt)+'</p>',6500,"");
 };
 
-function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[]}
+var ds3dActive=null,ds3dKey="",ds3dGen=0,ds3dEnabled=true;
+try{if(localStorage.getItem("vu-3d-on")==="0")ds3dEnabled=false}catch(e){}
+function ds3dDispose(){
+  ds3dGen++;
+  if(ds3dActive){try{ds3dActive.dispose()}catch(e){}ds3dActive=null}
+  try{delete window.__ds3d}catch(e){}
+  var sl=$("ds3dSlot");if(sl){sl.innerHTML="";sl.classList.add("hide");sl.classList.remove("tall")}
+}
+function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];ds3dDispose();var tb=$("ds3dToggle");if(tb)tb.classList.add("hide")}
 function after(ms,f){var t=setTimeout(f,ms);cleanups.push(function(){clearTimeout(t)});return t}
 function every(ms,f){var t=setInterval(f,ms);cleanups.push(function(){clearInterval(t)});return t}
 $("quit").onclick=function(){stopAll();show("hub")};
+
+var DS3D_LABELS={
+  chess:"3D Staunton Chess",carrom:"3D Lacquered Carrom",cocobowl:"3D Village Alley",
+  boatrace:"3D Godavari River",vamana:"3D Tamarind Board",ashta:"3D Muggu Board",
+  panchabhuta:"3D Elemental Board",pulimeka:"3D Shrine Board",shologuti:"3D Bead Board",
+  vaikuntapali:"3D Temple Board",sos:"3D Shankh-Om Board",rummy:"3D Felt Card Table",
+  memory:"3D Flip Tiles",ramasita:"3D Brass Urli",trivia:"3D Golden Pedestal",
+  dahan:"3D Archery Target",deer:"3D Mango Grove"
+};
+var DS3D_TALL={chess:1,carrom:1,vamana:1,ashta:1,panchabhuta:1,pulimeka:1,shologuti:1,vaikuntapali:1,sos:1};
+
+function mountGame3D(g){
+  if(g==="rally"||g==="brainvita")return;
+  ds3dKey=g;
+  var tb=$("ds3dToggle");
+  if(tb){
+    tb.classList.remove("hide");
+    tb.textContent=ds3dEnabled?"🧊 3D":"◫ 2D";
+    tb.setAttribute("aria-pressed",String(ds3dEnabled));
+  }
+  if(!ds3dEnabled)return;
+  var sl=$("ds3dSlot");if(!sl)return;
+  sl.classList.toggle("tall",!!DS3D_TALL[g]);
+  sl.classList.remove("hide");
+  sl.innerHTML='<span class="ds3d-tag">'+(DS3D_LABELS[g]||"3D Stage")+'</span><canvas id="ds3dCv" aria-label="'+esc(DS3D_LABELS[g]||"3D game stage")+'"></canvas>';
+  var myGen=++ds3dGen;
+  function tryBoot(){
+    if(myGen!==ds3dGen||!$("ds3dCv"))return;
+    if(!window.DS3D){setTimeout(tryBoot,80);return}
+    window.DS3D.loadThree().then(function(THREE){
+      if(myGen!==ds3dGen||!$("ds3dCv"))return;
+      var cv=$("ds3dCv"),inst=null;
+      var glyphMap={"♔":"K","♕":"Q","♖":"R","♗":"B","♘":"N","♙":"P","♚":"k","♛":"q","♜":"r","♝":"b","♞":"n","♟":"p"};
+      if(g==="chess"){
+        inst=window.DS3D.mountChess(THREE,cv,function(){
+          var sqs=$("stage").querySelectorAll(".ch-sq");
+          if(sqs.length!==64)return null;
+          var b=[],sel=-1,tgts=[];
+          for(var i=0;i<64;i++){
+            var el=sqs[i],tx=(el.textContent||"").trim();
+            var code=glyphMap[tx]||"";
+            if(code){
+              var isW=el.classList.contains("ch-w")||!!el.querySelector(".ch-w");
+              code=isW?code.toUpperCase():code.toLowerCase();
+            }
+            b.push(code);
+            if(el.classList.contains("sel"))sel=i;
+            if(el.classList.contains("tgt")||el.classList.contains("cap"))tgts.push(i);
+          }
+          return{b:b,sel:sel,tgts:tgts,flip:false};
+        },function(idx){
+          var sqs=$("stage").querySelectorAll(".ch-sq");
+          if(sqs[idx])sqs[idx].click();
+        });
+      }else if(g==="carrom"){
+        inst=window.DS3D.mountCarrom(THREE,cv,function(){
+          return{coins:(typeof CR!=="undefined"&&CR&&CR.coins)?CR.coins:[],striker:(typeof crSt!=="undefined"&&crSt)?crSt:null};
+        });
+      }else if(g==="vamana"){
+        inst=window.DS3D.mountVamana(THREE,cv,function(){
+          var pits=[];
+          for(var i=0;i<14;i++){
+            if(i===6){pits.push(+$("vgS0")?.textContent||0);continue}
+            if(i===13){pits.push(+$("vgS1")?.textContent||0);continue}
+            var btn=$("stage").querySelector('[data-vp="'+i+'"]');
+            var num=btn?parseInt((btn.textContent||"").replace(/\D+/g,""),10):0;
+            pits.push(isNaN(num)?0:num);
+          }
+          return{pits:pits};
+        },function(pi){
+          var btn=$("stage").querySelector('[data-vp="'+pi+'"]');
+          if(btn&&!btn.disabled)btn.click();
+        });
+      }else if(g==="boatrace"){
+        inst=window.DS3D.mountBoatRace(THREE,cv,function(){
+          var d0=+$("brD0")?.textContent||0,d1=+$("brD1")?.textContent||0;
+          return{pos:[d0,d1],goal:100};
+        });
+      }else if(g==="cocobowl"){
+        inst=window.DS3D.mountCocoBowl(THREE,cv,null);
+      }else{
+        inst=window.DS3D.mountThemedStage(THREE,cv,g);
+      }
+      if(!inst){sl.classList.add("hide");return}
+      ds3dActive=inst;
+      function onAct(){if(ds3dActive&&ds3dActive.pulse)ds3dActive.pulse()}
+      $("stage").addEventListener("pointerdown",onAct,{passive:true});
+      cleanups.push(function(){$("stage").removeEventListener("pointerdown",onAct)});
+      window.__ds3d={
+        key:g,ready:true,renderer:inst.renderer,
+        getStats:function(){return Object.assign({key:g},inst.getStats())}
+      };
+    }).catch(function(){sl.classList.add("hide")});
+  }
+  tryBoot();
+}
+
+if($("ds3dToggle")){
+  $("ds3dToggle").onclick=function(){
+    ds3dEnabled=!ds3dEnabled;
+    try{localStorage.setItem("vu-3d-on",ds3dEnabled?"1":"0")}catch(e){}
+    this.textContent=ds3dEnabled?"🧊 3D":"◫ 2D";
+    this.setAttribute("aria-pressed",String(ds3dEnabled));
+    if(ds3dEnabled&&ds3dKey)mountGame3D(ds3dKey);
+    else ds3dDispose();
+  };
+}
 
 function rallyGame(){
   stopAll();show("play");
@@ -1860,13 +1991,23 @@ function rallyGame(){
 document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
   var g=b.dataset.g;curGame=g;
   if(g==="rally")return rallyGame();
-  if(g==="ashta")return ashta();if(g==="panchabhuta")return ashta(true);if(g==="carrom")return carrom();if(g==="sos")return sosGame();if(g==="rummy")return rummyGame();if(g==="chess")return chessGame();if(g==="vamana")return vamanaGame();if(g==="pulimeka")return puliMekaGame();if(g==="vaikuntapali")return vaikuntapaliGame();if(g==="boatrace")return boatRaceGame();if(g==="shologuti")return sholoGutiGame();
+  if(g==="ashta"){ashta();return mountGame3D("ashta")}
+  if(g==="panchabhuta"){ashta(true);return mountGame3D("panchabhuta")}
+  if(g==="carrom"){carrom();return mountGame3D("carrom")}
+  if(g==="sos"){sosGame();return mountGame3D("sos")}
+  if(g==="rummy"){rummyGame();return mountGame3D("rummy")}
+  if(g==="chess"){chessGame();return mountGame3D("chess")}
+  if(g==="vamana"){vamanaGame();return mountGame3D("vamana")}
+  if(g==="pulimeka"){puliMekaGame();return mountGame3D("pulimeka")}
+  if(g==="vaikuntapali"){vaikuntapaliGame();return mountGame3D("vaikuntapali")}
+  if(g==="boatrace"){boatRaceGame();return mountGame3D("boatrace")}
+  if(g==="shologuti"){sholoGutiGame();return mountGame3D("shologuti")}
   if(g==="memory"||g==="ramasita"){
     var mp=R?R.peers().map(function(x){return x.presence.name||"Player"}).slice(0,8):(local||[]).filter(function(x){return g==="memory"||!x.isBot}).map(function(x){return x.name}).slice(0,8);
     if(mp.length<2)mp=[mp[0]||"Player 1","Player 2"];
     stopAll();show("play");
     if(R)toast("ℹ️ Pass & Play (local device only)");
-    if(g==="ramasita"){$("who").textContent="🕵️ Rama–Sita Chits · pass & play"+(R?" (local)":"");ramaSitaChitsGame(mp);return;}
+    if(g==="ramasita"){$("who").textContent="🕵️ Rama–Sita Chits · pass & play"+(R?" (local)":"");ramaSitaChitsGame(mp);mountGame3D("ramasita");return;}
     $("who").textContent="🧠 Memory Match"+(R?" · local only":"");
     memoryGame(function(score,msg,perPlayer){
       stopAll();
@@ -1880,7 +2021,9 @@ document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
       }
       $("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(msg)+'</p><p class="big" style="color:var(--acc)">Winning score: '+score+'</p><button class="gold full" id="memBack">Back to games</button></div>';
       $('memBack').onclick=function(){show("hub")};
-    },mp,false);return;
+    },mp,false);
+    mountGame3D("memory");
+    return;
   }
   if(R)return turn(me,g,function(){});
   var i=0;(function next(){
@@ -1904,6 +2047,7 @@ function turn(p,g,next){
     $("stage").innerHTML='<div class="c"><p class="big">'+esc(msg)+'</p><p class="big" style="color:var(--acc)">+'+score+' points</p><button class="gold full" id="nx">Continue</button></div>';
     $("nx").onclick=function(){if(R)show("hub");else next()};
   });
+  mountGame3D(g);
 }
 
 /* Itihasa &amp; Village Trivia */
