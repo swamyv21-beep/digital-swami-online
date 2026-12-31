@@ -31,26 +31,28 @@ const UNSAFE_NAME_CHARS = /[<>]|[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'X-Frame-Options': 'DENY',
+  'X-Frame-Options': 'SAMEORIGIN',
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://unpkg.com",
+    "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob:",
     "media-src 'self' data: blob:",
-    "connect-src 'self' ws: wss: https://unpkg.com",
+    "connect-src 'self' ws: wss:",
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'"
+    "frame-ancestors 'self'"
   ].join('; ')
 };
 
 const staticRoutes = new Map([
   ['/', {file: 'index.html', type: 'text/html; charset=utf-8'}],
   ['/index.html', {file: 'index.html', type: 'text/html; charset=utf-8'}],
+  ['/rally.html', {file: 'rally.html', type: 'text/html; charset=utf-8'}],
+  ['/three.r169.min.js', {file: 'three.r169.min.js', type: 'application/javascript; charset=utf-8'}],
   ['/manifest.webmanifest', {file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8'}],
   ['/sw.js', {file: 'sw.js', type: 'application/javascript; charset=utf-8'}],
   ['/icon.svg', {file: 'icon.svg', type: 'image/svg+xml; charset=utf-8'}]
