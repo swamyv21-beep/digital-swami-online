@@ -240,6 +240,7 @@
       <button type="button" class="icon-btn" id="btnSound" title="Toggle sound" aria-label="Toggle sound" aria-pressed="false">🔊</button>
       <button type="button" class="icon-btn" id="btnPause" title="Pause (P or Esc)" aria-label="Pause game">⏸</button>
       <button type="button" class="icon-btn" id="btnRestart" title="Restart (R)" aria-label="Restart level">↻</button>
+      <button type="button" class="icon-btn" id="btnFull" title="Toggle fullscreen" aria-label="Toggle fullscreen" aria-pressed="false">⛶</button>
     </div>
   </div>
 </div>
@@ -1120,31 +1121,93 @@ function buildWorld(levelIdx) {
     });
   }
 
-  // 4. Roadside Village Houses, Coconut Palms, Neem Trees, Electric Poles & Street Lanterns
+  // 4. Roadside Village Houses, Coconut Palms, Neem Trees, Electric Poles & Street Lanterns (InstancedMesh batched)
+  const _dObj = new THREE.Object3D();
+  const pushMat = (arr, px, py, pz, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => {
+    _dObj.position.set(px, py, pz);
+    _dObj.rotation.set(rx, ry, rz);
+    _dObj.scale.set(sx, sy, sz);
+    _dObj.updateMatrix();
+    arr.push(_dObj.matrix.clone());
+  };
+  const mPalmTrunks = [], mPalmFronds = [];
+  const mNeemTrunks = [], mNeemLeaves = [[], [], []];
+  const mHouseBodies = [], mHouseRoofs = [], mHouseWins = [], mHouseDoors = [];
+  const mPoles = [], mLamps = [], mHills = [];
+
   for (let z = -14; z > -trackLen - 20; z -= 16) {
     const cx = roadX(z), ry = terrainY(cx, z);
     const nearBridge = Math.abs(z - canalZ) < 20;
     if (!nearBridge) {
       if (rng() > 0.35) {
         const side = rng() > 0.5 ? 1 : -1;
-        addHouse(cx + side * (11.5 + rng() * 5), ry - 0.1, z, side > 0 ? -Math.PI / 2 : Math.PI / 2, rng);
+        const hx = cx + side * (11.5 + rng() * 5), hy = ry - 0.1, hz = z, hRot = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+        const w = 5.4 + rng() * 2.2, d = 4.6 + rng() * 1.6, h = 3.1;
+        pushMat(mHouseBodies, hx, hy + h / 2, hz, 0, hRot, 0, w, h, d);
+        pushMat(mHouseRoofs, hx, hy + h + 1.0, hz, 0, hRot, 0, Math.hypot(w, d) * 0.54, 2.0, Math.hypot(w, d) * 0.54);
+        const sinR = Math.sin(hRot), cosR = Math.cos(hRot), wz = d / 2 + 0.03;
+        pushMat(mHouseWins, hx + sinR * wz, hy + 1.7, hz + cosR * wz, 0, hRot, 0, 1, 1, 1);
+        const dx = -w * 0.24;
+        pushMat(mHouseDoors, hx + cosR * dx + sinR * wz, hy + 0.92, hz - sinR * dx + cosR * wz, 0, hRot, 0, 1, 1, 1);
       }
-      addPalm(cx - (7.8 + rng() * 6), ry - 0.1, z + (rng() - 0.5) * 6, rng);
-      addPalm(cx + (7.8 + rng() * 6), ry - 0.1, z + (rng() - 0.5) * 6, rng);
-      if (rng() > 0.5) addNeemTree(cx + (rng() > 0.5 ? 1 : -1) * (10 + rng() * 8), ry - 0.1, z + 5, rng);
+      [-1, 1].forEach(pSide => {
+        const px = cx + pSide * (7.8 + rng() * 6), py = ry - 0.1, pz = z + (rng() - 0.5) * 6;
+        const h = 7.5 + rng() * 3.5, lean = (rng() - 0.5) * 0.16;
+        pushMat(mPalmTrunks, px + Math.sin(lean) * h * 0.5, py + h * 0.5, pz, 0, 0, -lean, 1, h, 1);
+        const topX = px + Math.sin(lean) * h, topY = py + h * Math.cos(lean);
+        for (let f = 0; f < 7; f++) {
+          pushMat(mPalmFronds, topX, topY, pz, 0, (f / 7) * Math.PI * 2 + rng() * 0.3, 0.08, 1, 1, 1);
+        }
+      });
+      if (rng() > 0.5) {
+        const nx = cx + (rng() > 0.5 ? 1 : -1) * (10 + rng() * 8), ny = ry - 0.1, nz = z + 5;
+        const nh = 3.2 + rng() * 0.9;
+        pushMat(mNeemTrunks, nx, ny + nh / 2, nz, 0, 0, 0, 1, nh, 1);
+        const clusters = [
+          [0, nh + 2.1, 0, 1.85], [-1.35, nh + 1.45, 0.55, 1.45], [1.3, nh + 1.5, -0.45, 1.4],
+          [0.35, nh + 1.6, 1.25, 1.35], [-0.45, nh + 1.55, -1.2, 1.3], [0.7, nh + 2.45, 0.45, 1.15]
+        ];
+        clusters.forEach(([ox, oy, oz, cr], idx) => {
+          const s = cr * (0.9 + rng() * 0.22);
+          pushMat(mNeemLeaves[idx % 3], nx + ox + (rng() - 0.5) * 0.3, ny + oy, nz + oz + (rng() - 0.5) * 0.3, 0, 0, 0, s * 1.12, s * 0.82, s * 1.08);
+        });
+      }
     }
-    // Streetlight / utility pole alternating sides
     if (Math.round(-z) % 32 < 16) {
       const side = (Math.round(-z) % 64 < 32) ? -1 : 1;
       const px = cx + side * 6.4, py = roadY(z);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 6.2, 6), mPole);
-      pole.position.set(px, py + 3.1, z); pole.castShadow = true; worldGroup.add(pole);
-      const bm = new THREE.MeshStandardMaterial({ color: 0xffeeb0, emissive: 0xffc660, emissiveIntensity: 0 });
-      glowMats.push(bm);
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), bm);
-      lamp.position.set(px - side * 0.45, py + 6.0, z); worldGroup.add(lamp);
+      pushMat(mPoles, px, py + 3.1, z);
+      pushMat(mLamps, px - side * 0.45, py + 6.0, z);
     }
   }
+
+  const addBatch = (geo, mat, mats, cast = false, recv = false) => {
+    if (!mats.length) return;
+    const im = new THREE.InstancedMesh(geo, mat, mats.length);
+    for (let i = 0; i < mats.length; i++) im.setMatrixAt(i, mats[i]);
+    im.instanceMatrix.needsUpdate = true;
+    im.castShadow = cast; im.receiveShadow = recv;
+    worldGroup.add(im);
+  };
+
+  addBatch(new THREE.CylinderGeometry(0.15, 0.24, 1, 7), mTrunk, mPalmTrunks, true, false);
+  addBatch(frondGeo, mFrond, mPalmFronds, false, false);
+  addBatch(new THREE.CylinderGeometry(0.24, 0.44, 1, 7), mTrunk, mNeemTrunks, true, true);
+  const leafGeo = new THREE.IcosahedronGeometry(1, 1);
+  [mLeaf, mLeaf2, mLeaf3].forEach((mat, i) => addBatch(leafGeo, mat, mNeemLeaves[i], true, true));
+
+  addBatch(new THREE.BoxGeometry(1, 1, 1), mWall, mHouseBodies, true, true);
+  const roofGeo = new THREE.ConeGeometry(1, 1, 4); roofGeo.rotateY(Math.PI / 4);
+  addBatch(roofGeo, mRoof, mHouseRoofs, true, false);
+  const mHouseWin = new THREE.MeshStandardMaterial({ color: 0x2b1f14, emissive: 0xffb84d, emissiveIntensity: 0 });
+  glowMats.push(mHouseWin);
+  addBatch(new THREE.PlaneGeometry(0.95, 0.85), mHouseWin, mHouseWins, false, false);
+  addBatch(new THREE.PlaneGeometry(1.0, 1.85), mWood, mHouseDoors, false, false);
+
+  addBatch(new THREE.CylinderGeometry(0.09, 0.13, 6.2, 6), mPole, mPoles, true, false);
+  const mLamp = new THREE.MeshStandardMaterial({ color: 0xffeeb0, emissive: 0xffc660, emissiveIntensity: 0 });
+  glowMats.push(mLamp);
+  addBatch(new THREE.SphereGeometry(0.24, 8, 8), mLamp, mLamps, false, false);
 
   // Distant Temple Gopuram landmark behind the finish line
   const finZ = -activeCfg.checkpoints * activeCfg.cpSpacing;
@@ -1157,15 +1220,10 @@ function buildWorld(levelIdx) {
     const side = h % 2 === 0 ? -1 : 1;
     const hx = roadX(hz) + side * (72 + rng() * 34);
     const hRad = 28 + rng() * 24, hHt = 16 + rng() * 20;
-    const hill = new THREE.Mesh(new THREE.ConeGeometry(hRad, hHt, 9), hillMat);
-    hill.position.set(hx, hHt * 0.42 - 1.5, hz);
-    hill.scale.set(1.4, 1, 1.8);
-    worldGroup.add(hill);
+    pushMat(mHills, hx, hHt * 0.42 - 1.5, hz, 0, 0, 0, hRad * 1.4, hHt, hRad * 1.8);
   }
-  const endHill = new THREE.Mesh(new THREE.ConeGeometry(62, 34, 10), hillMat);
-  endHill.position.set(roadX(finZ - 110), 12, finZ - 135);
-  endHill.scale.set(2.2, 1, 0.9);
-  worldGroup.add(endHill);
+  pushMat(mHills, roadX(finZ - 110), 12, finZ - 135, 0, 0, 0, 62 * 2.2, 34, 62 * 0.9);
+  addBatch(new THREE.ConeGeometry(1, 1, 9), hillMat, mHills, false, false);
 
   // 5. Checkpoints (Traditional brass/festival arches)
   for (let i = 1; i <= activeCfg.checkpoints; i++) {
@@ -1329,6 +1387,18 @@ btnSound.onclick = () => {
 };
 document.getElementById('btnPause').onclick = togglePause;
 document.getElementById('btnRestart').onclick = () => { if (mode !== 'menu') startLevel(levelIdx); };
+const btnFull = document.getElementById('btnFull');
+if (btnFull) {
+  btnFull.onclick = () => {
+    const fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch {} }
+    else { const r = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen; if (r) try { r.call(document.documentElement); } catch {} }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFull.setAttribute('aria-pressed', String(on));
+  });
+}
 
 // Menus
 document.querySelectorAll('.lvl-btn').forEach(b => {

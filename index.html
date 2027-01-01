@@ -129,6 +129,22 @@ h3{font-size:1rem;font-weight:700;margin:0 0 10px;color:#f6e2a7}
   box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
   color:var(--text);
 }
+#play.is-fs{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  width:100vw;
+  max-width:none;
+  height:100dvh;
+  margin:0;
+  border-radius:0;
+  border:0;
+  overflow-y:auto;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+#play.is-fs #stage{max-width:920px;margin:10px auto 0}
+#play.is-fs #ds3dSlot{max-width:920px;margin:10px auto 0}
+#play.is-fs #rallyFrame{height:calc(100dvh - 118px)!important;max-height:none!important}
 input,select,textarea{
   font:inherit;
   font-size:16px;
@@ -319,7 +335,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 10px}
 .hero-pill{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(243,198,95,.12);color:var(--gold);border:1px solid rgba(243,198,95,.28)}
 :root[data-theme="day"] .hero-pill{background:rgba(184,66,26,.09);color:#8f3213;border-color:rgba(184,66,26,.25)}
-.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;font-size:.96rem;border-radius:999px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;font-size:.98rem;font-weight:700;border-radius:999px;box-shadow:0 4px 0 #845c12,0 10px 26px rgba(243,198,95,.32)}
 .gbadge{
   display:inline-block;
   margin-top:4px;
@@ -375,37 +391,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .home-modes{
   background:linear-gradient(155deg,rgba(27,45,37,.96),rgba(17,29,24,.98));
 }
-.mode-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
+.mode-grid{display:grid;grid-template-columns:1fr;gap:11px;margin:14px 0 4px}
+@media(min-width:560px){.mode-grid{grid-template-columns:repeat(2,1fr)}}
 .mode-card{
   display:grid;
-  grid-template-columns:52px 1fr;
+  grid-template-columns:54px 1fr;
   grid-template-rows:auto auto auto;
-  column-gap:13px;
+  column-gap:14px;
   align-items:center;
   text-align:left;
-  padding:14px;
+  padding:14px 15px;
   border:1px solid rgba(233,188,84,.38);
   border-radius:16px;
-  background:linear-gradient(125deg,#22382f,#15241e 82%);
+  background:linear-gradient(135deg,#243c32,#15241e 85%);
   color:var(--text);
-  box-shadow:0 4px 0 #0c1612,0 10px 20px rgba(0,0,0,.28);
+  box-shadow:0 4px 0 #0c1612,0 10px 22px rgba(0,0,0,.3);
   min-height:94px;
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
 }
-.mode-card:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.mode-card:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 0 #0c1612,0 14px 26px rgba(243,198,95,.16)}
 .mode-icon{
   grid-row:1/4;
   display:grid;
   place-items:center;
   font-size:1.85rem;
-  width:50px;height:50px;
+  width:52px;height:52px;
   border-radius:14px;
   background:linear-gradient(145deg,#f8df90,#d89d2b);
   color:#251908;
-  box-shadow:inset 0 1px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px rgba(255,255,255,.65),0 4px 10px rgba(0,0,0,.32);
 }
-.mode-card b{font-size:1.02rem;color:#f6e2a7}
-.mode-card small{font-size:.82rem;color:#c2d4c8;font-weight:400;line-height:1.3}
-.mode-cta{font-size:.78rem;color:#f0c360;margin-top:4px;font-weight:600}
+.mode-card b{font-size:1.04rem;color:#f8e6b0}
+.mode-card small{font-size:.83rem;color:#c7dacd;font-weight:400;line-height:1.35}
+.mode-cta{font-size:.78rem;color:#f3c65f;margin-top:4px;font-weight:700;letter-spacing:.01em}
 .mode-panel{
   margin-top:14px;
   padding:14px;
@@ -415,26 +433,44 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 
 /* Game Hub Grid */
-#hub .games-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+#hub .games-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 .game{
+  position:relative;
   display:flex;
-  gap:12px;
+  gap:13px;
   align-items:center;
   text-align:left;
   width:100%;
-  min-height:74px;
-  padding:12px 13px;
+  min-height:82px;
+  padding:12px 14px;
   margin-bottom:0;
-  background:linear-gradient(115deg,#233a30,#16261f 78%);
+  background:linear-gradient(120deg,#233b31,#15241e 82%);
   color:var(--text);
-  border:1px solid rgba(233,188,84,.35);
-  border-radius:14px;
-  box-shadow:0 4px 12px rgba(0,0,0,.22);
-  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  border:1px solid rgba(233,188,84,.34);
+  border-left:4px solid var(--gold);
+  border-radius:16px;
+  box-shadow:0 4px 0 rgba(9,18,14,.85),0 8px 18px rgba(0,0,0,.24);
+  transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
 }
-@media(hover:hover){.game:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.32)}}
-.game span.i{font-size:1.9rem;width:2.3rem;flex:0 0 2.3rem;text-align:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
-.game small{display:block;font-weight:400;color:var(--mute);line-height:1.35;margin-top:2px;font-size:.82rem}
+.game[data-cat~="solo"]{border-left-color:#e86f3f}
+.game[data-cat~="party"]{border-left-color:#3fae70}
+.game[data-cat~="board"]{border-left-color:#f3c65f}
+@media(hover:hover){.game:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 0 rgba(9,18,14,.85),0 12px 24px rgba(243,198,95,.16)}}
+.game span.i{
+  font-size:1.65rem;
+  width:48px;height:48px;flex:0 0 48px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(243,198,95,.25),rgba(13,23,19,.6));
+  border:1px solid rgba(243,198,95,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.28);
+}
+:root[data-theme="day"] .game span.i{
+  background:radial-gradient(circle at 30% 25%,rgba(243,198,95,.35),rgba(235,212,165,.7));
+  border-color:rgba(184,66,26,.28);
+}
+.game>span:nth-child(2){flex:1;min-width:0;font-size:.98rem;font-weight:700;line-height:1.25}
+.game small{display:block;font-weight:400;color:var(--mute);line-height:1.35;margin-top:3px;font-size:.82rem}
 
 /* Leaderboard */
 .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(233,188,84,.3)}
@@ -768,11 +804,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 :root[data-theme="day"] .vg-store{background:rgba(95,62,25,.14);color:var(--text)}
 @media(max-width:360px){.vg-row{gap:4px}.vg-pit{min-height:40px;font-size:.74rem}}
 /* Daily Challenge */
-.daily-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(233,188,84,.18),rgba(23,122,94,.2));border:1px solid rgba(233,188,84,.45);margin-bottom:10px}
+.daily-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(243,198,95,.18),rgba(23,122,94,.22));border:1px solid rgba(243,198,95,.48);box-shadow:0 6px 18px rgba(0,0,0,.22);margin-bottom:12px}
 .daily-card.done{border-color:#53cf87;background:linear-gradient(135deg,rgba(83,207,135,.18),rgba(23,122,94,.16))}
 .daily-card .dc-txt{min-width:0;flex:1}
-.daily-card .dc-title{font-weight:700;font-size:.9rem;color:var(--acc)}
-.daily-card .dc-sub{font-size:.78rem;color:var(--mute);margin-top:2px}
+.daily-card .dc-title{font-weight:700;font-size:.94rem;color:var(--gold)}
+:root[data-theme="day"] .daily-card .dc-title{color:#8f3213}
+.daily-card .dc-sub{font-size:.82rem;color:var(--mute);margin-top:2px}
 /* Puli Meka (Tiger & Goats) */
 .pm-wrap{max-width:400px;margin:8px auto;background:radial-gradient(circle at 50% 25%,rgba(233,188,84,.12),rgba(18,32,26,.92));border:2px solid rgba(233,188,84,.5);border-radius:18px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .pm-svg{width:100%;height:auto;display:block;touch-action:manipulation}
@@ -1028,7 +1065,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <h1>Digital Swami పల్లెటూరు ఆటలు</h1>
   <p class="s" style="margin-bottom:2px">1990s Andhra &amp; Telangana Village Games</p>
   <div class="hero-pills" aria-label="Highlights">
-    <span class="hero-pill">🎲 19 Classic Games</span>
+    <span class="hero-pill">🎲 21 Classic Games</span>
     <span class="hero-pill">✦ Muggu Boards</span>
     <span class="hero-pill">🎙️ Live Voice Chat</span>
   </div>
@@ -1106,11 +1143,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="game" data-g="ramasita" data-cat="party"><span class="i">🕵️</span><span>Rama–Sita Chits: Find Sita<small>Secret character chits · Rama must find Sita</small><span class="gbadge">4–8 Players · Pass &amp; Play</span></span></button>
       <button class="game" data-g="rummy" data-cat="party board"><span class="i">🃏</span><span>Telangana Rummy (Friendly)<small>13-card family rummy · Pure sequence helper &amp; bot</small><span class="gbadge">1–4 Players · Friendly Mode</span></span></button>
       <button class="game" data-g="chess" data-cat="board"><span class="i">♟️</span><span>Village Chess (చదరంగం)<small>8×8 classic chess with Bot AI &amp; Muggu board</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
-      <button class="game" data-g="vamana" data-cat="board"><span class="i">🥣</span><span>Vamana Guntalu (వామన గుంటలు)<small>14-pit village shell-sowing &amp; capture classic</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
+      <button class="game" data-g="vamana" data-cat="board"><span class="i">🥣</span><span>Vamana Guntalu (వామన గుంటలు)<small>14-pit village shell-sowing &amp; capture classic</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="pulimeka" data-cat="board"><span class="i">🐯</span><span>Puli Meka (పులి మేక)<small>3 Tigers vs 15 Goats · classic Telugu strategy</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="shologuti" data-cat="board"><span class="i">⚫</span><span>Sholo Guti (16 Beads)<small>16 vs 16 jumping capture village classic</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="vaikuntapali" data-cat="board party"><span class="i">🐍</span><span>Vaikuntapali (వైకుంఠపాళి)<small>100-square Telugu Snakes &amp; Ladders</small><span class="gbadge">2–4 Players · Bot / Local</span></span></button>
-      <button class="game" data-g="tictactoe" data-cat="board"><span class="i">⭕</span><span>Tic Tac Toe (టిక్-టాక్-టో)<small>Classic 3×3 X vs O · Smart Bot &amp; Pass &amp; Play</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
+      <button class="game" data-g="tictactoe" data-cat="board"><span class="i">⭕</span><span>Tic Tac Toe (టిక్-టాక్-టో)<small>Classic 3×3 X vs O · Smart Bot &amp; Pass &amp; Play</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
       <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
@@ -1121,7 +1158,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </section>
 
 <section id="play" class="card hide">
-  <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcPlayBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button type="button" class="g hide" id="ds3dToggle" aria-pressed="true" aria-label="Toggle 3D stage" style="min-height:44px;padding:8px 12px;font-size:.8rem">🧊 3D</button><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
+  <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap"><button type="button" class="g hide" id="vcPlayBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button type="button" class="g hide" id="ds3dToggle" aria-pressed="true" aria-label="Toggle 3D stage" style="min-height:44px;padding:8px 12px;font-size:.8rem">🧊 3D</button><button type="button" class="g" id="fsBtn" aria-pressed="false" aria-label="Toggle fullscreen" style="min-height:44px;padding:8px 11px;font-size:.8rem">⛶ Full</button><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
   <div id="ds3dSlot" class="ds3d-slot hide" aria-hidden="false"></div>
   <div id="stage" style="margin-top:10px"></div>
 </section>
@@ -1219,7 +1256,7 @@ function applyLang(l){
     var hdrP=$("hdr").querySelector("p.s");
     if(hdrP)hdrP.textContent=te?"1990ల ఆంధ్ర & తెలంగాణ పల్లెటూరి ఆటలు":"1990s Andhra & Telangana Village Games";
     var pills=$("hdr").querySelectorAll(".hero-pill");
-    var pTxt=te?["🎲 19 సంప్రదాయ ఆటలు","✦ ముగ్గు బోర్డులు","🎙️ లైవ్ వాయిస్ చాట్"]:["🎲 19 Classic Games","✦ Muggu Boards","🎙️ Live Voice Chat"];
+    var pTxt=te?["🎲 21 సంప్రదాయ ఆటలు","✦ ముగ్గు బోర్డులు","🎙️ లైవ్ వాయిస్ చాట్"]:["🎲 21 Classic Games","✦ Muggu Boards","🎙️ Live Voice Chat"];
     pills.forEach(function(el,idx){if(pTxt[idx])el.textContent=pTxt[idx]});
   }
   if($("quickStartBtn"))$("quickStartBtn").textContent=te?"⚡ వెంటనే ఆడండి (బాట్)":"⚡ Quick Play vs Bot";
@@ -1862,7 +1899,34 @@ function ds3dDispose(){
   try{delete window.__ds3d}catch(e){}
   var sl=$("ds3dSlot");if(sl){sl.innerHTML="";sl.classList.add("hide");sl.classList.remove("tall")}
 }
-function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];ds3dDispose();ds3dKey="";var tb=$("ds3dToggle");if(tb)tb.classList.add("hide")}
+function exitFS(){
+  var p=$("play");if(p)p.classList.remove("is-fs");
+  document.body.style.overflow="";
+  var b=$("fsBtn");
+  if(b){b.setAttribute("aria-pressed","false");b.textContent="⛶ Full"}
+  var fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fsEl){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+}
+function toggleFS(){
+  var p=$("play");if(!p)return;
+  var entering=!p.classList.contains("is-fs");
+  if(!entering){exitFS();return}
+  p.classList.add("is-fs");
+  document.body.style.overflow="hidden";
+  var b=$("fsBtn");
+  if(b){b.setAttribute("aria-pressed","true");b.textContent="✕ Exit"}
+  var req=p.requestFullscreen||p.webkitRequestFullscreen;
+  if(req){try{var pr=req.call(p);if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+}
+if($("fsBtn"))$("fsBtn").onclick=toggleFS;
+document.addEventListener("fullscreenchange",function(){
+  var p=$("play"),fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(!fsEl&&p&&p.classList.contains("is-fs")){
+    p.classList.remove("is-fs");document.body.style.overflow="";
+    var b=$("fsBtn");if(b){b.setAttribute("aria-pressed","false");b.textContent="⛶ Full"}
+  }
+});
+function stopAll(){cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];ds3dDispose();ds3dKey="";exitFS();var tb=$("ds3dToggle");if(tb)tb.classList.add("hide")}
 function after(ms,f){var t=setTimeout(f,ms);cleanups.push(function(){clearTimeout(t)});return t}
 function every(ms,f){var t=setInterval(f,ms);cleanups.push(function(){clearInterval(t)});return t}
 $("quit").onclick=function(){stopAll();show("hub")};
@@ -3953,20 +4017,37 @@ function rummyGame(){
   if(pls[turn].isBot)after(950,botTurn);
 }
 
-/* Vamana Guntalu (14-pit Pallanguzhi) */
+/* Vamana Guntalu (14-pit Pallanguzhi · Online / Bot / Local) */
 function vamanaGame(){
-  stopAll();show("play");$("who").textContent="🥣 Vamana Guntalu · వామన గుంటలు"+(R?" (local only)":"");
-  if(R)toast("ℹ️ Vamana Guntalu runs in local pass & play mode on this device");
-  var pls=[];
-  if(R){
-    R.peers().slice(0,2).forEach(function(x){pls.push({name:x.presence.name||"Player",isBot:false,ref:x.isMe?me:null})});
-  }else if(local&&local.length){
-    local.slice(0,2).forEach(function(x){pls.push({name:x.name,isBot:!!x.isBot,ref:x})});
+  stopAll();show("play");
+  var onlineMode=false,ids=[],pls=[];
+  function syncPlayers(){
+    if(R){
+      var ps=R.peers().slice(0,2);
+      if(ps.length>=2){
+        onlineMode=true;
+        ids=ps.map(function(x){return x.peer});
+        pls=ps.map(function(x){return{name:x.presence.name||"Player",isBot:false,ref:x.isMe?me:null}});
+        $("who").textContent="🥣 Vamana Guntalu · Online";
+        return;
+      }
+      onlineMode=false;ids=ps.map(function(x){return x.peer});
+      var p1=ps[0]?{name:ps[0].presence.name||"You",isBot:false,ref:me}:{name:"You",isBot:false,ref:me};
+      pls=[p1,{name:"Village Bot",isBot:true,ref:null}];
+      $("who").textContent="🥣 Vamana Guntalu · Room (vs Bot until friend joins)";
+      return;
+    }
+    if(local&&local.length){
+      pls=local.slice(0,2).map(function(x){return{name:x.name,isBot:!!x.isBot,ref:x}});
+    }else pls=[];
+    if(!pls.length)pls.push({name:"Player 1",isBot:false,ref:null});
+    if(pls.length<2)pls.push({name:"Village Bot",isBot:true,ref:null});
+    $("who").textContent="🥣 Vamana Guntalu · వామన గుంటలు";
   }
-  if(!pls.length)pls.push({name:"Player 1",isBot:false,ref:null});
-  if(pls.length<2)pls.push({name:"Village Bot",isBot:true,ref:null});
+  syncPlayers();
 
-  var pits=[],store=[0,0],turn=0,lastPit=-1,over=false,busy=false,msg=pls[0].name+" begins! Tap a pit on your bottom row.";
+  var pits=[],store=[0,0],turn=0,lastPit=-1,over=false,busy=false,seq=0;
+  var msg=pls[0].name+" begins! Tap a pit on your bottom row.";
   for(var i=0;i<14;i++)pits.push(5);
 
   function sideSum(p){var s=0,a=p*7;for(var k=0;k<7;k++)s+=pits[a+k];return s}
@@ -3998,16 +4079,51 @@ function vamanaGame(){
       over=true;busy=false;
       var w=store[0]>store[1]?0:(store[1]>store[0]?1:-1);
       sfx("win");if(w>=0)confetti();
-      if(pls[0].ref)save(pls[0].ref,"vamana",w===0?50:Math.min(40,store[0]));
-      if(pls[1].ref)save(pls[1].ref,"vamana",w===1?50:Math.min(40,store[1]));
+      if(pls[0]&&pls[0].ref)save(pls[0].ref,"vamana",w===0?50:Math.min(40,store[0]));
+      if(pls[1]&&pls[1].ref)save(pls[1].ref,"vamana",w===1?50:Math.min(40,store[1]));
       msg=w<0?"It’s a draw! 🤝":("🏆 "+pls[w].name+" wins Vamana Guntalu!");
       return true;
     }
     return false;
   }
-  function playPit(idx){
+  function myOnlineRole(){return onlineMode?ids.indexOf(myId()):-1}
+  if(R){
+    cleanups.push(R.onPeers(function(){syncPlayers();render()}));
+    cleanups.push(R.on("vg",function(m){
+      if(m.isMe||!m.data||typeof m.data!=="object")return;
+      var d=m.data;
+      if(!Number.isInteger(d.seq)||d.seq<=seq)return;
+      if(d.action==="sow"&&Number.isInteger(d.idx)&&d.idx>=0&&d.idx<14){
+        seq=d.seq;
+        if(Array.isArray(d.ids)&&d.ids.length>=2){ids=d.ids;onlineMode=true}
+        if(Array.isArray(d.pits)&&d.pits.length===14)pits=d.pits.slice();
+        if(Array.isArray(d.store)&&d.store.length===2)store=d.store.slice();
+        if(d.turn===0||d.turn===1)turn=d.turn;
+        playPit(d.idx,true);
+      }else if(d.action==="snap"&&Array.isArray(d.pits)&&d.pits.length===14&&Array.isArray(d.store)&&d.store.length===2){
+        seq=d.seq;pits=d.pits.slice();store=d.store.slice();
+        turn=(d.turn===1?1:0);over=!!d.over;lastPit=Number.isInteger(d.lastPit)?d.lastPit:-1;
+        if(Array.isArray(d.ids)&&d.ids.length>=2){ids=d.ids;onlineMode=true}
+        if(d.msg)msg=String(d.msg);
+        render();
+      }
+    }));
+    cleanups.push(R.on("vgq",function(m){
+      if(!m.isMe&&onlineMode&&seq>0){
+        R.emit("vg",{action:"snap",seq:seq,pits:pits,store:store,turn:turn,over:over,lastPit:lastPit,msg:msg,ids:ids}).catch(noop);
+      }
+    }));
+    R.emit("vgq",{}).catch(noop);
+  }
+  function playPit(idx,fromRemote){
     if(over||busy||pits[idx]<=0)return;
     var p=turn;if((p===0&&idx>6)||(p===1&&idx<7))return;
+    if(onlineMode&&!fromRemote){
+      var mr=myOnlineRole();
+      if(mr!==p)return;
+      seq++;
+      R.emit("vg",{action:"sow",seq:seq,idx:idx,turn:p,pits:pits.slice(),store:store.slice(),ids:ids}).catch(noop);
+    }
     busy=true;
     var hand=pits[idx],cur=idx,ops=0,seen=new Set(),startStore=store[p];
     pits[idx]=0;lastPit=idx;
@@ -4022,7 +4138,7 @@ function vamanaGame(){
         var gained=store[p]-startStore;
         msg=pls[p].name+" sowed pit "+((idx%7)+1)+(gained?" and captured "+gained+" shells! 🐚":".");
         turn=1-p;busy=false;
-        if(!checkOver()&&pls[turn].isBot){render();after(750,botMove);return}
+        if(!checkOver()&&!onlineMode&&pls[turn].isBot){render();after(750,botMove);return}
         render();return;
       }
       cur=(cur+1)%14;
@@ -4062,14 +4178,14 @@ function vamanaGame(){
     after(stepMs,step);
   }
   function botMove(){
-    if(over||busy||!pls[turn].isBot)return;
+    if(over||busy||onlineMode||!pls[turn].isBot)return;
     var bestIdx=-1,bestGain=-1;
     for(var idx=7;idx<14;idx++){
       if(pits[idx]<=0)continue;
       var sim=simSow(pits,store,1,idx);
       if(sim.gained>bestGain){bestGain=sim.gained;bestIdx=idx}
     }
-    if(bestIdx>=0)playPit(bestIdx);
+    if(bestIdx>=0)playPit(bestIdx,false);
   }
   function pitHTML(idx,canTap){
     var n=pits[idx],dots="";
@@ -4078,20 +4194,22 @@ function vamanaGame(){
     return'<button type="button" class="vg-pit'+(canTap?' act':'')+(idx===lastPit?' last':'')+'" data-vp="'+idx+'" aria-label="'+side+' pit '+num+': '+n+' shells" '+(canTap?'':'disabled')+'><span>'+n+'</span><span class="vg-seeds">'+(dots||'·')+'</span></button>';
   }
   function render(){
-    var topRow="",botRow="";
-    for(var t=13;t>=7;t--)topRow+=pitHTML(t,!over&&!busy&&turn===1&&!pls[1].isBot&&pits[t]>0);
-    for(var b=0;b<7;b++)botRow+=pitHTML(b,!over&&!busy&&turn===0&&!pls[0].isBot&&pits[b]>0);
+    var topRow="",botRow="",mr=myOnlineRole();
+    var canTop=!over&&!busy&&turn===1&&pits[0]!==undefined&&(onlineMode?(mr===1):(!pls[1].isBot));
+    var canBot=!over&&!busy&&turn===0&&(onlineMode?(mr===0):(!pls[0].isBot));
+    for(var t=13;t>=7;t--)topRow+=pitHTML(t,canTop&&pits[t]>0);
+    for(var b=0;b<7;b++)botRow+=pitHTML(b,canBot&&pits[b]>0);
     $("stage").innerHTML=
       '<div class="vg-store"><span>👤 '+esc(pls[0].name)+': <b>'+store[0]+'</b> 🐚</span><span>'+(pls[1].isBot?'🤖 ':'👤 ')+esc(pls[1].name)+': <b>'+store[1]+'</b> 🐚</span></div>'+
       '<p class="c s" style="margin:4px 0">'+esc(msg)+'</p>'+
       '<div class="vg-board"><div class="vg-row">'+topRow+'</div><div class="vg-row">'+botRow+'</div></div>'+
-      (over?'<button type="button" class="gold full" id="vgAgain">Play again</button><button type="button" class="g full" id="vgBack">Back to games</button>':'<p class="s c">'+(busy?'🐚 Sowing shells…':(pls[turn].isBot?'🤖 Bot is thinking…':'▶ '+esc(pls[turn].name)+'’s turn ('+(turn===0?'bottom row':'top row')+')'))+'</p>');
-    $("stage").querySelectorAll("[data-vp]").forEach(function(btn){btn.onclick=function(){playPit(+btn.dataset.vp)}});
+      (over?'<button type="button" class="gold full" id="vgAgain">Play again</button><button type="button" class="g full" id="vgBack">Back to games</button>':'<p class="s c">'+(busy?'🐚 Sowing shells…':((!onlineMode&&pls[turn].isBot)?'🤖 Bot is thinking…':'▶ '+esc(pls[turn].name)+'’s turn ('+(turn===0?'bottom row':'top row')+')'+(onlineMode?(mr===turn?' · Your turn!':(mr>=0?' · Waiting…':' · Spectating')):'')))+'</p>');
+    $("stage").querySelectorAll("[data-vp]").forEach(function(btn){btn.onclick=function(){playPit(+btn.dataset.vp,false)}});
     if($("vgAgain"))$("vgAgain").onclick=vamanaGame;
     if($("vgBack"))$("vgBack").onclick=function(){stopAll();show("hub")};
   }
   render();
-  if(pls[turn].isBot)after(850,botMove);
+  if(!onlineMode&&pls[turn].isBot)after(850,botMove);
 }
 
 /* Puli Meka (Tiger & Goats - 23-node Pulijudam) */
@@ -4929,21 +5047,39 @@ function chessGame(){
   render();
 }
 
-/* Tic Tac Toe (3x3 Muggu Slate · Easy / Medium / Hard Minimax Bot & Pass & Play) */
+/* Tic Tac Toe (3x3 Muggu Slate · Online / Pass & Play / Minimax Bot) */
 function ticTacToeGame(){
   stopAll();show("play");
-  var humans=(local||[]).filter(function(x){return !x.isBot});
-  var bots=(local||[]).filter(function(x){return x.isBot});
-  var twoHuman=humans.length>=2;
-  var p1=humans[0]||{name:"Player 1",isBot:false,ref:null};
-  var p2=twoHuman?humans[1]:(bots[0]||{name:"Village Bot",isBot:true,ref:null});
-  var pls=[{name:p1.name,isBot:false,ref:p1},{name:p2.name,isBot:!twoHuman,ref:p2}];
-  if(R)toast("ℹ️ Tic Tac Toe runs in local pass & play / bot mode on this device");
-  $("who").textContent="⭕ Tic Tac Toe · "+(twoHuman?"Pass & Play":"vs Bot");
+  var onlineMode=false,ids=[],pls=[];
+  function syncPlayers(){
+    if(R){
+      var ps=R.peers().slice(0,2);
+      if(ps.length>=2){
+        onlineMode=true;
+        ids=ps.map(function(x){return x.peer});
+        pls=ps.map(function(x){return{name:x.presence.name||"Player",isBot:false,ref:x.isMe?me:null}});
+        $("who").textContent="⭕ Tic Tac Toe · Online";
+        return;
+      }
+      onlineMode=false;ids=ps.map(function(x){return x.peer});
+      var p1=ps[0]?{name:ps[0].presence.name||"You",isBot:false,ref:me}:{name:"You",isBot:false,ref:me};
+      pls=[p1,{name:"Village Bot",isBot:true,ref:null}];
+      $("who").textContent="⭕ Tic Tac Toe · Room (vs Bot until friend joins)";
+      return;
+    }
+    var humans=(local||[]).filter(function(x){return !x.isBot});
+    var bots=(local||[]).filter(function(x){return x.isBot});
+    var twoHuman=humans.length>=2;
+    var hp1=humans[0]||{name:"Player 1",isBot:false,ref:null};
+    var hp2=twoHuman?humans[1]:(bots[0]||{name:"Village Bot",isBot:true,ref:null});
+    pls=[{name:hp1.name,isBot:false,ref:hp1},{name:hp2.name,isBot:!twoHuman,ref:hp2}];
+    $("who").textContent="⭕ Tic Tac Toe · "+(twoHuman?"Pass & Play":"vs Bot");
+  }
+  syncPlayers();
 
   var WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   var board=Array(9).fill(""),turn="X",over=false,winLine=null,diff="hard";
-  var score={X:0,D:0,O:0},humanSym="X";
+  var score={X:0,D:0,O:0},humanSym="X",seq=0;
 
   function checkWinner(b){
     for(var i=0;i<WINS.length;i++){
@@ -4988,10 +5124,55 @@ function ticTacToeGame(){
     }
     return bestMoves[Math.floor(Math.random()*bestMoves.length)];
   }
-  function isBotTurn(){return pls[1].isBot&&turn!==humanSym}
+  function isBotTurn(){return !onlineMode&&pls[1]&&pls[1].isBot&&turn!==humanSym}
+  function myOnlineSym(){
+    if(!onlineMode)return null;
+    var idx=ids.indexOf(myId());
+    return idx===0?"X":idx===1?"O":"";
+  }
+  function commitState(){
+    if(R&&onlineMode){
+      seq++;
+      R.emit("ttt",{seq:seq,board:board,turn:turn,over:over,winLine:winLine,score:score,ids:ids}).catch(noop);
+    }
+  }
+  function validTTT(d){
+    return d&&typeof d==="object"&&Number.isInteger(d.seq)&&Array.isArray(d.board)&&d.board.length===9&&(d.turn==="X"||d.turn==="O");
+  }
+  if(R){
+    cleanups.push(R.onPeers(function(){syncPlayers();render()}));
+    cleanups.push(R.on("ttt",function(m){
+      if(m.isMe||!validTTT(m.data))return;
+      var d=m.data;
+      if(d.seq<=seq&&seq>0)return;
+      seq=d.seq;board=d.board.slice();turn=d.turn;over=!!d.over;winLine=d.winLine||null;
+      if(d.score)score=d.score;
+      if(Array.isArray(d.ids)&&d.ids.length>=2){ids=d.ids;onlineMode=true}
+      sfx("tap");
+      if(over){
+        var res=checkWinner(board);
+        if(res&&res.sym!=="D"){
+          var wi=res.sym==="X"?0:1;
+          if(pls[wi]&&pls[wi].ref)save(pls[wi].ref,"tictactoe",50);
+          else if(me)save(me,"tictactoe",10);
+          if(typeof celebrateWin==="function")celebrateWin("🏆 "+(pls[wi]?pls[wi].name:res.sym)+" ("+res.sym+") wins!");
+        }else if(res&&res.sym==="D"){
+          if(me)save(me,"tictactoe",15);
+          toast("🤝 Draw! Well played!");
+        }
+      }
+      render();
+    }));
+    cleanups.push(R.on("tttq",function(m){if(!m.isMe&&onlineMode&&seq>0)R.emit("ttt",{seq:seq,board:board,turn:turn,over:over,winLine:winLine,score:score,ids:ids}).catch(noop)}));
+    R.emit("tttq",{}).catch(noop);
+  }
   function place(idx,fromBot){
     if(over||board[idx]!=="")return;
     if(!fromBot&&isBotTurn())return;
+    if(onlineMode){
+      var ms=myOnlineSym();
+      if(!ms||ms!==turn)return;
+    }
     board[idx]=turn;
     sfx("tap");haptic(12);
     var res=checkWinner(board);
@@ -4999,41 +5180,42 @@ function ticTacToeGame(){
       over=true;winLine=res.line;
       if(res.sym==="D"){
         score.D++;
-        if(pls[0].ref)save(pls[0].ref,"tictactoe",15);
-        if(pls[1].ref)save(pls[1].ref,"tictactoe",15);
+        if(pls[0]&&pls[0].ref)save(pls[0].ref,"tictactoe",15);
+        if(pls[1]&&pls[1].ref)save(pls[1].ref,"tictactoe",15);
         toast("🤝 Draw! Well played!");
       }else{
         score[res.sym]++;
-        var winnerIdx=pls[1].isBot?(res.sym===humanSym?0:1):(res.sym==="X"?0:1);
-        var wName=pls[winnerIdx].name;
-        if(pls[0].ref)save(pls[0].ref,"tictactoe",winnerIdx===0?50:10);
-        if(pls[1].ref)save(pls[1].ref,"tictactoe",winnerIdx===1?50:10);
+        var winnerIdx=(!onlineMode&&pls[1].isBot)?(res.sym===humanSym?0:1):(res.sym==="X"?0:1);
+        var wName=pls[winnerIdx]?pls[winnerIdx].name:res.sym;
+        if(pls[0]&&pls[0].ref)save(pls[0].ref,"tictactoe",winnerIdx===0?50:10);
+        if(pls[1]&&pls[1].ref)save(pls[1].ref,"tictactoe",winnerIdx===1?50:10);
         var msg="🏆 "+wName+" ("+res.sym+") wins!";
         if(typeof celebrateWin==="function")celebrateWin(msg);else{confetti();toast(msg)}
       }
-      render();return;
+      commitState();render();return;
     }
     turn=turn==="X"?"O":"X";
-    render();
+    commitState();render();
     if(!over&&isBotTurn())after(380,function(){
       var m=pickBotMove();
       if(m>=0)place(m,true);
     });
   }
   function resetRound(swap){
-    if(swap&&pls[1].isBot)humanSym=humanSym==="X"?"O":"X";
+    if(swap&&!onlineMode&&pls[1].isBot)humanSym=humanSym==="X"?"O":"X";
     board=Array(9).fill("");turn="X";over=false;winLine=null;
-    render();
+    commitState();render();
     if(isBotTurn())after(420,function(){var m=pickBotMove();if(m>=0)place(m,true)});
   }
   function render(){
     var res=over?checkWinner(board):null;
-    var pX=pls[1].isBot?(humanSym==="X"?pls[0].name:pls[1].name):pls[0].name;
-    var pO=pls[1].isBot?(humanSym==="O"?pls[0].name:pls[1].name):pls[1].name;
+    var pX=(!onlineMode&&pls[1]&&pls[1].isBot)?(humanSym==="X"?pls[0].name:pls[1].name):(pls[0]?pls[0].name:"Player 1");
+    var pO=(!onlineMode&&pls[1]&&pls[1].isBot)?(humanSym==="O"?pls[0].name:pls[1].name):(pls[1]?pls[1].name:"Player 2");
+    var ms=myOnlineSym();
     var statusTxt=over
       ?(res&&res.sym==="D"?"🤝 Match Draw!":"🏆 "+(res.sym==="X"?pX:pO)+" ("+res.sym+") Wins!")
-      :(turn==="X"?pX:pO)+" ("+turn+")'s turn";
-    var diffHtml=pls[1].isBot?(
+      :((turn==="X"?pX:pO)+" ("+turn+")'s turn"+(onlineMode?(ms===turn?" · Your turn!":(ms?" · Waiting…":" · Spectating")):""));
+    var diffHtml=(!onlineMode&&pls[1]&&pls[1].isBot)?(
       '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0">'+
       ["easy","medium","hard"].map(function(d){
         var lbl=d==="easy"?"Easy":d==="medium"?"Medium":"Hard (AI)";
@@ -5042,13 +5224,14 @@ function ticTacToeGame(){
       '<button type="button" class="g" id="ttSwap" style="min-height:36px;padding:6px 12px;font-size:.78rem">⇄ Play as '+(humanSym==="X"?"O":"X")+'</button>'+
       '</div>'
     ):"";
+    var canTap=function(i){return !over&&board[i]===""&&(!onlineMode||(ms===turn))&&!isBotTurn()};
     var cells="";
     for(var i=0;i<9;i++){
-      var v=board[i],isW=winLine&&winLine.indexOf(i)!==-1;
+      var v=board[i],isW=winLine&&winLine.indexOf(i)!==-1,ok=canTap(i);
       var col=v==="X"?"#f5c542":v==="O"?"#5fe3b3":"#fff";
       var bg=isW?"rgba(245,197,66,.22)":"rgba(15,28,19,.78)";
       var bdr=isW?"2px solid #f5c542":"1px solid rgba(245,197,66,.32)";
-      cells+='<button type="button" data-tti="'+i+'" aria-label="Cell '+(i+1)+(v?", "+v:", empty")+'" style="aspect-ratio:1;min-height:78px;border-radius:14px;border:'+bdr+';background:'+bg+';color:'+col+';font-size:2.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:'+(over||v?"default":"pointer")+';box-shadow:inset 0 2px 8px rgba(0,0,0,.35)">'+esc(v)+'</button>';
+      cells+='<button type="button" data-tti="'+i+'" aria-label="Cell '+(i+1)+(v?", "+v:", empty")+'" style="aspect-ratio:1;min-height:78px;border-radius:14px;border:'+bdr+';background:'+bg+';color:'+col+';font-size:2.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:'+(ok?"pointer":"default")+';box-shadow:inset 0 2px 8px rgba(0,0,0,.35)">'+esc(v)+'</button>';
     }
     $("stage").innerHTML=
       '<div class="pm-bar"><span>❌ '+esc(pX)+': '+score.X+'</span><span>🤝 '+score.D+'</span><span>⭕ '+esc(pO)+': '+score.O+'</span></div>'+
