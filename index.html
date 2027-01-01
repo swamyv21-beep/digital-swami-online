@@ -1086,15 +1086,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div></div>
   <div class="card"><h2>Choose a game</h2>
     <div id="dailyBox"></div>
-    <input type="search" id="gameSearch" placeholder="🔍 Search 19 village games…" aria-label="Search games" style="margin-bottom:8px">
+    <input type="search" id="gameSearch" placeholder="🔍 Search 21 village games…" aria-label="Search games" style="margin-bottom:8px">
     <div class="filters" role="tablist" aria-label="Filter games">
-      <button type="button" role="tab" aria-selected="true" aria-controls="gamesGrid" class="fchip on" data-f="all">All (19)</button>
+      <button type="button" role="tab" aria-selected="true" aria-controls="gamesGrid" class="fchip on" data-f="all">All (21)</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="gamesGrid" class="fchip" data-f="board">Board Games</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="gamesGrid" class="fchip" data-f="party">Party &amp; Cards</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="gamesGrid" class="fchip" data-f="solo">Quick Solo</button>
     </div>
     <div class="games-grid" id="gamesGrid">
       <button class="game" data-g="rally" data-cat="solo"><span class="i">🚙</span><span>Palletooru 3D Rally<small>3D village Jeep racing · 3 levels &amp; day/night</small><span class="gbadge">3D Racing · Solo</span></span></button>
+      <button class="game" data-g="roadfighter" data-cat="solo"><span class="i">🏎️</span><span>Road Fighter (రోడ్ ఫైటర్)<small>Retro highway dodge, fuel trucks &amp; nitro</small><span class="gbadge">Arcade Racing · Solo</span></span></button>
       <button class="game" data-g="trivia" data-cat="solo"><span class="i">📖</span><span>Itihasa &amp; Village Trivia<small>10 questions, speed bonus</small><span class="gbadge">Quick Solo · Turn-based</span></span></button>
       <button class="game" data-g="dahan" data-cat="solo"><span class="i">🏹</span><span>Narakasura Vadha Archery<small>Hit each of the 10 heads as it glows</small><span class="gbadge">Reflex · Turn-based</span></span></button>
       <button class="game" data-g="deer" data-cat="solo"><span class="i">🥭</span><span>Golden Mango Catch<small>20 seconds of lightning reflexes</small><span class="gbadge">20s Blitz · Turn-based</span></span></button>
@@ -1109,6 +1110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="game" data-g="pulimeka" data-cat="board"><span class="i">🐯</span><span>Puli Meka (పులి మేక)<small>3 Tigers vs 15 Goats · classic Telugu strategy</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="shologuti" data-cat="board"><span class="i">⚫</span><span>Sholo Guti (16 Beads)<small>16 vs 16 jumping capture village classic</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="vaikuntapali" data-cat="board party"><span class="i">🐍</span><span>Vaikuntapali (వైకుంఠపాళి)<small>100-square Telugu Snakes &amp; Ladders</small><span class="gbadge">2–4 Players · Bot / Local</span></span></button>
+      <button class="game" data-g="tictactoe" data-cat="board"><span class="i">⭕</span><span>Tic Tac Toe (టిక్-టాక్-టో)<small>Classic 3×3 X vs O · Smart Bot &amp; Pass &amp; Play</small><span class="gbadge">2 Players · Bot / Local</span></span></button>
       <button class="game" data-g="sos" data-cat="board"><span class="i">🕉️</span><span>SOS · Shankh–Om–Shankh<small>Mythology word-grid battle</small><span class="gbadge">2–4 Players · Online / Local</span></span></button>
       <button class="game" data-g="carrom" data-cat="board"><span class="i">🎯</span><span>Village Carrom<small>Village rules, queen cover &amp; dues</small><span class="gbadge">2 Players · Online / Local</span></span></button>
       <button class="game" data-g="panchabhuta" data-cat="board"><span class="i">🌍</span><span>Panchabhuta Chamma (పంచభూతాలు)<small>Ashta Chamma with Earth, Water, Fire, Air &amp; Space</small><span class="gbadge">2–8 Players · Online / Local</span></span></button>
@@ -1260,10 +1262,11 @@ function applyLang(l){
   var hubH2=$("hub").querySelectorAll("h2");
   if(hubH2[0])hubH2[0].textContent=te?"ఆటను ఎంచుకోండి":"Choose a game";
   if(hubH2[1])hubH2[1].textContent=te?"🏆 కుటుంబ లీడర్‌బోర్డ్":"🏆 Family leaderboard";
-  var fMap={all:["అన్నీ (19)","All (19)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
+  var fMap={all:["అన్నీ (21)","All (21)"],board:["బోర్డు ఆటలు","Board Games"],party:["పార్టీ & కార్డ్స్","Party & Cards"],solo:["క్విక్ సోలో","Quick Solo"]};
   document.querySelectorAll(".fchip").forEach(function(c){var f=c.dataset.f;if(fMap[f])c.textContent=te?fMap[f][0]:fMap[f][1]});
   var gMap={
     rally:["పల్లెటూరు 3D ర్యాలీ","3D పల్లె జీప్ రేసింగ్ · 3 లెవెల్స్ & పగలు/రాత్రి","Palletooru 3D Rally","3D village Jeep racing · 3 levels & day/night"],
+    roadfighter:["రోడ్ ఫైటర్","హైవే కార్లు తప్పించుకోండి & ఫ్యూయల్ పట్టుకోండి","Road Fighter (రోడ్ ఫైటర్)","Retro highway dodge, fuel trucks & nitro"],
     trivia:["ఇతిహాసం & పల్లెటూరి క్విజ్","10 ప్రశ్నలు, స్పీడ్ బోనస్","Itihasa & Village Trivia","10 questions, speed bonus"],
     dahan:["నరకాసుర వధ విలువిద్య","మెరిసే 10 తలలను కొట్టండి","Narakasura Vadha Archery","Hit each of the 10 heads as it glows"],
     deer:["బంగారు మామిడి క్యాచ్","20 సెకన్ల వేగవంతమైన ఆట","Golden Mango Catch","20 seconds of lightning reflexes"],
@@ -1278,6 +1281,7 @@ function applyLang(l){
     pulimeka:["పులి మేక","3 పులులు vs 15 మేకలు · వ్యూహాత్మక ఆట","Puli Meka (పులి మేక)","3 Tigers vs 15 Goats · classic Telugu strategy"],
     shologuti:["సోళా గుటి (16 రాళ్ళ ఆట)","16 vs 16 కాయల దూకుడు ఆట","Sholo Guti (16 Beads)","16 vs 16 jumping capture village classic"],
     vaikuntapali:["వైకుంఠపాళి","100 గడుల పల్లెటూరి పాము–నిచ్చెనల ఆట","Vaikuntapali (వైకుంఠపాళి)","100-square Telugu Snakes & Ladders"],
+    tictactoe:["టిక్-టాక్-టో (X vs O)","3×3 ముగ్గు గ్రిడ్ · స్మార్ట్ బాట్ & పాస్ & ప్లే","Tic Tac Toe (టిక్-టాక్-టో)","Classic 3×3 X vs O · Smart Bot & Pass & Play"],
     sos:["SOS · శంఖం–ఓం–శంఖం","పదాల గ్రిడ్ యుద్ధం","SOS · Shankh–Om–Shankh","Mythology word-grid battle"],
     carrom:["పల్లెటూరి క్యారమ్","పల్లె రూల్స్, క్వీన్ కవర్ & డ్యూస్","Village Carrom","Village rules, queen cover & dues"],
     panchabhuta:["పంచభూత చమ్మ","భూమి, నీరు, అగ్ని, గాలి, ఆకాశం గడులతో","Panchabhuta Chamma (పంచభూతాలు)","Ashta Chamma with Earth, Water, Fire, Air & Space"],
@@ -1285,6 +1289,7 @@ function applyLang(l){
   };
   var bMap={
     rally:["3D రేసింగ్ · సోలో","3D Racing · Solo"],
+    roadfighter:["ఆర్కేడ్ రేసింగ్ · సోలో","Arcade Racing · Solo"],
     trivia:["క్విక్ సోలో · వంతులవారీ","Quick Solo · Turn-based"],
     dahan:["రిఫ్లెక్స్ · వంతులవారీ","Reflex · Turn-based"],
     deer:["20 సెకన్లు · వంతులవారీ","20s Blitz · Turn-based"],
@@ -1299,6 +1304,7 @@ function applyLang(l){
     pulimeka:["2 ఆటగాళ్లు · బాట్ / లోకల్","2 Players · Bot / Local"],
     shologuti:["2 ఆటగాళ్లు · బాట్ / లోకల్","2 Players · Bot / Local"],
     vaikuntapali:["2–4 ఆటగాళ్లు · బాట్ / లోకల్","2–4 Players · Bot / Local"],
+    tictactoe:["2 ఆటగాళ్లు · బాట్ / లోకల్","2 Players · Bot / Local"],
     sos:["2–4 ఆటగాళ్లు · ఆన్‌లైన్ / లోకల్","2–4 Players · Online / Local"],
     carrom:["2 ఆటగాళ్లు · ఆన్‌లైన్ / లోకల్","2 Players · Online / Local"],
     panchabhuta:["2–8 ఆటగాళ్లు · ఆన్‌లైన్ / లోకల్","2–8 Players · Online / Local"],
@@ -1312,7 +1318,7 @@ function applyLang(l){
     var bd=wrap.querySelector(".gbadge");if(bd&&bMap[g])bd.textContent=te?bMap[g][0]:bMap[g][1];
   });
   setTheme(document.documentElement.getAttribute("data-theme")==="day"?"day":"evening");
-  if($("gameSearch"))$("gameSearch").placeholder=te?"🔍 19 ఆటలలో వెతకండి…":"🔍 Search 19 village games…";
+  if($("gameSearch"))$("gameSearch").placeholder=te?"🔍 21 ఆటలలో వెతకండి…":"🔍 Search 21 village games…";
   if(typeof renderHubMeta==="function")renderHubMeta();
   if(typeof renderDaily==="function")renderDaily();
   try{localStorage.setItem("vu-lang",curLang)}catch(e){}
@@ -1839,7 +1845,9 @@ var GAME_RULES={
   sos:"Place S (Shankh) or O (Om) in any empty square. Forming S-O-S in a line scores 1 point and grants another turn.",
   carrom:"Pocket your own coins to shoot again. Pocket the Queen and cover it on your very next shot with your own coin.",
   ashta:"Throw 4 cowrie shells (4 or 8 = extra throw). Capture a rival coin before entering the inner ring. Use Ammavari powers once per game!",
-  panchabhuta:"Ashta Chamma with 5 elemental squares: Earth shields, Water flows +1, Fire burns neighbors, Air gives an extra throw, Space restores a power!"
+  panchabhuta:"Ashta Chamma with 5 elemental squares: Earth shields, Water flows +1, Fire burns neighbors, Air gives an extra throw, Space restores a power!",
+  tictactoe:"Take turns placing X and O on the 3×3 Muggu slate. Get 3 in a row (across, down, or diagonal) to win! Switch between Easy, Medium, and Unbeatable Bot or play 2-Player Pass & Play.",
+  roadfighter:"Dodge traffic cars on the highway, hit glowing Fuel pickups to keep your tank full, and avoid oil slicks! Reach the finish line across 3 stages. PC: Left/Right/Up/Down or A/D/W/S. Mobile: Touch buttons."
 };
 $("rulesBtn").onclick=function(){
   var txt=GAME_RULES[curGame]||"Follow the on-screen instructions to play!";
@@ -1863,14 +1871,14 @@ var DS3D_LABELS={
   chess:"3D Staunton Chess",carrom:"3D Lacquered Carrom",cocobowl:"3D Village Alley",
   boatrace:"3D Godavari River",vamana:"3D Tamarind Board",ashta:"3D Muggu Board",
   panchabhuta:"3D Elemental Board",pulimeka:"3D Shrine Board",shologuti:"3D Bead Board",
-  vaikuntapali:"3D Temple Board",sos:"3D Shankh-Om Board",rummy:"3D Felt Card Table",
-  memory:"3D Flip Tiles",ramasita:"3D Brass Urli",trivia:"3D Golden Pedestal",
-  dahan:"3D Archery Target",deer:"3D Mango Grove"
+  vaikuntapali:"3D Temple Board",sos:"3D Shankh-Om Board",tictactoe:"3D Muggu Slate",
+  rummy:"3D Felt Card Table",memory:"3D Flip Tiles",ramasita:"3D Brass Urli",
+  trivia:"3D Golden Pedestal",dahan:"3D Archery Target",deer:"3D Mango Grove"
 };
 var DS3D_TALL={chess:1,carrom:1,vamana:1,ashta:1,panchabhuta:1,pulimeka:1,shologuti:1,vaikuntapali:1,sos:1};
 
 function mountGame3D(g){
-  if(g==="rally"||g==="brainvita")return;
+  if(g==="rally"||g==="brainvita"||g==="roadfighter")return;
   ds3dDispose();
   ds3dKey=g;
   var tb=$("ds3dToggle");
@@ -1993,10 +2001,12 @@ function rallyGame(){
 document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
   var g=b.dataset.g;curGame=g;
   if(g==="rally")return rallyGame();
+  if(g==="roadfighter")return roadFighterGame();
   if(g==="ashta"){ashta();return mountGame3D("ashta")}
   if(g==="panchabhuta"){ashta(true);return mountGame3D("panchabhuta")}
   if(g==="carrom"){carrom();return mountGame3D("carrom")}
   if(g==="sos"){sosGame();return mountGame3D("sos")}
+  if(g==="tictactoe"){ticTacToeGame();return mountGame3D("tictactoe")}
   if(g==="rummy"){rummyGame();return mountGame3D("rummy")}
   if(g==="chess"){chessGame();return mountGame3D("chess")}
   if(g==="vamana"){vamanaGame();return mountGame3D("vamana")}
@@ -4868,6 +4878,384 @@ function chessGame(){
     if($("chBack"))$("chBack").onclick=function(){show("hub")};
   }
   render();
+}
+
+/* Tic Tac Toe (3x3 Muggu Slate · Easy / Medium / Hard Minimax Bot & Pass & Play) */
+function ticTacToeGame(){
+  stopAll();show("play");
+  var humans=(local||[]).filter(function(x){return !x.isBot});
+  var bots=(local||[]).filter(function(x){return x.isBot});
+  var twoHuman=humans.length>=2;
+  var p1=humans[0]||{name:"Player 1",isBot:false,ref:null};
+  var p2=twoHuman?humans[1]:(bots[0]||{name:"Village Bot",isBot:true,ref:null});
+  var pls=[{name:p1.name,isBot:false,ref:p1},{name:p2.name,isBot:!twoHuman,ref:p2}];
+  if(R)toast("ℹ️ Tic Tac Toe runs in local pass & play / bot mode on this device");
+  $("who").textContent="⭕ Tic Tac Toe · "+(twoHuman?"Pass & Play":"vs Bot");
+
+  var WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var board=Array(9).fill(""),turn="X",over=false,winLine=null,diff="hard";
+  var score={X:0,D:0,O:0},humanSym="X";
+
+  function checkWinner(b){
+    for(var i=0;i<WINS.length;i++){
+      var w=WINS[i];
+      if(b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[0]]===b[w[2]])return{sym:b[w[0]],line:w};
+    }
+    if(b.every(function(c){return c!==""}))return{sym:"D",line:null};
+    return null;
+  }
+  function minimax(b,isMax,aiSym,huSym,depth){
+    var res=checkWinner(b);
+    if(res){
+      if(res.sym===aiSym)return 10-depth;
+      if(res.sym===huSym)return depth-10;
+      return 0;
+    }
+    var best=isMax?-99:99;
+    for(var i=0;i<9;i++){
+      if(b[i]!=="")continue;
+      b[i]=isMax?aiSym:huSym;
+      var sc=minimax(b,!isMax,aiSym,huSym,depth+1);
+      b[i]="";
+      best=isMax?Math.max(best,sc):Math.min(best,sc);
+    }
+    return best;
+  }
+  function pickBotMove(){
+    var aiSym=humanSym==="X"?"O":"X",huSym=humanSym;
+    var empty=[];for(var i=0;i<9;i++)if(board[i]==="")empty.push(i);
+    if(!empty.length)return -1;
+    if(diff==="easy")return empty[Math.floor(Math.random()*empty.length)];
+    if(diff==="medium"&&Math.random()<0.45)return empty[Math.floor(Math.random()*empty.length)];
+    if(empty.length===9)return 4;
+    var bestSc=-99,bestMoves=[];
+    for(var j=0;j<empty.length;j++){
+      var idx=empty[j];
+      board[idx]=aiSym;
+      var sc=minimax(board,false,aiSym,huSym,0);
+      board[idx]="";
+      if(sc>bestSc){bestSc=sc;bestMoves=[idx]}
+      else if(sc===bestSc){bestMoves.push(idx)}
+    }
+    return bestMoves[Math.floor(Math.random()*bestMoves.length)];
+  }
+  function isBotTurn(){return pls[1].isBot&&turn!==humanSym}
+  function place(idx,fromBot){
+    if(over||board[idx]!=="")return;
+    if(!fromBot&&isBotTurn())return;
+    board[idx]=turn;
+    sfx("tap");haptic(12);
+    var res=checkWinner(board);
+    if(res){
+      over=true;winLine=res.line;
+      if(res.sym==="D"){
+        score.D++;
+        if(pls[0].ref)save(pls[0].ref,"tictactoe",15);
+        if(pls[1].ref)save(pls[1].ref,"tictactoe",15);
+        toast("🤝 Draw! Well played!");
+      }else{
+        score[res.sym]++;
+        var winnerIdx=pls[1].isBot?(res.sym===humanSym?0:1):(res.sym==="X"?0:1);
+        var wName=pls[winnerIdx].name;
+        if(pls[0].ref)save(pls[0].ref,"tictactoe",winnerIdx===0?50:10);
+        if(pls[1].ref)save(pls[1].ref,"tictactoe",winnerIdx===1?50:10);
+        var msg="🏆 "+wName+" ("+res.sym+") wins!";
+        if(typeof celebrateWin==="function")celebrateWin(msg);else{confetti();toast(msg)}
+      }
+      render();return;
+    }
+    turn=turn==="X"?"O":"X";
+    render();
+    if(!over&&isBotTurn())after(380,function(){
+      var m=pickBotMove();
+      if(m>=0)place(m,true);
+    });
+  }
+  function resetRound(swap){
+    if(swap&&pls[1].isBot)humanSym=humanSym==="X"?"O":"X";
+    board=Array(9).fill("");turn="X";over=false;winLine=null;
+    render();
+    if(isBotTurn())after(420,function(){var m=pickBotMove();if(m>=0)place(m,true)});
+  }
+  function render(){
+    var res=over?checkWinner(board):null;
+    var pX=pls[1].isBot?(humanSym==="X"?pls[0].name:pls[1].name):pls[0].name;
+    var pO=pls[1].isBot?(humanSym==="O"?pls[0].name:pls[1].name):pls[1].name;
+    var statusTxt=over
+      ?(res&&res.sym==="D"?"🤝 Match Draw!":"🏆 "+(res.sym==="X"?pX:pO)+" ("+res.sym+") Wins!")
+      :(turn==="X"?pX:pO)+" ("+turn+")'s turn";
+    var diffHtml=pls[1].isBot?(
+      '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0">'+
+      ["easy","medium","hard"].map(function(d){
+        var lbl=d==="easy"?"Easy":d==="medium"?"Medium":"Hard (AI)";
+        return '<button type="button" class="'+(diff===d?"gold":"g")+'" data-ttd="'+d+'" style="min-height:36px;padding:6px 12px;font-size:.78rem">'+lbl+'</button>';
+      }).join("")+
+      '<button type="button" class="g" id="ttSwap" style="min-height:36px;padding:6px 12px;font-size:.78rem">⇄ Play as '+(humanSym==="X"?"O":"X")+'</button>'+
+      '</div>'
+    ):"";
+    var cells="";
+    for(var i=0;i<9;i++){
+      var v=board[i],isW=winLine&&winLine.indexOf(i)!==-1;
+      var col=v==="X"?"#f5c542":v==="O"?"#5fe3b3":"#fff";
+      var bg=isW?"rgba(245,197,66,.22)":"rgba(15,28,19,.78)";
+      var bdr=isW?"2px solid #f5c542":"1px solid rgba(245,197,66,.32)";
+      cells+='<button type="button" data-tti="'+i+'" aria-label="Cell '+(i+1)+(v?", "+v:", empty")+'" style="aspect-ratio:1;min-height:78px;border-radius:14px;border:'+bdr+';background:'+bg+';color:'+col+';font-size:2.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:'+(over||v?"default":"pointer")+';box-shadow:inset 0 2px 8px rgba(0,0,0,.35)">'+esc(v)+'</button>';
+    }
+    $("stage").innerHTML=
+      '<div class="pm-bar"><span>❌ '+esc(pX)+': '+score.X+'</span><span>🤝 '+score.D+'</span><span>⭕ '+esc(pO)+': '+score.O+'</span></div>'+
+      diffHtml+
+      '<p class="c" style="margin:6px 0;font-weight:700;color:var(--acc)">'+esc(statusTxt)+'</p>'+
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto">'+cells+'</div>'+
+      '<div style="display:flex;gap:8px;max-width:300px;margin:12px auto 0">'+
+        '<button type="button" class="gold" id="ttAgain" style="flex:1">'+(over?"Play again":"Restart")+'</button>'+
+        '<button type="button" class="g" id="ttBack" style="flex:1">Back to games</button>'+
+      '</div>';
+    $("stage").querySelectorAll("[data-tti]").forEach(function(b){
+      b.onclick=function(){place(+b.dataset.tti,false)};
+    });
+    $("stage").querySelectorAll("[data-ttd]").forEach(function(b){
+      b.onclick=function(){diff=b.dataset.ttd;resetRound(false)};
+    });
+    if($("ttSwap"))$("ttSwap").onclick=function(){resetRound(true)};
+    if($("ttAgain"))$("ttAgain").onclick=function(){resetRound(false)};
+    if($("ttBack"))$("ttBack").onclick=function(){stopAll();show("hub")};
+  }
+  render();
+}
+
+/* Road Fighter (Classic Top-Down Highway Arcade) */
+function roadFighterGame(){
+  stopAll();show("play");
+  $("who").textContent="🏎️ Road Fighter · రోడ్ ఫైటర్";
+  var target=R?me:(local&&local[0]);
+
+  var STAGES=[
+    {name:"Stage 1 · Morning Highway",goal:1000,bg:"#1d3320",road:"#2c3138",edge:"#d97736",trafficRate:0.022,maxSpd:7.4},
+    {name:"Stage 2 · Sunset Expressway",goal:1400,bg:"#33211a",road:"#282b33",edge:"#e0a030",trafficRate:0.029,maxSpd:8.4},
+    {name:"Stage 3 · Night Village GP",goal:1800,bg:"#0c141d",road:"#1c2028",edge:"#5fe3b3",trafficRate:0.036,maxSpd:9.3}
+  ];
+
+  $("stage").innerHTML=
+    '<div class="pm-bar" style="font-size:.82rem;gap:6px;flex-wrap:wrap">'+
+      '<span id="rfStg">Stage 1/3</span>'+
+      '<span id="rfSpd">0 km/h</span>'+
+      '<span id="rfDist">0 / 1000m</span>'+
+      '<span id="rfScr">Score: 0</span>'+
+    '</div>'+
+    '<div style="max-width:380px;margin:4px auto 6px;display:flex;align-items:center;gap:8px;font-size:.78rem">'+
+      '<span style="font-weight:700;color:#f5c542">⛽ FUEL</span>'+
+      '<div style="flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden"><div id="rfFuelBar" style="width:100%;height:100%;background:#5fe3b3;transition:width .1s"></div></div>'+
+      '<span id="rfFuelTxt">100%</span>'+
+    '</div>'+
+    '<canvas id="rfCv" width="360" height="460" aria-label="Road Fighter highway canvas" style="width:100%;max-width:380px;height:auto;display:block;margin:0 auto;border-radius:14px;border:2px solid rgba(245,197,66,.35);background:#1b241d;touch-action:none"></canvas>'+
+    '<div id="rfTouch" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;max-width:380px;margin:8px auto 0">'+
+      '<button type="button" class="g" id="rfL" style="min-height:52px;font-size:1.15rem;user-select:none">◀</button>'+
+      '<button type="button" class="g" id="rfD" style="min-height:52px;font-size:1rem;user-select:none">▼ Brake</button>'+
+      '<button type="button" class="gold" id="rfU" style="min-height:52px;font-size:1rem;user-select:none">▲ Gas</button>'+
+      '<button type="button" class="g" id="rfR" style="min-height:52px;font-size:1.15rem;user-select:none">▶</button>'+
+    '</div>'+
+    '<div id="rfEnd" class="hide" style="max-width:380px;margin:10px auto 0;text-align:center"></div>';
+
+  var cv=$("rfCv"),ctx=cv.getContext("2d");
+  var W=cv.width,H=cv.height,ROAD_X=64,ROAD_W=W-128,CAR_W=28,CAR_H=46;
+  var stgIdx=0,dist=0,score=0,fuel=100,spd=3.4,px=W/2,py=H-74,invuln=0,spin=0,alive=true,saved=false;
+  var stripeY=0,cars=[],pickups=[],oils=[],keys={L:false,R:false,U:false,D:false};
+  var last=performance.now(),rafId=0;
+
+  function bindHold(el,k){
+    if(!el)return;
+    var on=function(e){e.preventDefault();keys[k]=true};
+    var off=function(){keys[k]=false};
+    el.addEventListener("pointerdown",on);
+    el.addEventListener("pointerup",off);
+    el.addEventListener("pointercancel",off);
+    el.addEventListener("pointerleave",off);
+  }
+  bindHold($("rfL"),"L");bindHold($("rfR"),"R");bindHold($("rfU"),"U");bindHold($("rfD"),"D");
+
+  function onKey(e,val){
+    var k=e.key;
+    if(k==="ArrowLeft"||k==="a"||k==="A"){keys.L=val;if(val)e.preventDefault()}
+    else if(k==="ArrowRight"||k==="d"||k==="D"){keys.R=val;if(val)e.preventDefault()}
+    else if(k==="ArrowUp"||k==="w"||k==="W"){keys.U=val;if(val)e.preventDefault()}
+    else if(k==="ArrowDown"||k==="s"||k==="S"){keys.D=val;if(val)e.preventDefault()}
+  }
+  var kd=function(e){onKey(e,true)},ku=function(e){onKey(e,false)};
+  window.addEventListener("keydown",kd);window.addEventListener("keyup",ku);
+  cleanups.push(function(){
+    alive=false;cancelAnimationFrame(rafId);
+    window.removeEventListener("keydown",kd);window.removeEventListener("keyup",ku);
+    keys.L=keys.R=keys.U=keys.D=false;
+  });
+
+  function spawnLaneX(){return ROAD_X+24+Math.random()*(ROAD_W-48)}
+  function drawCar(x,y,col,accent,isPlayer){
+    ctx.save();ctx.translate(x,y);
+    if(isPlayer&&spin>0)ctx.rotate(Math.sin(spin*18)*0.35);
+    ctx.fillStyle="rgba(0,0,0,0.35)";ctx.fillRect(-13,-20,28,46);
+    ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-14,-23,28,46,6);ctx.fill();
+    ctx.fillStyle="#18222d";ctx.fillRect(-10,-12,20,11);ctx.fillRect(-9,8,18,7);
+    ctx.fillStyle=accent;ctx.fillRect(-3,-22,6,44);
+    ctx.fillStyle="#111";ctx.fillRect(-16,-16,3,9);ctx.fillRect(13,-16,3,9);ctx.fillRect(-16,9,3,9);ctx.fillRect(13,9,3,9);
+    if(isPlayer){ctx.fillStyle="#fff6a8";ctx.fillRect(-11,-24,5,3);ctx.fillRect(6,-24,5,3)}
+    ctx.restore();
+  }
+
+  function finishRun(wonAll){
+    alive=false;cancelAnimationFrame(rafId);
+    if(!saved&&target){
+      saved=true;
+      var lbPts=Math.max(10,Math.round(score/25));
+      save(target,"roadfighter",lbPts);
+    }
+    var msg=wonAll?"🏆 Road Fighter Champion! All 3 Stages Cleared!":"⛽ Out of Fuel! Great Run!";
+    if(wonAll&&typeof celebrateWin==="function")celebrateWin(msg);else toast(msg);
+    var end=$("rfEnd");
+    if(end){
+      end.classList.remove("hide");
+      end.innerHTML='<p class="big" style="color:var(--acc);margin:4px 0">'+esc(msg)+'</p>'+
+        '<p class="s" style="margin:0 0 8px">Final Score: <b>'+Math.round(score)+'</b></p>'+
+        '<div style="display:flex;gap:8px"><button type="button" class="gold" id="rfAgain" style="flex:1">Play again</button><button type="button" class="g" id="rfBack" style="flex:1">Back to games</button></div>';
+      $("rfAgain").onclick=roadFighterGame;
+      $("rfBack").onclick=function(){stopAll();show("hub")};
+    }
+  }
+
+  function loop(now){
+    if(!alive)return;
+    var dt=Math.min(2.2,Math.max(0.25,(now-last)/16.67));last=now;
+    var st=STAGES[stgIdx];
+
+    if(keys.U)spd=Math.min(st.maxSpd,spd+0.13*dt);
+    else if(keys.D)spd=Math.max(2.0,spd-0.18*dt);
+    else spd+=(4.2-spd)*0.03*dt;
+
+    var steer=(keys.R?1:0)-(keys.L?1:0);
+    px+=steer*3.6*dt;
+    if(px<ROAD_X+18){px=ROAD_X+18;spd=Math.max(2.2,spd-0.08*dt)}
+    if(px>ROAD_X+ROAD_W-18){px=ROAD_X+ROAD_W-18;spd=Math.max(2.2,spd-0.08*dt)}
+
+    if(invuln>0)invuln=Math.max(0,invuln-dt*0.016);
+    if(spin>0)spin=Math.max(0,spin-dt*0.016);
+
+    dist+=spd*0.65*dt;
+    score+=spd*0.9*dt;
+    fuel-=((0.038+spd*0.004)*dt);
+    stripeY=(stripeY+spd*3.2*dt)%48;
+
+    if(Math.random()<st.trafficRate*dt&&cars.length<6){
+      var laneX=spawnLaneX();
+      var tooClose=cars.some(function(c){return c.y<80&&Math.abs(c.x-laneX)<36});
+      if(!tooClose){
+        var kind=Math.random()<0.35?"fast":"slow";
+        cars.push({x:laneX,y:-40,vy:kind==="fast"?2.6:1.7,kind:kind,drift:(Math.random()-.5)*(kind==="fast"?0.9:0.2)});
+      }
+    }
+    if(Math.random()<0.0085*dt&&pickups.length<2){
+      pickups.push({x:spawnLaneX(),y:-30});
+    }
+    if(Math.random()<0.006*dt&&oils.length<2){
+      oils.push({x:spawnLaneX(),y:-30});
+    }
+
+    for(var i=cars.length-1;i>=0;i--){
+      var c=cars[i];
+      c.y+=(spd*3.0-c.vy)*dt;
+      c.x+=c.drift*dt;
+      if(c.x<ROAD_X+18||c.x>ROAD_X+ROAD_W-18)c.drift*=-1;
+      if(invuln<=0&&Math.abs(c.x-px)<24&&Math.abs(c.y-py)<40){
+        invuln=1.1;spin=0.6;spd=2.2;fuel=Math.max(0,fuel-14);
+        sfx("hit");haptic(28);toast("💥 Crash! -14% Fuel");
+      }
+      if(c.y>H+60)cars.splice(i,1);
+    }
+    for(var j=pickups.length-1;j>=0;j--){
+      var pk=pickups[j];
+      pk.y+=spd*2.9*dt;
+      if(Math.abs(pk.x-px)<26&&Math.abs(pk.y-py)<34){
+        fuel=Math.min(100,fuel+28);score+=150;
+        sfx("power");haptic(15);toast("⛽ +28% Fuel!");
+        pickups.splice(j,1);continue;
+      }
+      if(pk.y>H+40)pickups.splice(j,1);
+    }
+    for(var k=oils.length-1;k>=0;k--){
+      var o=oils[k];
+      o.y+=spd*3.0*dt;
+      if(spin<=0&&Math.abs(o.x-px)<22&&Math.abs(o.y-py)<24){
+        spin=0.45;px+=(Math.random()>.5?18:-18);
+        sfx("tap");toast("🛢️ Oil slick!");
+      }
+      if(o.y>H+40)oils.splice(k,1);
+    }
+
+    // Draw background & road
+    ctx.fillStyle=st.bg;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=st.road;ctx.fillRect(ROAD_X,0,ROAD_W,H);
+    ctx.fillStyle=st.edge;ctx.fillRect(ROAD_X-5,0,5,H);ctx.fillRect(ROAD_X+ROAD_W,0,5,H);
+
+    // Roadside trees/poles
+    ctx.fillStyle="rgba(130,210,110,0.45)";
+    for(var ty=-48+stripeY;ty<H+48;ty+=96){
+      ctx.beginPath();ctx.arc(28,ty,14,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(W-28,ty+48,14,0,Math.PI*2);ctx.fill();
+    }
+
+    // Lane dividers
+    ctx.fillStyle="rgba(255,255,255,0.55)";
+    var l1=ROAD_X+ROAD_W/3,l2=ROAD_X+ROAD_W*2/3;
+    for(var sy=-48+stripeY;sy<H+48;sy+=48){
+      ctx.fillRect(l1-2,sy,4,24);ctx.fillRect(l2-2,sy,4,24);
+    }
+
+    // Oils
+    oils.forEach(function(o){
+      ctx.fillStyle="#0a0c10";ctx.beginPath();ctx.ellipse(o.x,o.y,15,10,0,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="rgba(140,180,255,0.35)";ctx.stroke();
+    });
+
+    // Fuel pickups
+    pickups.forEach(function(pk){
+      ctx.fillStyle="#18b86a";ctx.beginPath();ctx.roundRect(pk.x-12,pk.y-14,24,28,5);ctx.fill();
+      ctx.strokeStyle="#f5c542";ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="bold 12px sans-serif";ctx.textAlign="center";ctx.fillText("FUEL",pk.x,pk.y+4);
+    });
+
+    // Traffic cars
+    cars.forEach(function(c){
+      drawCar(c.x,c.y,c.kind==="fast"?"#3b82f6":"#eab308","#fff",false);
+    });
+
+    // Player car
+    if(invuln<=0||Math.floor(invuln*16)%2===0){
+      drawCar(px,py,"#dc2626","#f5c542",true);
+    }
+
+    // HUD updates
+    if($("rfStg"))$("rfStg").textContent="Stage "+(stgIdx+1)+"/3";
+    if($("rfSpd"))$("rfSpd").textContent=Math.round(spd*24)+" km/h";
+    if($("rfDist"))$("rfDist").textContent=Math.min(st.goal,Math.round(dist))+" / "+st.goal+"m";
+    if($("rfScr"))$("rfScr").textContent="Score: "+Math.round(score);
+    var fPct=Math.max(0,Math.round(fuel));
+    if($("rfFuelBar")){
+      $("rfFuelBar").style.width=fPct+"%";
+      $("rfFuelBar").style.background=fPct>45?"#5fe3b3":fPct>20?"#f5c542":"#ef4444";
+    }
+    if($("rfFuelTxt"))$("rfFuelTxt").textContent=fPct+"%";
+
+    if(fuel<=0){finishRun(false);return}
+    if(dist>=st.goal){
+      score+=500;
+      if(stgIdx<STAGES.length-1){
+        stgIdx++;dist=0;fuel=Math.min(100,fuel+45);cars=[];pickups=[];oils=[];
+        sfx("home");toast("🏁 "+STAGES[stgIdx].name+"!");
+      }else{
+        sfx("home");finishRun(true);return;
+      }
+    }
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
 }
 
 var GAMES={trivia:trivia,dahan:dahan,deer:deer,cocobowl:cocoBowlGame,brainvita:goli,memory:memoryGame,ramasita:memoryGame};

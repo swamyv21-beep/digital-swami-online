@@ -1,4 +1,4 @@
-const CACHE = 'ds-palletooru-v5';
+const CACHE = 'ds-palletooru-v6';
 const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/ds3d.js', '/three.r169.min.js'];
 const FETCH_TIMEOUT_MS = 4000;
 

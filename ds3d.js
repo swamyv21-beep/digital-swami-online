@@ -827,6 +827,7 @@
       shologuti: { cam: [0, 5.8, 4.6], fov: 38 },
       vaikuntapali: { cam: [0, 6.2, 4.8], fov: 38 },
       sos: { cam: [0, 5.8, 4.4], fov: 38 },
+      tictactoe: { cam: [0, 5.2, 4.0], fov: 38 },
       rummy: { cam: [0, 4.2, 5.2], fov: 40 },
       memory: { cam: [0, 5.4, 4.6], fov: 38 },
       ramasita: { cam: [0, 3.8, 4.4], fov: 40 },
@@ -847,8 +848,8 @@
     const felt = new THREE.MeshStandardMaterial({ map: makeFeltTex(THREE), roughness: 0.92 });
     const animObjs = [];
 
-    if (kind === 'ashta' || kind === 'panchabhuta' || kind === 'vaikuntapali' || kind === 'sos' || kind === 'shologuti') {
-      const N = kind === 'panchabhuta' ? 7 : (kind === 'ashta' ? 5 : 5);
+    if (kind === 'ashta' || kind === 'panchabhuta' || kind === 'vaikuntapali' || kind === 'sos' || kind === 'shologuti' || kind === 'tictactoe') {
+      const N = kind === 'panchabhuta' ? 7 : (kind === 'tictactoe' ? 3 : 5);
       const bSize = 4.6;
       const slab = new THREE.Mesh(new THREE.BoxGeometry(bSize, 0.26, bSize), kind === 'ashta' || kind === 'vaikuntapali' ? stone : wood);
       slab.position.y = -0.14; slab.receiveShadow = true; slab.castShadow = true; grp.add(slab);
