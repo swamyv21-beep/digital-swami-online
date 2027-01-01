@@ -387,10 +387,14 @@ const SKY_ORDER = ['morning', 'noon', 'sunset', 'night'];
 /* ============================================================
    2. PROCEDURAL AUDIO SYNTHESIZER (Zero external audio files)
    ============================================================ */
+function haptic(ms = 14) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} }
+
 class SoundFX {
   constructor() {
     this.ctx = null; this.master = null; this.engOsc = null; this.engSub = null;
-    this.engGain = null; this.engFilt = null; this.skidGain = null; this.muted = false;
+    this.engGain = null; this.engFilt = null; this.skidGain = null;
+    this.muted = false;
+    try { this.muted = localStorage.getItem('vu-mute') === '1'; } catch {}
   }
   unlock() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{}); return; }
@@ -426,6 +430,7 @@ class SoundFX {
   }
   setMuted(m) {
     this.muted = m;
+    try { localStorage.setItem('vu-mute', m ? '1' : '0'); } catch {}
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.42, this.ctx.currentTime, 0.04);
   }
   updateEngine(speedRatio, active, skidding) {
@@ -439,6 +444,7 @@ class SoundFX {
     this.skidGain.gain.setTargetAtTime(active && skidding ? 0.14 : 0, t, 0.05);
   }
   horn() {
+    haptic(18);
     if (this.muted || !this.ctx) return;
     const t = this.ctx.currentTime;
     [392, 494].forEach(fr => {
@@ -453,7 +459,19 @@ class SoundFX {
       o.start(t); o.stop(t + 0.36);
     });
   }
+  boost() {
+    haptic(20);
+    if (this.muted || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.28);
+    const fl = this.ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 1600;
+    g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.18, t + 0.04); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(fl); fl.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + 0.32);
+  }
   crash(intensity = 1) {
+    haptic(Math.min(60, Math.round(20 + intensity * 30)));
     if (this.muted || !this.ctx) return;
     const t = this.ctx.currentTime;
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -481,10 +499,10 @@ class SoundFX {
       o.connect(g); g.connect(this.master); o.start(t + i * gap); o.stop(t + i * gap + 0.58);
     });
   }
-  coin() { this.bell([880, 1318.5], 0.045); }
-  checkpoint() { this.bell([523.3, 659.3, 784], 0.055); }
-  victory() { this.bell([523.3, 659.3, 784, 1046.5, 1318.5], 0.09); }
-  fail() { this.bell([329.6, 261.6, 196], 0.14); }
+  coin() { haptic(14); this.bell([880, 1318.5], 0.045); }
+  checkpoint() { haptic(22); this.bell([523.3, 659.3, 784], 0.055); }
+  victory() { haptic([30, 40, 60]); this.bell([523.3, 659.3, 784, 1046.5, 1318.5], 0.09); }
+  fail() { haptic([40, 30, 40]); this.bell([329.6, 261.6, 196], 0.14); }
 }
 const sfx = new SoundFX();
 
@@ -1302,6 +1320,8 @@ btnTouch.onclick = () => {
   btnTouch.setAttribute('aria-pressed', String(shown));
 };
 document.getElementById('btnDay').onclick = () => { sfx.unlock(); applySky(SKY_ORDER[(SKY_ORDER.indexOf(currentSky) + 1) % SKY_ORDER.length]); };
+btnSound.textContent = sfx.muted ? '🔇' : '🔊';
+btnSound.setAttribute('aria-pressed', String(sfx.muted));
 btnSound.onclick = () => {
   sfx.unlock(); sfx.setMuted(!sfx.muted);
   btnSound.textContent = sfx.muted ? '🔇' : '🔊';
@@ -1567,6 +1587,7 @@ function stepPhysics(dt) {
       cp.mat.color.setHex(0xf6c453); cp.mat.emissiveIntensity = 0.2; cp.strip.visible = false;
       sfx.checkpoint();
       if (cp.isFinish) { endGame(true, `Finished ${activeCfg.name} with ${Math.round(hp)}% hull!`); return; }
+      sfx.boost();
       timeLeft += 4.5;
       showBanner(`✅ Checkpoint ${cpHit}/${activeCfg.checkpoints}  +4.5s`, 1100);
     }
