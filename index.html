@@ -2032,7 +2032,7 @@ document.querySelectorAll(".game").forEach(function(b){b.onclick=function(){
         });
       }
       $("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(msg)+'</p><p class="big" style="color:var(--acc)">Winning score: '+score+'</p><button class="gold full" id="memBack">Back to games</button></div>';
-      $('memBack').onclick=function(){show("hub")};
+      $('memBack').onclick=function(){stopAll();show("hub")};
     },mp,false);
     mountGame3D("memory");
     return;
@@ -3811,7 +3811,7 @@ function rummyGame(){
     $("stage").innerHTML='<div class="c"><p class="big">🏆 '+esc(pls[winnerIdx].name)+' wins Telangana Rummy!</p><p class="s">'+(anyDrop?'Last active player standing after drop.':'Valid Pure Sequence + Melds declared!')+'</p><h3>Friendly Points</h3>'+
       rows.map(function(r){return'<div class="lb"><span>'+esc(r.name)+(r.win?' 👑 Winner':r.dropped?' (Dropped)':'')+'</span><b>'+(r.win?'+'+winScore+' pts':r.pts+' deadwood')+'</b></div>'}).join('')+
       '<button class="gold full" id="rmAgain" style="margin-top:10px">Play again</button><button class="g full" id="rmBack">Back to games</button></div>';
-    $("rmAgain").onclick=rummyGame;$("rmBack").onclick=function(){show("hub")};
+    $("rmAgain").onclick=rummyGame;$("rmBack").onclick=function(){stopAll();show("hub")};
   }
   function botTurn(){
     if(over||dropped[turn])return;
@@ -3966,7 +3966,7 @@ function vamanaGame(){
   if(!pls.length)pls.push({name:"Player 1",isBot:false,ref:null});
   if(pls.length<2)pls.push({name:"Village Bot",isBot:true,ref:null});
 
-  var pits=[],store=[0,0],turn=0,lastPit=-1,over=false,msg=pls[0].name+" begins! Tap a pit on your bottom row.";
+  var pits=[],store=[0,0],turn=0,lastPit=-1,over=false,busy=false,msg=pls[0].name+" begins! Tap a pit on your bottom row.";
   for(var i=0;i<14;i++)pits.push(5);
 
   function sideSum(p){var s=0,a=p*7;for(var k=0;k<7;k++)s+=pits[a+k];return s}
@@ -3995,7 +3995,7 @@ function vamanaGame(){
     if(sideSum(0)===0||sideSum(1)===0||(sideSum(0)+sideSum(1)<=1)){
       store[0]+=sideSum(0);store[1]+=sideSum(1);
       for(var k=0;k<14;k++)pits[k]=0;
-      over=true;
+      over=true;busy=false;
       var w=store[0]>store[1]?0:(store[1]>store[0]?1:-1);
       sfx("win");if(w>=0)confetti();
       if(pls[0].ref)save(pls[0].ref,"vamana",w===0?50:Math.min(40,store[0]));
@@ -4006,22 +4006,63 @@ function vamanaGame(){
     return false;
   }
   function playPit(idx){
-    if(over||pits[idx]<=0)return;
+    if(over||busy||pits[idx]<=0)return;
     var p=turn;if((p===0&&idx>6)||(p===1&&idx<7))return;
-    var res=simSow(pits,store,p,idx);
-    pits=res.pits;store=res.store;lastPit=res.last;
-    sfx(res.gained>0?"cap":"seed");haptic(res.gained>0?22:10);
-    msg=pls[p].name+" sowed pit "+((idx%7)+1)+(res.gained?" and captured "+res.gained+" shells! 🐚":".");
-    turn=1-p;
-    if(!checkOver()&&pls[turn].isBot){
-      render();
-      after(850,botMove);
-      return;
-    }
+    busy=true;
+    var hand=pits[idx],cur=idx,ops=0,seen=new Set(),startStore=store[p];
+    pits[idx]=0;lastPit=idx;
+    msg=pls[p].name+" picked up "+hand+" shells from pit "+((idx%7)+1)+"…";
+    sfx("seed");haptic(10);
     render();
+    var stepMs=prefersReducedMotion()?30:135;
+    function step(){
+      if(over)return;
+      if(hand<=0||++ops>=500){
+        if(hand>0)store[p]+=hand;
+        var gained=store[p]-startStore;
+        msg=pls[p].name+" sowed pit "+((idx%7)+1)+(gained?" and captured "+gained+" shells! 🐚":".");
+        turn=1-p;busy=false;
+        if(!checkOver()&&pls[turn].isBot){render();after(750,botMove);return}
+        render();return;
+      }
+      cur=(cur+1)%14;
+      pits[cur]++;
+      hand--;
+      lastPit=cur;
+      if(pits[cur]===4){
+        var own=cur<7?0:1;store[own]+=4;pits[cur]=0;
+        sfx("cap");haptic(18);
+        msg="🐚 Pasu (4)! +4 shells to "+pls[own].name+"!";
+      }else{
+        sfx("seed");
+        msg=pls[p].name+" sowing… ("+hand+" in hand)";
+      }
+      if(hand===0){
+        if(pits[cur]>1){
+          var stateKey=cur+"|"+pits.join(",");
+          if(!seen.has(stateKey)){
+            seen.add(stateKey);
+            render();
+            after(stepMs+90,function(){
+              hand=pits[cur];pits[cur]=0;
+              msg=pls[p].name+" scooped "+hand+" shells & continues!";
+              sfx("tap");render();
+              after(stepMs,step);
+            });
+            return;
+          }
+        }else if(pits[cur]===1){
+          var nxt=(cur+1)%14,cap=pits[nxt];
+          if(cap>0){store[p]+=cap;pits[nxt]=0;sfx("cap");haptic(22)}
+        }
+      }
+      render();
+      after(stepMs,step);
+    }
+    after(stepMs,step);
   }
   function botMove(){
-    if(over||!pls[turn].isBot)return;
+    if(over||busy||!pls[turn].isBot)return;
     var bestIdx=-1,bestGain=-1;
     for(var idx=7;idx<14;idx++){
       if(pits[idx]<=0)continue;
@@ -4038,16 +4079,16 @@ function vamanaGame(){
   }
   function render(){
     var topRow="",botRow="";
-    for(var t=13;t>=7;t--)topRow+=pitHTML(t,!over&&turn===1&&!pls[1].isBot&&pits[t]>0);
-    for(var b=0;b<7;b++)botRow+=pitHTML(b,!over&&turn===0&&!pls[0].isBot&&pits[b]>0);
+    for(var t=13;t>=7;t--)topRow+=pitHTML(t,!over&&!busy&&turn===1&&!pls[1].isBot&&pits[t]>0);
+    for(var b=0;b<7;b++)botRow+=pitHTML(b,!over&&!busy&&turn===0&&!pls[0].isBot&&pits[b]>0);
     $("stage").innerHTML=
       '<div class="vg-store"><span>👤 '+esc(pls[0].name)+': <b>'+store[0]+'</b> 🐚</span><span>'+(pls[1].isBot?'🤖 ':'👤 ')+esc(pls[1].name)+': <b>'+store[1]+'</b> 🐚</span></div>'+
       '<p class="c s" style="margin:4px 0">'+esc(msg)+'</p>'+
       '<div class="vg-board"><div class="vg-row">'+topRow+'</div><div class="vg-row">'+botRow+'</div></div>'+
-      (over?'<button type="button" class="gold full" id="vgAgain">Play again</button><button type="button" class="g full" id="vgBack">Back to games</button>':'<p class="s c">'+(pls[turn].isBot?'🤖 Bot is thinking…':'▶ '+esc(pls[turn].name)+'’s turn ('+(turn===0?'bottom row':'top row')+')')+'</p>');
+      (over?'<button type="button" class="gold full" id="vgAgain">Play again</button><button type="button" class="g full" id="vgBack">Back to games</button>':'<p class="s c">'+(busy?'🐚 Sowing shells…':(pls[turn].isBot?'🤖 Bot is thinking…':'▶ '+esc(pls[turn].name)+'’s turn ('+(turn===0?'bottom row':'top row')+')'))+'</p>');
     $("stage").querySelectorAll("[data-vp]").forEach(function(btn){btn.onclick=function(){playPit(+btn.dataset.vp)}});
     if($("vgAgain"))$("vgAgain").onclick=vamanaGame;
-    if($("vgBack"))$("vgBack").onclick=function(){show("hub")};
+    if($("vgBack"))$("vgBack").onclick=function(){stopAll();show("hub")};
   }
   render();
   if(pls[turn].isBot)after(850,botMove);
@@ -4201,7 +4242,7 @@ function puliMekaGame(){
       g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tapNode(idx)}};
     });
     if($("pmAgain"))$("pmAgain").onclick=puliMekaGame;
-    if($("pmBack"))$("pmBack").onclick=function(){show("hub")};
+    if($("pmBack"))$("pmBack").onclick=function(){stopAll();show("hub")};
   }
   render();
 }
@@ -4325,7 +4366,7 @@ function vaikuntapaliGame(){
       '<div class="vk-ctrl"><div class="vk-dice" role="img" aria-live="polite" aria-label="Dice">'+lastDice+'</div><button type="button" class="gold" id="vkRoll" '+(busy||pls[turn].isBot?'disabled':'')+'>'+(pls[turn].isBot?'🤖 Bot rolling…':'🎲 Roll Dice ('+esc(pls[turn].name)+')')+'</button></div>');
     if($("vkRoll"))$("vkRoll").onclick=roll;
     if($("vkAgain"))$("vkAgain").onclick=vaikuntapaliGame;
-    if($("vkBack"))$("vkBack").onclick=function(){show("hub")};
+    if($("vkBack"))$("vkBack").onclick=function(){stopAll();show("hub")};
   }
   render();
   if(pls[turn].isBot)after(700,roll);
@@ -4389,7 +4430,7 @@ function boatRaceGame(){
   rafId=requestAnimationFrame(step);
   cleanups.push(function(){alive=false;cancelAnimationFrame(rafId)});
   $("brAgain").onclick=boatRaceGame;
-  $("brBack").onclick=function(){show("hub")};
+  $("brBack").onclick=function(){stopAll();show("hub")};
 }
 
 /* Sholo Guti (16 Beads - 37-node Village Strategy) */
@@ -4500,7 +4541,7 @@ function sholoGutiGame(){
       el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tapSG(idx)}};
     });
     if($("sgAgain"))$("sgAgain").onclick=sholoGutiGame;
-    if($("sgBack"))$("sgBack").onclick=function(){show("hub")};
+    if($("sgBack"))$("sgBack").onclick=function(){stopAll();show("hub")};
   }
   render();
 }
@@ -4883,7 +4924,7 @@ function chessGame(){
       b.onclick=function(){var rc=b.dataset.ch.split(",");tapSq(+rc[0],+rc[1])};
     });
     if($("chAgain"))$("chAgain").onclick=chessGame;
-    if($("chBack"))$("chBack").onclick=function(){show("hub")};
+    if($("chBack"))$("chBack").onclick=function(){stopAll();show("hub")};
   }
   render();
 }

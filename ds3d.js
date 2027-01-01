@@ -724,7 +724,8 @@
 
   // 5. VAMANA GUNTALU — true 14-pit (0..6 bottom, 7..13 top) + 2 end stores with pooled seeds
   function mountVamana(THREE, canvas, getState, onPit) {
-    const core = createCore(THREE, canvas, { camPos: [0, 5.4, 4.7], lookAt: [0, 0, 0], fov: 38, shadowSpan: 5.5 });
+    const narrow = (canvas.clientWidth || 360) < 460;
+    const core = createCore(THREE, canvas, { camPos: narrow ? [0, 6.6, 5.8] : [0, 5.8, 5.0], lookAt: [0, 0, 0], fov: narrow ? 44 : 40, shadowSpan: 5.5 });
     if (!core) return null;
     const { scene, camera } = core;
     const grp = new THREE.Group();
