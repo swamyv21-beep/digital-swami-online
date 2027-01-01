@@ -975,22 +975,199 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   color:var(--gold);background:rgba(10,18,14,.72);border:1px solid var(--line);
 }
 @media(max-width:520px){.ds3d-slot{aspect-ratio:16/10;max-height:210px}.ds3d-slot.tall{aspect-ratio:5/4;max-height:260px}}
+
+/* === SwamiVerse Light-First UI Theme === */
+:root[data-theme="day"]{
+  --bg:#edf5f1;
+  --bg-soft:#e1eee7;
+  --card:#ffffff;
+  --card-2:#f4faf7;
+  --text:#132a21;
+  --mute:#4d6b5e;
+  --acc:#0c8a57;
+  --acc-2:#076941;
+  --gold:#f5a623;
+  --gold-deep:#c47d0a;
+  --line:#cde0d6;
+  --ok:#16a34a;
+  --bad:#dc2626;
+}
+:root[data-theme="day"] body{
+  background:radial-gradient(ellipse 100% 50% at 50% 0%,#e2f2ea 0%,#eff6f3 55%,#f6faf8 100%);
+  color:var(--text);
+}
+:root[data-theme="day"] .topbar{
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  justify-content:center;flex-direction:column;gap:8px;padding:6px 4px 4px;margin-bottom:8px;
+}
+:root[data-theme="day"] .topbar-brand{font-size:1.38rem;font-weight:800;color:#112920;letter-spacing:-.01em}
+:root[data-theme="day"] .topbar-actions{justify-content:center;gap:7px}
+:root[data-theme="day"] .card,
+:root[data-theme="day"] .home-modes{
+  background:#ffffff;
+  border:1px solid #d7e6de;
+  border-radius:22px;
+  box-shadow:0 10px 28px rgba(15,45,35,.08);
+}
+:root[data-theme="day"] h2,:root[data-theme="day"] h3{color:#132a21}
+:root[data-theme="day"] input,:root[data-theme="day"] select{
+  background:#ffffff;border:1.5px solid #d5e2dc;border-radius:14px;color:#132a21;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.03);
+}
+:root[data-theme="day"] .game{
+  background:#ffffff;border:1px solid #d7e6de;border-left:4px solid var(--acc);
+  box-shadow:0 3px 10px rgba(15,45,35,.06);color:#132a21;
+}
+:root[data-theme="day"] .game[data-cat~="solo"]{border-left-color:#f5a623}
+:root[data-theme="day"] .game[data-cat~="party"]{border-left-color:#0c8a57}
+:root[data-theme="day"] .game[data-cat~="board"]{border-left-color:#0277bd}
+:root[data-theme="day"] .game span.i{
+  background:#eef7f2;border-color:#cbe3d6;box-shadow:none;
+}
+:root[data-theme="day"] .gbadge{background:#e9f6ef;color:#087247;border-color:#bce3cd}
+:root[data-theme="day"] .fchip{background:#ffffff;color:#476356;border-color:#cfe0d7}
+:root[data-theme="day"] .fchip.on{background:#0c8a57;color:#ffffff;border-color:#0c8a57}
+
+/* SwamiVerse Home Card Elements */
+.sv-pill-btn{
+  min-height:38px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;border:1px solid #d5e3dc;
+  background:#ffffff;color:#163026;box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.sv-audio-on{background:linear-gradient(135deg,#0284c7,#0369a1)!important;color:#fff!important;border-color:#0369a1!important}
+.sv-pts-pill{background:linear-gradient(135deg,#fbbf24,#f59e0b)!important;color:#1f1605!important;border-color:#d97706!important}
+.sv-banner-mint{
+  padding:11px 13px;border-radius:14px;margin-bottom:10px;
+  background:#eafaf0;border:1.5px dashed #22c55e;color:#14532d;
+}
+.sv-banner-mint .sv-live{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:999px;
+  background:#dcfce7;border:1px solid #86efac;font-size:.76rem;font-weight:700;color:#15803d;
+}
+.sv-banner-blue{
+  padding:11px 13px;border-radius:14px;margin-bottom:12px;
+  background:#eff6ff;border:1.5px dashed #3b82f6;color:#1e3a8a;
+}
+.sv-btn-gold{
+  width:100%;min-height:48px;border-radius:14px;font-size:.98rem;font-weight:700;
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1404;
+  box-shadow:0 4px 12px rgba(245,158,11,.28);border:0;margin-bottom:9px;
+}
+.sv-btn-green{
+  min-height:44px;padding:9px 16px;border-radius:12px;font-size:.9rem;font-weight:700;
+  background:linear-gradient(135deg,#0d945f,#077449);color:#ffffff;
+  box-shadow:0 4px 12px rgba(13,148,95,.25);border:0;
+}
+.sv-btn-white{
+  width:100%;min-height:46px;border-radius:14px;font-size:.94rem;font-weight:700;
+  background:#ffffff;color:#163026;border:1.5px solid #d5e2dc;
+  box-shadow:0 3px 10px rgba(0,0,0,.06);margin-bottom:10px;
+}
+.sv-quick-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.sv-daily-box{
+  padding:12px 14px;border-radius:16px;margin-bottom:12px;
+  background:linear-gradient(135deg,#fef7e0,#fdf0c7);border:1px solid #f5d67b;color:#2b1d07;
+}
+.sv-themes-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.sv-tchip{
+  min-height:34px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;
+  background:#ffffff;color:#1f352c;border:1.5px solid #d5e2dc;box-shadow:0 2px 5px rgba(0,0,0,.04);
+}
+.sv-tchip.on{border-color:#0c8a57;background:#ecfdf5;color:#065f46}
+:root:not([data-theme="day"]) .sv-banner-mint{background:rgba(22,163,74,.14);color:#bbf7d0}
+:root:not([data-theme="day"]) .sv-banner-blue{background:rgba(59,130,246,.14);color:#bfdbfe}
+:root:not([data-theme="day"]) .sv-daily-box{background:rgba(245,166,35,.14);border-color:rgba(245,166,35,.4);color:var(--text)}
+:root:not([data-theme="day"]) .sv-btn-white,:root:not([data-theme="day"]) .sv-tchip{background:#182b23;color:var(--text);border-color:var(--line)}
+:root:not([data-theme="day"]) .sv-tchip.on{border-color:#5fe3b3;background:rgba(95,227,179,.16);color:#5fe3b3}
+
+/* === 3D Realistic Theme Enhancements === */
+:root[data-sv3d="1"] .card,
+:root[data-sv3d="1"] .home-modes{
+  background:linear-gradient(165deg,#ffffff 0%,#f2f9f5 60%,#e7f3ec 100%);
+  border:1.5px solid #c3dcd0;
+  box-shadow:0 6px 0 #b8d3c5,0 20px 44px rgba(13,42,30,.16),inset 0 2px 0 rgba(255,255,255,.95);
+}
+:root[data-sv3d="1"]:not([data-theme="day"]) .card,
+:root[data-sv3d="1"]:not([data-theme="day"]) .home-modes{
+  background:linear-gradient(165deg,#1d332a 0%,#13231d 65%,#0d1814 100%);
+  border:1.5px solid rgba(243,198,95,.42);
+  box-shadow:0 6px 0 #09120e,0 22px 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+}
+:root[data-sv3d="1"] .sv-btn-gold{
+  background:linear-gradient(180deg,#ffd55a 0%,#f59e0b 55%,#d97706 100%);
+  box-shadow:0 5px 0 #9a5404,0 12px 24px rgba(217,119,6,.32),inset 0 2px 0 rgba(255,255,255,.65);
+}
+:root[data-sv3d="1"] .sv-btn-gold:active{transform:translateY(3px);box-shadow:0 2px 0 #9a5404,0 6px 12px rgba(217,119,6,.25)}
+:root[data-sv3d="1"] .sv-btn-green{
+  background:linear-gradient(180deg,#14b876 0%,#0c8a57 60%,#07663f 100%);
+  box-shadow:0 4px 0 #054d30,0 10px 20px rgba(12,138,87,.3),inset 0 2px 0 rgba(255,255,255,.38);
+}
+:root[data-sv3d="1"] .sv-btn-green:active{transform:translateY(2px);box-shadow:0 2px 0 #054d30}
+:root[data-sv3d="1"] .sv-btn-white{
+  background:linear-gradient(180deg,#ffffff 0%,#edf5f0 100%);
+  box-shadow:0 4px 0 #bfd3c8,0 10px 20px rgba(15,45,35,.1),inset 0 2px 0 #ffffff;
+}
+:root[data-sv3d="1"] .game{
+  box-shadow:0 5px 0 #bfd3c8,0 12px 24px rgba(15,45,35,.12),inset 0 2px 0 rgba(255,255,255,.9);
+}
+:root[data-sv3d="1"] .game span.i{
+  box-shadow:0 3px 0 #b8d1c4,inset 0 2px 4px rgba(255,255,255,.85);
+}
+:root[data-sv3d="1"] .cinema-scene{
+  box-shadow:0 14px 34px rgba(15,45,35,.22),inset 0 -24px 40px rgba(13,23,19,.72);
+  border:2px solid rgba(243,198,95,.55);
+}
+/* 3D Realistic In-Game Boards & Pieces */
+:root[data-sv3d="1"] .vg-board,
+:root[data-sv3d="1"] .ch-wrap,
+:root[data-sv3d="1"] .pm-wrap,
+:root[data-sv3d="1"] .vk-wrap{
+  box-shadow:0 8px 0 #70421f,0 18px 34px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.25)!important;
+  transform:perspective(900px) rotateX(2deg);
+}
+:root[data-sv3d="1"] .vg-pit{
+  box-shadow:inset 0 4px 10px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.15);
+}
+:root[data-sv3d="1"] #stage [data-tti]{
+  box-shadow:0 5px 0 #09130d,0 10px 18px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.14)!important;
+}
+:root[data-sv3d="1"] #stage [data-tti]:active:not(:disabled){transform:translateY(3px)}
+:root[data-sv3d="1"] .ds3d-slot{
+  box-shadow:0 6px 0 #b8d1c4,0 16px 32px rgba(13,42,30,.2);
+  border:2px solid rgba(245,166,35,.55);
+}
+.sv-skill-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:8px 12px;border-radius:14px;margin-bottom:10px;
+  background:var(--bg-soft);border:1px solid var(--line);font-size:.82rem;
+}
+.sv-skill-chips{display:flex;gap:5px;flex-wrap:wrap}
+.sv-sk{
+  min-height:32px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700;
+  background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none;
+}
+.sv-sk.on{background:#0c8a57;color:#fff;border-color:#0c8a57}
+.sv-flow-bar{
+  display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);
+}
+.sv-flow-bar button{flex:1;min-height:42px;font-size:.84rem;border-radius:12px}
 </style>
 <script src="./ds3d.js" defer></script>
 </head>
 <body>
 <main>
 <nav class="topbar" aria-label="App controls">
-  <span class="topbar-brand">🌴 Digital Swami</span>
+  <span class="topbar-brand">👑 Digital Swami పల్లెటూరు ఆటలు</span>
   <div class="topbar-actions">
     <button type="button" class="gold hide" id="inst" aria-label="Install app">📲 Install</button>
-    <button type="button" class="g" id="lang" aria-label="Switch language between English and Telugu">తెలుగు</button>
-    <button type="button" class="g" id="thm" aria-label="Switch Morning or Evening theme">☀️ Morning</button>
-    <button type="button" class="g" id="snd" aria-label="Toggle music">🔊</button>
+    <button type="button" class="sv-pill-btn" id="lang" aria-label="Switch language between English and Telugu">తెలుగు</button>
+    <button type="button" class="sv-pill-btn sv-audio-on" id="snd" aria-label="Toggle music">🔊 Audio ON</button>
+    <span class="sv-pill-btn sv-pts-pill" id="svGamesPill">🎲 21 Games ●</span>
+    <button type="button" class="sv-pill-btn" id="thm" aria-label="Switch Classic or Evening theme">🌙 Evening</button>
   </div>
 </nav>
-<header id="hdr">
-  <div id="hero" class="cinema-scene" aria-label="Illustrated nostalgic Telugu village panorama">
+<header id="hdr" style="padding:10px 12px 12px;margin-bottom:12px">
+  <div id="hero" class="cinema-scene" style="height:clamp(138px,26vw,192px);margin-bottom:8px" aria-label="Illustrated nostalgic Telugu village panorama">
     <svg class="hero-svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="hutGlow" x1="0" y1="0" x2="0" y2="1">
@@ -1003,28 +1180,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <stop offset="100%" stop-color="#f7c85c" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <!-- Stars (Evening) -->
       <g class="hero-stars" fill="#fff6d6">
         <circle cx="95" cy="36" r="1.5" opacity=".8"/><circle cx="170" cy="24" r="1.2" opacity=".6"/>
         <circle cx="255" cy="48" r="1.7" opacity=".75"/><circle cx="340" cy="22" r="1.3" opacity=".65"/>
         <circle cx="430" cy="40" r="1.6" opacity=".8"/><circle cx="520" cy="26" r="1.2" opacity=".7"/>
         <circle cx="610" cy="52" r="1.5" opacity=".65"/><circle cx="720" cy="32" r="1.4" opacity=".8"/>
       </g>
-      <!-- Crescent Moon (Evening) -->
       <g class="hero-moon" transform="translate(668,46)">
         <circle cx="0" cy="0" r="24" fill="#ffeaa7" opacity=".2"/>
         <path d="M-4,-15 A15,15 0 1,0 13,9 A12,12 0 1,1 -4,-15 Z" fill="#fff2bd"/>
       </g>
-      <!-- Rising Sun (Morning) -->
       <g class="hero-sun" transform="translate(650,58)">
         <circle cx="0" cy="0" r="46" fill="url(#sunHalo)"/>
         <circle cx="0" cy="0" r="20" fill="#fff2b2"/>
       </g>
-      <!-- Distant Hills & Temple Gopuram -->
       <path d="M0,175 Q140,120 290,160 T560,145 T800,165 L800,240 L0,240 Z" fill="#1b3a2e" opacity=".78"/>
       <path d="M210,152 L222,152 L220,130 L218,130 L216,120 L214,130 L212,130 Z" fill="#173127"/>
       <path d="M0,192 Q200,150 410,185 T800,178 L800,240 L0,240 Z" fill="#12281f"/>
-      <!-- Village Huts -->
       <g transform="translate(150,148)">
         <rect x="0" y="24" width="76" height="36" rx="2" fill="#2c241d"/>
         <polygon points="-10,26 38,0 86,26" fill="#5e3e22"/>
@@ -1036,7 +1208,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <polygon points="-8,24 33,0 74,24" fill="#52361d"/>
         <rect x="25" y="30" width="15" height="24" rx="2" fill="url(#hutGlow)"/>
       </g>
-      <!-- Coconut & Palmyra Palms -->
       <g fill="#0c1a14">
         <path d="M58,215 Q68,145 84,96" stroke="#0c1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
         <path d="M84,96 Q54,82 32,102 Q60,96 84,96 Z"/>
@@ -1049,9 +1220,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <path d="M706,92 Q734,68 756,88 Q728,84 706,92 Z"/>
         <path d="M706,92 Q740,92 752,114 Q726,100 706,92 Z"/>
       </g>
-      <!-- Paddy Field Foreground -->
       <path d="M0,204 Q240,192 480,206 T800,198 L800,240 L0,240 Z" fill="#0b1712"/>
-      <!-- Fireflies (Evening) -->
       <g class="hero-fireflies" fill="#ffe28a">
         <circle class="hero-firefly" cx="290" cy="176" r="2.2"/>
         <circle class="hero-firefly b" cx="445" cy="166" r="2"/>
@@ -1062,29 +1231,49 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <span class="scene-badge">🌾 1990s పల్లెటూరు</span>
     <span class="scene-caption">మన ఊరి ఆటలు · మన ఇంటి సందడి</span>
   </div>
-  <h1>Digital Swami పల్లెటూరు ఆటలు</h1>
-  <p class="s" style="margin-bottom:2px">1990s Andhra &amp; Telangana Village Games</p>
-  <div class="hero-pills" aria-label="Highlights">
-    <span class="hero-pill">🎲 21 Classic Games</span>
-    <span class="hero-pill">✦ Muggu Boards</span>
-    <span class="hero-pill">🎙️ Live Voice Chat</span>
-  </div>
-  <button type="button" class="gold hero-cta" id="quickStartBtn">⚡ Quick Play vs Bot</button>
+  <h1 style="margin:2px 0;font-size:clamp(1.05rem,3.6vw,1.38rem)">Digital Swami పల్లెటూరు ఆటలు</h1>
+  <p class="s" style="margin-bottom:2px;font-size:.82rem">1990s Andhra &amp; Telangana Village Games</p>
 </header>
 
 <section id="home" class="card home-modes">
-  <h2>Choose your play mode</h2>
-  <p class="s">మీ ఆటను ఎంచుకోండి · Choose how your family wants to play</p>
-  <div class="mode-grid">
-    <button type="button" class="mode-card" data-mode="hotspot"><span class="mode-icon">📶</span><b>Hotspot / Wi-Fi</b><small>Same network · Nearby family</small><span class="mode-cta">Open setup ↗</span></button>
-    <button type="button" class="mode-card" data-mode="online"><span class="mode-icon">🌐</span><b>Online Play</b><small>Play across different networks</small><span class="mode-cta">Open setup ↗</span></button>
-    <button type="button" class="mode-card" data-mode="local"><span class="mode-icon">👨‍👩‍👧‍👦</span><b>Pass &amp; Play</b><small>One phone · Take turns</small><span class="mode-cta">Start on this device ↗</span></button>
-    <button type="button" class="mode-card" data-mode="single">
-  <span class="mode-icon">🤖</span>
-  <b>Single Player + Bots</b>
-  <small>Play alone against computer players</small>
-  <span class="mode-cta">Start solo game ↗</span>
-</button>
+  <div class="sv-banner-mint">
+    <div style="font-weight:700;font-size:.9rem">📡 21 Classic Village Games · 3D &amp; Offline Ready</div>
+    <span class="sv-live">● Live Online &amp; Pass &amp; Play Ready</span>
+  </div>
+  <div class="sv-banner-blue">
+    <div style="font-weight:700;font-size:.9rem;margin-bottom:7px">🎟️ Instant Family Match or Bot Battle!</div>
+    <button type="button" class="sv-btn-green" id="quickStartBtn">⚡ Quick Play vs Bot</button>
+  </div>
+  <input id="svQuickName" placeholder="Your Name (e.g. Swami)" aria-label="Your player name" maxlength="16" autocomplete="off">
+  <button type="button" class="sv-btn-gold" id="svHostBtn">✨ Host / Join Online Room</button>
+  <button type="button" class="sv-btn-white" id="svPassBtn">👨‍👩‍👧‍👦 Pass &amp; Play (One Device)</button>
+
+  <div style="font-weight:700;font-size:.86rem;margin:4px 0 2px">⚡ Quick Play &amp; Party Modes:</div>
+  <div class="sv-quick-row">
+    <button type="button" class="sv-btn-green" data-mode="single" style="flex:1;min-width:120px">🎯 Solo + Bots</button>
+    <button type="button" class="sv-btn-gold" data-mode="hotspot" style="flex:1;min-width:120px;margin:0;min-height:44px">📶 Hotspot / Wi-Fi</button>
+  </div>
+  <div class="sv-daily-box" id="homeDailyBox">
+    <div style="font-weight:800;font-size:.78rem;letter-spacing:.04em;color:#854d0e">🎯 DAILY VILLAGE CHALLENGE</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap">
+      <div><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:700;font-size:.75rem">+50 Bonus</span><div style="font-weight:700;font-size:.9rem;margin-top:3px">Play Vamana Guntalu &amp; Win!</div></div>
+      <button type="button" class="sv-btn-green" id="svDailyBtn">🎯 Play Challenge</button>
+    </div>
+  </div>
+  <div class="sv-themes-row" aria-label="Theme selector">
+    <span style="font-weight:700;font-size:.82rem">🎨 Theme:</span>
+    <button type="button" class="sv-tchip on" data-svt="3d">🧊 3D Realistic</button>
+    <button type="button" class="sv-tchip" data-svt="day">🎱 Classic</button>
+    <button type="button" class="sv-tchip" data-svt="ugadi">🌿 Ugadi</button>
+    <button type="button" class="sv-tchip" data-svt="sankranti">🪁 Sankranti</button>
+    <button type="button" class="sv-tchip" data-svt="diwali">🪔 Diwali</button>
+    <button type="button" class="sv-tchip" data-svt="evening">🌙 Evening</button>
+  </div>
+  <div class="mode-grid hide">
+    <button type="button" class="mode-card" data-mode="hotspot"><span class="mode-icon">📶</span><b>Hotspot / Wi-Fi</b></button>
+    <button type="button" class="mode-card" data-mode="online"><span class="mode-icon">🌐</span><b>Online Play</b></button>
+    <button type="button" class="mode-card" data-mode="local"><span class="mode-icon">👨‍👩‍👧‍👦</span><b>Pass &amp; Play</b></button>
+    <button type="button" class="mode-card" data-mode="single"><span class="mode-icon">🤖</span><b>Single Player + Bots</b></button>
   </div>
   <div id="mode-hotspot" class="mode-panel hide">
     <h3>📶 Hotspot / Same Wi-Fi</h3><input id="name" placeholder="Your player name" aria-label="Your player name" maxlength="14" autocomplete="off">
@@ -1123,6 +1312,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="card"><div class="row" style="align-items:center"><div><b id="mode"></b><div class="s" id="share" style="margin:0"></div></div><div style="display:flex;gap:6px;flex:0 0 auto"><button type="button" class="g hide" id="vcBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button class="g" id="leave" style="flex:0 0 auto">Exit</button></div></div></div>
   <div class="card"><h2>Choose a game</h2>
     <div id="dailyBox"></div>
+    <div class="sv-skill-bar" id="skillBar">
+      <span id="svRankBadge">🏅 Skill: <b>Rookie</b> (0 XP)</span>
+      <div class="sv-skill-chips" role="group" aria-label="Bot Skill Level">
+        <button type="button" class="sv-sk" data-sk="easy">Easy</button>
+        <button type="button" class="sv-sk on" data-sk="medium">Medium</button>
+        <button type="button" class="sv-sk" data-sk="hard">Master</button>
+      </div>
+    </div>
     <input type="search" id="gameSearch" placeholder="🔍 Search 21 village games…" aria-label="Search games" style="margin-bottom:8px">
     <div class="filters" role="tablist" aria-label="Filter games">
       <button type="button" role="tab" aria-selected="true" aria-controls="gamesGrid" class="fchip on" data-f="all">All (21)</button>
@@ -1161,6 +1358,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="row" style="align-items:center"><b id="who"></b><div style="display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap"><button type="button" class="g hide" id="vcPlayBtn" style="min-height:44px;padding:8px 12px;font-size:.8rem">🎙️ Voice</button><button type="button" class="g hide" id="ds3dToggle" aria-pressed="true" aria-label="Toggle 3D stage" style="min-height:44px;padding:8px 12px;font-size:.8rem">🧊 3D</button><button type="button" class="g" id="fsBtn" aria-pressed="false" aria-label="Toggle fullscreen" style="min-height:44px;padding:8px 11px;font-size:.8rem">⛶ Full</button><button type="button" class="g" id="rulesBtn">📖 Rules</button><button class="g" id="quit">Quit</button></div></div>
   <div id="ds3dSlot" class="ds3d-slot hide" aria-hidden="false"></div>
   <div id="stage" style="margin-top:10px"></div>
+  <div class="sv-flow-bar" id="svFlowBar">
+    <button type="button" class="g" id="flowRestart">↻ Restart</button>
+    <button type="button" class="gold" id="flowNext">🎲 Next Game</button>
+    <button type="button" class="g" id="flowHub">🏠 Hub</button>
+  </div>
 </section>
 <div id="vcAudios" style="display:none" aria-hidden="true"></div>
 <footer id="ads-note" class="c s" style="margin:6px 0 0;opacity:.72;font-size:.78rem" aria-label="Footer">
@@ -1230,22 +1432,43 @@ function chooseMode(mode) {
     document.getElementById("onlineName").focus();
   }
 }
-document.querySelectorAll(".mode-card").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
+document.querySelectorAll(".mode-card, .sv-quick-row [data-mode]").forEach(function(b){b.addEventListener("click",function(){chooseMode(b.dataset.mode)})});
 if($("quickStartBtn"))$("quickStartBtn").addEventListener("click",function(){chooseMode("single");$("local").click()});
+if($("svHostBtn"))$("svHostBtn").addEventListener("click",function(){chooseMode("online")});
+if($("svPassBtn"))$("svPassBtn").addEventListener("click",function(){chooseMode("local")});
+if($("svDailyBtn"))$("svDailyBtn").addEventListener("click",function(){
+  chooseMode("single");$("local").click();
+  setTimeout(function(){var b=document.querySelector('[data-g="vamana"]');if(b)b.click()},60);
+});
+if($("svQuickName")){
+  $("svQuickName").addEventListener("input",function(){
+    var v=$("svQuickName").value.trim();
+    if(v){if($("name"))$("name").value=v;if($("onlineName"))$("onlineName").value=v;if($("locals"))$("locals").value=v+", Bot"}
+  });
+}
 document.querySelectorAll(".back-modes").forEach(function(b){b.addEventListener("click",function(){["hotspot","online","local"].forEach(function(m){$("mode-"+m).classList.add("hide")});$("err").textContent=""})});
 var curLang="en";
 function setTheme(t){
-  var day=t==="day";
+  var day=t!=="evening";
+  var is3d=(t==="3d"||!t);
   if(day)document.documentElement.setAttribute("data-theme","day");
   else document.documentElement.removeAttribute("data-theme");
+  if(is3d)document.documentElement.setAttribute("data-sv3d","1");
+  else document.documentElement.removeAttribute("data-sv3d");
   var mt=document.querySelector('meta[name="theme-color"]');
-  if(mt)mt.setAttribute("content",day?"#faf3e2":"#091410");
-  $("thm").textContent=curLang==="te"?(day?"🌙 సాయంత్రం":"☀️ ఉదయం"):(day?"🌙 Evening":"☀️ Morning");
-  try{localStorage.setItem("vu-theme",day?"day":"evening")}catch(e){}
+  if(mt)mt.setAttribute("content",day?"#edf5f1":"#091410");
+  $("thm").textContent=curLang==="te"?(day?"🌙 సాయంత్రం":"🧊 3D రియలిస్టిక్"):(day?"🌙 Evening":"🧊 3D Realistic");
+  document.querySelectorAll(".sv-tchip").forEach(function(c){
+    c.classList.toggle("on",c.dataset.svt===t);
+  });
+  try{localStorage.setItem("vu-theme",t||"3d")}catch(e){}
 }
-try{if(localStorage.getItem("vu-theme")==="day")setTheme("day")}catch(e){}
+document.querySelectorAll(".sv-tchip").forEach(function(c){
+  c.addEventListener("click",function(){setTheme(c.dataset.svt)});
+});
+try{setTheme(localStorage.getItem("vu-theme")||"3d")}catch(e){setTheme("3d")}
 $("thm").addEventListener("click",function(){
-  setTheme(document.documentElement.getAttribute("data-theme")==="day"?"evening":"day");
+  setTheme(document.documentElement.getAttribute("data-theme")==="day"?"evening":"3d");
 });
 function applyLang(l){
   curLang=l==="te"?"te":"en";
@@ -1792,9 +2015,39 @@ function renderLB(){
   if(typeof renderDaily==="function")renderDaily();
   var rows=R?R.peers().map(function(p){return{n:p.presence.name||"Player",s:p.presence.s||{},you:p.isMe}}):(local||[]).map(function(p){return{n:p.name,s:p.s}});
   rows.sort(function(a,b){return total(b.s)-total(a.s)});
+  var topXP=rows.length?total(rows[0].s):0;
+  var rank=topXP>=500?"Grandmaster 👑":topXP>=250?"Champion 🏆":topXP>=100?"Village Pro ⚡":"Rookie 🌱";
+  if($("svRankBadge"))$("svRankBadge").innerHTML="🏅 Skill: <b>"+rank+"</b> ("+topXP+" XP)";
   $("lb").innerHTML=rows.map(function(r,i){
     return '<div class="lb"><span>'+(["🥇","🥈","🥉"][i]||(i+1)+".")+" "+esc(r.n)+(r.you?" (you)":"")+'<br><small>'+Object.keys(ICON).map(function(g){var v=r.s&&typeof r.s[g]==="number"&&Number.isFinite(r.s[g])&&r.s[g]>0?r.s[g]:0;return ICON[g]+" "+v}).join(" · ")+'</small></span><b>'+total(r.s)+'</b></div>'}).join("")||'<p class="s">Waiting for players…</p>';
 }
+var curBotSkill="medium";
+try{var sk0=localStorage.getItem("vu-skill");if(sk0==="easy"||sk0==="medium"||sk0==="hard")curBotSkill=sk0}catch(e){}
+function syncSkillUI(){
+  document.querySelectorAll(".sv-sk").forEach(function(b){b.classList.toggle("on",b.dataset.sk===curBotSkill)});
+}
+document.querySelectorAll(".sv-sk").forEach(function(b){
+  b.addEventListener("click",function(){
+    curBotSkill=b.dataset.sk;syncSkillUI();
+    try{localStorage.setItem("vu-skill",curBotSkill)}catch(e){}
+    toast("🤖 Bot Skill: "+(curBotSkill==="hard"?"Master":curBotSkill==="medium"?"Medium":"Easy"));
+  });
+});
+syncSkillUI();
+if($("flowRestart"))$("flowRestart").onclick=function(){
+  if(!curGame)return;
+  var btn=document.querySelector('#hub .game[data-g="'+curGame+'"]');
+  if(btn)btn.click();
+};
+if($("flowNext"))$("flowNext").onclick=function(){
+  var all=[].slice.call(document.querySelectorAll("#hub .game"));
+  var pool=all.filter(function(b){return b.dataset.g!==curGame&&b.dataset.g!=="rally"});
+  if(pool.length){
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    pick.click();
+  }
+};
+if($("flowHub"))$("flowHub").onclick=function(){stopAll();show("hub")};
 var DAILY_POOL=[
   {g:"pulimeka",en:"Play Puli Meka (పులి మేక)",te:"పులి మేక ఆడండి",min:15},
   {g:"vaikuntapali",en:"Climb to 100 in Vaikuntapali",te:"వైకుంఠపాళిలో 100 చేరండి",min:50},
@@ -2236,7 +2489,8 @@ function deer(done){
 /* Music, sound effects and fun moments */
 var AU=null,muted=false,mg,sg,step=0,nextT=0,mtimer=null,mi=2,fxSeq=-1;
 try{muted=localStorage.getItem("vu-mute")==="1"}catch(e){}
-$("snd").textContent=muted?"🔇":"🔊";
+$("snd").textContent=muted?"🔇 Audio OFF":"🔊 Audio ON";
+$("snd").classList.toggle("sv-audio-on",!muted);
 function audio(){
   if(!AU){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
     AU=new C();mg=AU.createGain();mg.gain.value=muted?0:.24;mg.connect(AU.destination);
@@ -2291,6 +2545,7 @@ function sched(){
 function music(){if(!audio()||mtimer)return;omStart();mtimer=setInterval(sched,100)}
 function seq(fr,gap,type){var t=AU.currentTime;fr.forEach(function(f,i){tone(f,t+i*gap,.3,type||"sine",.45,sg)})}
 function sfx(n){
+  if(typeof ds3dActive!=="undefined"&&ds3dActive&&ds3dActive.pulse)ds3dActive.pulse();
   if(muted||!audio())return;var t=AU.currentTime;
   if(n==="ok")seq([523,784],.1);
   else if(n==="no")tone(180,t,.3,"sawtooth",.3,sg);
@@ -2342,7 +2597,8 @@ function playFx(f){
 }
 $("snd").onclick=function(){
   muted=!muted;try{localStorage.setItem("vu-mute",muted?"1":"0")}catch(e){}
-  $("snd").textContent=muted?"🔇":"🔊";
+  $("snd").textContent=muted?"🔇 Audio OFF":"🔊 Audio ON";
+  $("snd").classList.toggle("sv-audio-on",!muted);
   if(audio()){mg.gain.value=muted?0:.24;sg.gain.value=muted?0:.5}
   if(!muted)music();
 };
@@ -4179,10 +4435,14 @@ function vamanaGame(){
   }
   function botMove(){
     if(over||busy||onlineMode||!pls[turn].isBot)return;
+    var valid=[];for(var k=7;k<14;k++)if(pits[k]>0)valid.push(k);
+    if(!valid.length)return;
+    if(curBotSkill==="easy"||(curBotSkill==="medium"&&Math.random()<0.45)){
+      playPit(valid[Math.floor(Math.random()*valid.length)],false);return;
+    }
     var bestIdx=-1,bestGain=-1;
-    for(var idx=7;idx<14;idx++){
-      if(pits[idx]<=0)continue;
-      var sim=simSow(pits,store,1,idx);
+    for(var i=0;i<valid.length;i++){
+      var idx=valid[i],sim=simSow(pits,store,1,idx);
       if(sim.gained>bestGain){bestGain=sim.gained;bestIdx=idx}
     }
     if(bestIdx>=0)playPit(bestIdx,false);
@@ -5078,7 +5338,7 @@ function ticTacToeGame(){
   syncPlayers();
 
   var WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  var board=Array(9).fill(""),turn="X",over=false,winLine=null,diff="hard";
+  var board=Array(9).fill(""),turn="X",over=false,winLine=null,diff=curBotSkill||"hard";
   var score={X:0,D:0,O:0},humanSym="X",seq=0;
 
   function checkWinner(b){
